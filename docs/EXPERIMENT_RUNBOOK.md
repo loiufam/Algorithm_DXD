@@ -161,7 +161,7 @@ python3 run_counters.py \
   --solver-jobs 7 \
   --memory-gb 8 \
   --timeout 1500 \
-  --output-dir results/rome3_counters_20261127
+  --output-dir results/rome3_counters_20261128
 ```
 
 输出位于 `MC_BINS/results/rome3_counters_<时间>/`：

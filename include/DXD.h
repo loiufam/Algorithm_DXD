@@ -328,6 +328,10 @@ class DanceDNNF : protected DancingMatrix {
 
         void enableCCTiming() { collectCCTime = true; }
 
+        bool collectDetailedSearchStats() const {
+            return debug || collectCCExperimentStats;
+        }
+
         void resetCCCacheStatistics() {
             cacheQueries.store(0, std::memory_order_relaxed);
             cacheHits.store(0, std::memory_order_relaxed);
@@ -838,6 +842,31 @@ class DanceDNNF : protected DancingMatrix {
             return activeSearchState ? *activeSearchState : mainSearchState;
         }
 
+        void timedCoverInBlock(int c, Block& block,
+                               set<int>& coveredRows, bool maintainRows) {
+            SearchState& state = currentSearchState();
+            if (!state.mutation.enabled) {
+                coverInBlock(c, block, coveredRows, maintainRows);
+                return;
+            }
+            const auto start = std::chrono::steady_clock::now();
+            coverInBlock(c, block, coveredRows, maintainRows);
+            state.mutation.coverSeconds += elapsedSeconds(start);
+            ++state.mutation.coverCalls;
+        }
+
+        void timedUncoverInBlock(int c, Block& block, bool maintainRows) {
+            SearchState& state = currentSearchState();
+            if (!state.mutation.enabled) {
+                uncoverInBlock(c, block, maintainRows);
+                return;
+            }
+            const auto start = std::chrono::steady_clock::now();
+            uncoverInBlock(c, block, maintainRows);
+            state.mutation.uncoverSeconds += elapsedSeconds(start);
+            ++state.mutation.uncoverCalls;
+        }
+
         void logSearchStateStats(const string& label,
                                  const SearchState& state);
 
@@ -850,12 +879,15 @@ class DanceDNNF : protected DancingMatrix {
             const auto start = state.collectStats
                                    ? std::chrono::steady_clock::now()
                                    : std::chrono::steady_clock::time_point{};
+            auto recordQueryTime = [&]() {
+                if (state.collectStats) {
+                    state.cacheReadSeconds += elapsedSeconds(start);
+                    ++state.cacheReads;
+                }
+            };
             auto it = state.cache.find(key);
-            if (state.collectStats) {
-                state.cacheReadSeconds += elapsedSeconds(start);
-                ++state.cacheReads;
-            }
             if (it != state.cache.end()) {
+                recordQueryTime();
                 if (state.collectStats) ++state.cacheHits;
                 if (collectCCExperimentStats) {
                     cacheHits.fetch_add(1, std::memory_order_relaxed);
@@ -865,9 +897,16 @@ class DanceDNNF : protected DancingMatrix {
                 return true;
             }
 
-            if (!sharedDNNCache) return false;
+            if (!sharedDNNCache) {
+                recordQueryTime();
+                return false;
+            }
             CacheEntry sharedEntry;
-            if (!sharedDNNCache->get(key, sharedEntry)) return false;
+            if (!sharedDNNCache->get(key, sharedEntry)) {
+                recordQueryTime();
+                return false;
+            }
+            recordQueryTime();
             state.cache.emplace(
                 key, CacheEntry{sharedEntry.count, sharedEntry.node});
             if (state.collectStats) ++state.cacheHits;

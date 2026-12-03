@@ -1,0 +1,3881 @@
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+20261127_235610,exact,new,rome3,grafo10028.96,data/benchmarks/rome3_350/grafo10028.96.txt,DXZ,DXZ,,1,timeout,,1517.439710,,,,,,,,78215,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966935 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10028.96,2026-11-27T23:56:10,"启用DXZ算法求解: grafo10028.96
+rows: 78215
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 40284194
+CC Stats Cache Queries: 41661733
+CC Stats Cache Hit Rate: 0.966935
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10028.96
+"
+20261127_235610,exact,new,rome3,grafo10050.97,data/benchmarks/rome3_350/grafo10050.97.txt,DXZ,DXZ,,1,timeout,,1515.744878,,,,,,,,78344,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963615 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10050.97,2026-11-28T00:21:28,"启用DXZ算法求解: grafo10050.97
+rows: 78344
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24842163
+CC Stats Cache Queries: 25780163
+CC Stats Cache Hit Rate: 0.963615
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10050.97
+"
+20261127_235610,exact,new,rome3,grafo10061.99,data/benchmarks/rome3_350/grafo10061.99.txt,DXZ,DXZ,,1,timeout,,1521.676619,,,,,,,,74383,295,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965774 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10061.99,2026-11-28T00:46:43,"启用DXZ算法求解: grafo10061.99
+rows: 74383
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21980960
+CC Stats Cache Queries: 22759941
+CC Stats Cache Hit Rate: 0.965774
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10061.99
+"
+20261127_235610,exact,new,rome3,grafo10091.96,data/benchmarks/rome3_350/grafo10091.96.txt,DXZ,DXZ,,1,timeout,,1509.079113,,,,,,,,85561,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973713 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10091.96,2026-11-28T01:12:05,"启用DXZ算法求解: grafo10091.96
+rows: 85561
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4988683
+CC Stats Cache Queries: 5123362
+CC Stats Cache Hit Rate: 0.973713
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10091.96
+"
+20261127_235610,exact,new,rome3,grafo10092.97,data/benchmarks/rome3_350/grafo10092.97.txt,DXZ,DXZ,,1,timeout,,1515.890335,,,,,,,,77983,303,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966036 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10092.97,2026-11-28T01:37:14,"启用DXZ算法求解: grafo10092.97
+rows: 77983
+cols: 303
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7599376
+CC Stats Cache Queries: 7866558
+CC Stats Cache Hit Rate: 0.966036
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10092.97
+"
+20261127_235610,exact,new,rome3,grafo10095.93,data/benchmarks/rome3_350/grafo10095.93.txt,DXZ,DXZ,,1,timeout,,1507.432214,,,,,,,,70732,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964138 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10095.93,2026-11-28T02:02:30,"启用DXZ算法求解: grafo10095.93
+rows: 70732
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11195356
+CC Stats Cache Queries: 11611775
+CC Stats Cache Hit Rate: 0.964138
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10095.93
+"
+20261127_235610,exact,new,rome3,grafo10098.95,data/benchmarks/rome3_350/grafo10098.95.txt,DXZ,DXZ,,1,timeout,,1520.064453,,,,,,,,77992,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967022 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10098.95,2026-11-28T02:27:37,"启用DXZ算法求解: grafo10098.95
+rows: 77992
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24071199
+CC Stats Cache Queries: 24892097
+CC Stats Cache Hit Rate: 0.967022
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10098.95
+"
+20261127_235610,exact,new,rome3,grafo10101.92,data/benchmarks/rome3_350/grafo10101.92.txt,DXZ,DXZ,,1,timeout,,1509.799210,,,,,,,,89128,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967318 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10101.92,2026-11-28T02:52:58,"启用DXZ算法求解: grafo10101.92
+rows: 89128
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18541565
+CC Stats Cache Queries: 19168019
+CC Stats Cache Hit Rate: 0.967318
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10101.92
+"
+20261127_235610,exact,new,rome3,grafo10102.97,data/benchmarks/rome3_350/grafo10102.97.txt,DXZ,DXZ,,1,timeout,,1519.457736,,,,,,,,88854,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966728 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10102.97,2026-11-28T03:18:07,"启用DXZ算法求解: grafo10102.97
+rows: 88854
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18939284
+CC Stats Cache Queries: 19591119
+CC Stats Cache Hit Rate: 0.966728
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10102.97
+"
+20261127_235610,exact,new,rome3,grafo10103.98,data/benchmarks/rome3_350/grafo10103.98.txt,DXZ,DXZ,,1,timeout,,1513.312929,,,,,,,,74429,291,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966136 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10103.98,2026-11-28T03:43:27,"启用DXZ算法求解: grafo10103.98
+rows: 74429
+cols: 291
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8716420
+CC Stats Cache Queries: 9021939
+CC Stats Cache Hit Rate: 0.966136
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10103.98
+"
+20261127_235610,exact,new,rome3,grafo10104.96,data/benchmarks/rome3_350/grafo10104.96.txt,DXZ,DXZ,,1,timeout,,1510.053189,,,,,,,,89207,352,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973857 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10104.96,2026-11-28T04:08:40,"启用DXZ算法求解: grafo10104.96
+rows: 89207
+cols: 352
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4621014
+CC Stats Cache Queries: 4745066
+CC Stats Cache Hit Rate: 0.973857
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10104.96
+"
+20261127_235610,exact,new,rome3,grafo10106.100,data/benchmarks/rome3_350/grafo10106.100.txt,DXZ,DXZ,,1,timeout,,1506.583042,,,,,,,,74227,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962507 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10106.100,2026-11-28T04:33:50,"启用DXZ算法求解: grafo10106.100
+rows: 74227
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9918504
+CC Stats Cache Queries: 10304863
+CC Stats Cache Hit Rate: 0.962507
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10106.100
+"
+20261127_235610,exact,new,rome3,grafo10107.93,data/benchmarks/rome3_350/grafo10107.93.txt,DXZ,DXZ,,1,timeout,,1515.665269,,,,,,,,77945,314,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963772 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10107.93,2026-11-28T04:58:57,"启用DXZ算法求解: grafo10107.93
+rows: 77945
+cols: 314
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24841701
+CC Stats Cache Queries: 25775489
+CC Stats Cache Hit Rate: 0.963772
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10107.93
+"
+20261127_235610,exact,new,rome3,grafo10111.96,data/benchmarks/rome3_350/grafo10111.96.txt,DXZ,DXZ,,1,timeout,,1521.006655,,,,,,,,89084,352,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963944 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10111.96,2026-11-28T05:24:12,"启用DXZ算法求解: grafo10111.96
+rows: 89084
+cols: 352
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14790391
+CC Stats Cache Queries: 15343614
+CC Stats Cache Hit Rate: 0.963944
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10111.96
+"
+20261127_235610,exact,new,rome3,grafo10117.98,data/benchmarks/rome3_350/grafo10117.98.txt,DXZ,DXZ,,1,timeout,,1510.038355,,,,,,,,77780,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968349 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10117.98,2026-11-28T05:49:33,"启用DXZ算法求解: grafo10117.98
+rows: 77780
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5579143
+CC Stats Cache Queries: 5761498
+CC Stats Cache Hit Rate: 0.968349
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10117.98
+"
+20261127_235610,exact,new,rome3,grafo10120.96,data/benchmarks/rome3_350/grafo10120.96.txt,DXZ,DXZ,,1,timeout,,1510.018186,,,,,,,,70835,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967512 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10120.96,2026-11-28T06:14:43,"启用DXZ算法求解: grafo10120.96
+rows: 70835
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20167668
+CC Stats Cache Queries: 20844874
+CC Stats Cache Hit Rate: 0.967512
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10120.96
+"
+20261127_235610,exact,new,rome3,grafo10121.95,data/benchmarks/rome3_350/grafo10121.95.txt,DXZ,DXZ,,1,timeout,,1517.352482,,,,,,,,74571,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966497 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10121.95,2026-11-28T06:39:53,"启用DXZ算法求解: grafo10121.95
+rows: 74571
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17613321
+CC Stats Cache Queries: 18223883
+CC Stats Cache Hit Rate: 0.966497
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10121.95
+"
+20261127_235610,exact,new,rome3,grafo10128.98,data/benchmarks/rome3_350/grafo10128.98.txt,DXZ,DXZ,,1,timeout,,1517.035203,,,,,,,,85227,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963487 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10128.98,2026-11-28T07:05:11,"启用DXZ算法求解: grafo10128.98
+rows: 85227
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12388267
+CC Stats Cache Queries: 12857741
+CC Stats Cache Hit Rate: 0.963487
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10128.98
+"
+20261127_235610,exact,new,rome3,grafo10132.97,data/benchmarks/rome3_350/grafo10132.97.txt,DXZ,DXZ,,1,timeout,,1506.772525,,,,,,,,88932,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964114 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10132.97,2026-11-28T07:30:28,"启用DXZ算法求解: grafo10132.97
+rows: 88932
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12736876
+CC Stats Cache Queries: 13210968
+CC Stats Cache Hit Rate: 0.964114
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10132.97
+"
+20261127_235610,exact,new,rome3,grafo10144.98,data/benchmarks/rome3_350/grafo10144.98.txt,DXZ,DXZ,,1,timeout,,1530.812614,,,,,,,,74228,298,,exit=None; tail=DXZ算法求解结束: grafo10144.98  [experiment] process timeout after 1530s,2026-11-28T07:55:35,"启用DXZ算法求解: grafo10144.98
+rows: 74228
+cols: 298
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20735655
+CC Stats Cache Queries: 21503363
+CC Stats Cache Hit Rate: 0.964298
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10144.98
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10145.94,data/benchmarks/rome3_350/grafo10145.94.txt,DXZ,DXZ,,1,timeout,,1516.578824,,,,,,,,81900,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963654 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10145.94,2026-11-28T08:21:05,"启用DXZ算法求解: grafo10145.94
+rows: 81900
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13189937
+CC Stats Cache Queries: 13687423
+CC Stats Cache Hit Rate: 0.963654
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10145.94
+"
+20261127_235610,exact,new,rome3,grafo10148.97,data/benchmarks/rome3_350/grafo10148.97.txt,DXZ,DXZ,,1,timeout,,1509.467710,,,,,,,,70824,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963139 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10148.97,2026-11-28T08:46:22,"启用DXZ算法求解: grafo10148.97
+rows: 70824
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15112334
+CC Stats Cache Queries: 15690704
+CC Stats Cache Hit Rate: 0.963139
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10148.97
+"
+20261127_235610,exact,new,rome3,grafo10149.95,data/benchmarks/rome3_350/grafo10149.95.txt,DXZ,DXZ,,1,timeout,,1522.587328,,,,,,,,70789,282,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964383 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10149.95,2026-11-28T09:11:32,"启用DXZ算法求解: grafo10149.95
+rows: 70789
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21250341
+CC Stats Cache Queries: 22035164
+CC Stats Cache Hit Rate: 0.964383
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10149.95
+"
+20261127_235610,exact,new,rome3,grafo10150.95,data/benchmarks/rome3_350/grafo10150.95.txt,DXZ,DXZ,,1,timeout,,1517.372794,,,,,,,,74276,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963071 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10150.95,2026-11-28T09:36:54,"启用DXZ算法求解: grafo10150.95
+rows: 74276
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22534928
+CC Stats Cache Queries: 23399031
+CC Stats Cache Hit Rate: 0.963071
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10150.95
+"
+20261127_235610,exact,new,rome3,grafo10166.98,data/benchmarks/rome3_350/grafo10166.98.txt,DXZ,DXZ,,1,timeout,,1510.177104,,,,,,,,88894,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973956 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10166.98,2026-11-28T10:02:11,"启用DXZ算法求解: grafo10166.98
+rows: 88894
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4786272
+CC Stats Cache Queries: 4914260
+CC Stats Cache Hit Rate: 0.973956
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10166.98
+"
+20261127_235610,exact,new,rome3,grafo10167.96,data/benchmarks/rome3_350/grafo10167.96.txt,DXZ,DXZ,,1,timeout,,1516.371196,,,,,,,,81666,317,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965396 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10167.96,2026-11-28T10:27:22,"启用DXZ算法求解: grafo10167.96
+rows: 81666
+cols: 317
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15337483
+CC Stats Cache Queries: 15887238
+CC Stats Cache Hit Rate: 0.965396
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10167.96
+"
+20261127_235610,exact,new,rome3,grafo10172.99,data/benchmarks/rome3_350/grafo10172.99.txt,DXZ,DXZ,,1,timeout,,1519.000108,,,,,,,,88910,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963726 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10172.99,2026-11-28T10:52:38,"启用DXZ算法求解: grafo10172.99
+rows: 88910
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17307223
+CC Stats Cache Queries: 17958661
+CC Stats Cache Hit Rate: 0.963726
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10172.99
+"
+20261127_235610,exact,new,rome3,grafo10174.95,data/benchmarks/rome3_350/grafo10174.95.txt,DXZ,DXZ,,1,timeout,,1511.349186,,,,,,,,78035,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968958 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10174.95,2026-11-28T11:17:57,"启用DXZ算法求解: grafo10174.95
+rows: 78035
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5779652
+CC Stats Cache Queries: 5964814
+CC Stats Cache Hit Rate: 0.968958
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10174.95
+"
+20261127_235610,exact,new,rome3,grafo10180.98,data/benchmarks/rome3_350/grafo10180.98.txt,DXZ,DXZ,,1,timeout,,1519.397687,,,,,,,,88891,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962676 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10180.98,2026-11-28T11:43:08,"启用DXZ算法求解: grafo10180.98
+rows: 88891
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12924931
+CC Stats Cache Queries: 13426039
+CC Stats Cache Hit Rate: 0.962676
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10180.98
+"
+20261127_235610,exact,new,rome3,grafo10183.100,data/benchmarks/rome3_350/grafo10183.100.txt,DXZ,DXZ,,1,timeout,,1515.953366,,,,,,,,81571,316,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963560 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10183.100,2026-11-28T12:08:28,"启用DXZ算法求解: grafo10183.100
+rows: 81571
+cols: 316
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13201243
+CC Stats Cache Queries: 13700485
+CC Stats Cache Hit Rate: 0.963560
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10183.100
+"
+20261127_235610,exact,new,rome3,grafo10194.97,data/benchmarks/rome3_350/grafo10194.97.txt,DXZ,DXZ,,1,timeout,,1505.260080,,,,,,,,81672,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967735 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10194.97,2026-11-28T12:33:44,"启用DXZ算法求解: grafo10194.97
+rows: 81672
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9094123
+CC Stats Cache Queries: 9397326
+CC Stats Cache Hit Rate: 0.967735
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10194.97
+"
+20261127_235610,exact,new,rome3,grafo10197.96,data/benchmarks/rome3_350/grafo10197.96.txt,DXZ,DXZ,,1,timeout,,1530.888999,,,,,,,,88829,347,,exit=None; tail=DXZ算法求解结束: grafo10197.96  [experiment] process timeout after 1530s,2026-11-28T12:58:49,"启用DXZ算法求解: grafo10197.96
+rows: 88829
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17078990
+CC Stats Cache Queries: 17671470
+CC Stats Cache Hit Rate: 0.966473
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10197.96
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10206.97,data/benchmarks/rome3_350/grafo10206.97.txt,DXZ,DXZ,,1,timeout,,1507.535686,,,,,,,,70594,282,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967469 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10206.97,2026-11-28T13:24:20,"启用DXZ算法求解: grafo10206.97
+rows: 70594
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6474134
+CC Stats Cache Queries: 6691828
+CC Stats Cache Hit Rate: 0.967469
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10206.97
+"
+20261127_235610,exact,new,rome3,grafo10208.98,data/benchmarks/rome3_350/grafo10208.98.txt,DXZ,DXZ,,1,timeout,,1511.496590,,,,,,,,85075,330,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966351 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10208.98,2026-11-28T13:49:27,"启用DXZ算法求解: grafo10208.98
+rows: 85075
+cols: 330
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18296742
+CC Stats Cache Queries: 18933850
+CC Stats Cache Hit Rate: 0.966351
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10208.98
+"
+20261127_235610,exact,new,rome3,grafo10213.99,data/benchmarks/rome3_350/grafo10213.99.txt,DXZ,DXZ,,1,timeout,,1530.580485,,,,,,,,81934,323,,exit=None; tail=DXZ算法求解结束: grafo10213.99  [experiment] process timeout after 1530s,2026-11-28T14:14:39,"启用DXZ算法求解: grafo10213.99
+rows: 81934
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21263464
+CC Stats Cache Queries: 21969413
+CC Stats Cache Hit Rate: 0.967867
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10213.99
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10217.99,data/benchmarks/rome3_350/grafo10217.99.txt,DXZ,DXZ,,1,timeout,,1515.235425,,,,,,,,89063,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963432 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10217.99,2026-11-28T14:40:09,"启用DXZ算法求解: grafo10217.99
+rows: 89063
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13161648
+CC Stats Cache Queries: 13661215
+CC Stats Cache Hit Rate: 0.963432
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10217.99
+"
+20261127_235610,exact,new,rome3,grafo10224.95,data/benchmarks/rome3_350/grafo10224.95.txt,DXZ,DXZ,,1,timeout,,1515.647703,,,,,,,,70867,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962252 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10224.95,2026-11-28T15:05:25,"启用DXZ算法求解: grafo10224.95
+rows: 70867
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14559655
+CC Stats Cache Queries: 15130806
+CC Stats Cache Hit Rate: 0.962252
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10224.95
+"
+20261127_235610,exact,new,rome3,grafo10225.99,data/benchmarks/rome3_350/grafo10225.99.txt,DXZ,DXZ,,1,timeout,,1523.169347,,,,,,,,70640,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966960 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10225.99,2026-11-28T15:30:40,"启用DXZ算法求解: grafo10225.99
+rows: 70640
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20256192
+CC Stats Cache Queries: 20948320
+CC Stats Cache Hit Rate: 0.966960
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10225.99
+"
+20261127_235610,exact,new,rome3,grafo10227.96,data/benchmarks/rome3_350/grafo10227.96.txt,DXZ,DXZ,,1,timeout,,1520.184601,,,,,,,,78160,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965466 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10227.96,2026-11-28T15:56:04,"启用DXZ算法求解: grafo10227.96
+rows: 78160
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15063769
+CC Stats Cache Queries: 15602585
+CC Stats Cache Hit Rate: 0.965466
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10227.96
+"
+20261127_235610,exact,new,rome3,grafo10228.95,data/benchmarks/rome3_350/grafo10228.95.txt,DXZ,DXZ,,1,timeout,,1505.757290,,,,,,,,85446,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.970720 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10228.95,2026-11-28T16:21:24,"启用DXZ算法求解: grafo10228.95
+rows: 85446
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5996386
+CC Stats Cache Queries: 6177253
+CC Stats Cache Hit Rate: 0.970720
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10228.95
+"
+20261127_235610,exact,new,rome3,grafo10240.97,data/benchmarks/rome3_350/grafo10240.97.txt,DXZ,DXZ,,1,timeout,,1530.888635,,,,,,,,81426,322,,exit=None; tail=DXZ算法求解结束: grafo10240.97  [experiment] process timeout after 1530s,2026-11-28T16:46:29,"启用DXZ算法求解: grafo10240.97
+rows: 81426
+cols: 322
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23036272
+CC Stats Cache Queries: 23876696
+CC Stats Cache Hit Rate: 0.964801
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10240.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10243.95,data/benchmarks/rome3_350/grafo10243.95.txt,DXZ,DXZ,,1,timeout,,1508.590601,,,,,,,,78037,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.971596 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10243.95,2026-11-28T17:12:00,"启用DXZ算法求解: grafo10243.95
+rows: 78037
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4907053
+CC Stats Cache Queries: 5050506
+CC Stats Cache Hit Rate: 0.971596
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10243.95
+"
+20261127_235610,exact,new,rome3,grafo10246.96,data/benchmarks/rome3_350/grafo10246.96.txt,DXZ,DXZ,,1,timeout,,1508.727100,,,,,,,,77917,311,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965322 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10246.96,2026-11-28T17:37:09,"启用DXZ算法求解: grafo10246.96
+rows: 77917
+cols: 311
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12154451
+CC Stats Cache Queries: 12591089
+CC Stats Cache Hit Rate: 0.965322
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10246.96
+"
+20261127_235610,exact,new,rome3,grafo10248.100,data/benchmarks/rome3_350/grafo10248.100.txt,DXZ,DXZ,,1,timeout,,1530.822605,,,,,,,,85528,334,,exit=None; tail=DXZ算法求解结束: grafo10248.100  [experiment] process timeout after 1530s,2026-11-28T18:02:18,"启用DXZ算法求解: grafo10248.100
+rows: 85528
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24517174
+CC Stats Cache Queries: 25364119
+CC Stats Cache Hit Rate: 0.966609
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10248.100
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10249.94,data/benchmarks/rome3_350/grafo10249.94.txt,DXZ,DXZ,,1,timeout,,1513.599003,,,,,,,,85212,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966046 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10249.94,2026-11-28T18:27:49,"启用DXZ算法求解: grafo10249.94
+rows: 85212
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11436672
+CC Stats Cache Queries: 11838636
+CC Stats Cache Hit Rate: 0.966046
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10249.94
+"
+20261127_235610,exact,new,rome3,grafo10252.96,data/benchmarks/rome3_350/grafo10252.96.txt,DXZ,DXZ,,1,timeout,,1512.333920,,,,,,,,78198,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964538 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10252.96,2026-11-28T18:53:02,"启用DXZ算法求解: grafo10252.96
+rows: 78198
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11356174
+CC Stats Cache Queries: 11773689
+CC Stats Cache Hit Rate: 0.964538
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10252.96
+"
+20261127_235610,exact,new,rome3,grafo10257.100,data/benchmarks/rome3_350/grafo10257.100.txt,DXZ,DXZ,,1,timeout,,1529.795155,,,,,,,,81923,320,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963482 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10257.100,2026-11-28T19:18:14,"启用DXZ算法求解: grafo10257.100
+rows: 81923
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19926070
+CC Stats Cache Queries: 20681307
+CC Stats Cache Hit Rate: 0.963482
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10257.100
+"
+20261127_235610,exact,new,rome3,grafo10258.96,data/benchmarks/rome3_350/grafo10258.96.txt,DXZ,DXZ,,1,timeout,,1523.253335,,,,,,,,70793,282,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962628 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10258.96,2026-11-28T19:43:44,"启用DXZ算法求解: grafo10258.96
+rows: 70793
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12678636
+CC Stats Cache Queries: 13170863
+CC Stats Cache Hit Rate: 0.962628
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10258.96
+"
+20261127_235610,exact,new,rome3,grafo10268.97,data/benchmarks/rome3_350/grafo10268.97.txt,DXZ,DXZ,,1,timeout,,1508.578888,,,,,,,,78033,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965012 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10268.97,2026-11-28T20:09:08,"启用DXZ算法求解: grafo10268.97
+rows: 78033
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11654256
+CC Stats Cache Queries: 12076797
+CC Stats Cache Hit Rate: 0.965012
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10268.97
+"
+20261127_235610,exact,new,rome3,grafo10271.100,data/benchmarks/rome3_350/grafo10271.100.txt,DXZ,DXZ,,1,timeout,,1531.072003,,,,,,,,74186,295,,exit=None; tail=DXZ算法求解结束: grafo10271.100  [experiment] process timeout after 1530s,2026-11-28T20:34:16,"启用DXZ算法求解: grafo10271.100
+rows: 74186
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21850456
+CC Stats Cache Queries: 22652586
+CC Stats Cache Hit Rate: 0.964590
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10271.100
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10274.99,data/benchmarks/rome3_350/grafo10274.99.txt,DXZ,DXZ,,1,timeout,,1512.492912,,,,,,,,85186,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963850 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10274.99,2026-11-28T20:59:47,"启用DXZ算法求解: grafo10274.99
+rows: 85186
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10865245
+CC Stats Cache Queries: 11272758
+CC Stats Cache Hit Rate: 0.963850
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10274.99
+"
+20261127_235610,exact,new,rome3,grafo10287.92,data/benchmarks/rome3_350/grafo10287.92.txt,DXZ,DXZ,,1,timeout,,1515.313360,,,,,,,,77992,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962123 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10287.92,2026-11-28T21:25:00,"启用DXZ算法求解: grafo10287.92
+rows: 77992
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12938749
+CC Stats Cache Queries: 13448122
+CC Stats Cache Hit Rate: 0.962123
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10287.92
+"
+20261127_235610,exact,new,rome3,grafo10294.100,data/benchmarks/rome3_350/grafo10294.100.txt,DXZ,DXZ,,1,timeout,,1523.097689,,,,,,,,70878,276,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966208 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10294.100,2026-11-28T21:50:15,"启用DXZ算法求解: grafo10294.100
+rows: 70878
+cols: 276
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21114718
+CC Stats Cache Queries: 21853188
+CC Stats Cache Hit Rate: 0.966208
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10294.100
+"
+20261127_235610,exact,new,rome3,grafo10295.95,data/benchmarks/rome3_350/grafo10295.95.txt,DXZ,DXZ,,1,timeout,,1523.094492,,,,,,,,88751,347,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966314 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10295.95,2026-11-28T22:15:38,"启用DXZ算法求解: grafo10295.95
+rows: 88751
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12904282
+CC Stats Cache Queries: 13354126
+CC Stats Cache Hit Rate: 0.966314
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10295.95
+"
+20261127_235610,exact,new,rome3,grafo10308.96,data/benchmarks/rome3_350/grafo10308.96.txt,DXZ,DXZ,,1,timeout,,1508.293410,,,,,,,,78091,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964258 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10308.96,2026-11-28T22:41:01,"启用DXZ算法求解: grafo10308.96
+rows: 78091
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7931400
+CC Stats Cache Queries: 8225393
+CC Stats Cache Hit Rate: 0.964258
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10308.96
+"
+20261127_235610,exact,new,rome3,grafo10311.91,data/benchmarks/rome3_350/grafo10311.91.txt,DXZ,DXZ,,1,timeout,,1515.264301,,,,,,,,85501,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963467 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10311.91,2026-11-28T23:06:09,"启用DXZ算法求解: grafo10311.91
+rows: 85501
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 26155401
+CC Stats Cache Queries: 27147160
+CC Stats Cache Hit Rate: 0.963467
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10311.91
+"
+20261127_235610,exact,new,rome3,grafo10316.100,data/benchmarks/rome3_350/grafo10316.100.txt,DXZ,DXZ,,1,timeout,,1529.301166,,,,,,,,77868,304,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963916 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10316.100,2026-11-28T23:31:25,"启用DXZ算法求解: grafo10316.100
+rows: 77868
+cols: 304
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24006085
+CC Stats Cache Queries: 24904740
+CC Stats Cache Hit Rate: 0.963916
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10316.100
+"
+20261127_235610,exact,new,rome3,grafo10321.97,data/benchmarks/rome3_350/grafo10321.97.txt,DXZ,DXZ,,1,timeout,,1513.331333,,,,,,,,81591,320,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968369 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10321.97,2026-11-28T23:56:54,"启用DXZ算法求解: grafo10321.97
+rows: 81591
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6842528
+CC Stats Cache Queries: 7066037
+CC Stats Cache Hit Rate: 0.968369
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10321.97
+"
+20261127_235610,exact,new,rome3,grafo10322.97,data/benchmarks/rome3_350/grafo10322.97.txt,DXZ,DXZ,,1,timeout,,1511.435386,,,,,,,,85189,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.974043 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10322.97,2026-11-29T00:22:07,"启用DXZ算法求解: grafo10322.97
+rows: 85189
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4227501
+CC Stats Cache Queries: 4340160
+CC Stats Cache Hit Rate: 0.974043
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10322.97
+"
+20261127_235610,exact,new,rome3,grafo10323.97,data/benchmarks/rome3_350/grafo10323.97.txt,DXZ,DXZ,,1,timeout,,1502.782134,,,,,,,,74408,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973409 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10323.97,2026-11-29T00:47:19,"启用DXZ算法求解: grafo10323.97
+rows: 74408
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 3938206
+CC Stats Cache Queries: 4045788
+CC Stats Cache Hit Rate: 0.973409
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10323.97
+"
+20261127_235610,exact,new,rome3,grafo10329.97,data/benchmarks/rome3_350/grafo10329.97.txt,DXZ,DXZ,,1,timeout,,1514.042816,,,,,,,,89254,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963827 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10329.97,2026-11-29T01:12:22,"启用DXZ算法求解: grafo10329.97
+rows: 89254
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20718433
+CC Stats Cache Queries: 21496018
+CC Stats Cache Hit Rate: 0.963827
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10329.97
+"
+20261127_235610,exact,new,rome3,grafo10331.100,data/benchmarks/rome3_350/grafo10331.100.txt,DXZ,DXZ,,1,timeout,,1530.680764,,,,,,,,85527,334,,exit=None; tail=DXZ算法求解结束: grafo10331.100  [experiment] process timeout after 1530s,2026-11-29T01:37:36,"启用DXZ算法求解: grafo10331.100
+rows: 85527
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23643484
+CC Stats Cache Queries: 24542715
+CC Stats Cache Hit Rate: 0.963361
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10331.100
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10348.99,data/benchmarks/rome3_350/grafo10348.99.txt,DXZ,DXZ,,1,timeout,,1516.350038,,,,,,,,77923,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962044 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10348.99,2026-11-29T02:03:06,"启用DXZ算法求解: grafo10348.99
+rows: 77923
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9830769
+CC Stats Cache Queries: 10218622
+CC Stats Cache Hit Rate: 0.962044
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10348.99
+"
+20261127_235610,exact,new,rome3,grafo10349.94,data/benchmarks/rome3_350/grafo10349.94.txt,DXZ,DXZ,,1,timeout,,1504.724093,,,,,,,,70658,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967231 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10349.94,2026-11-29T02:28:23,"启用DXZ算法求解: grafo10349.94
+rows: 70658
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6989998
+CC Stats Cache Queries: 7226817
+CC Stats Cache Hit Rate: 0.967231
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10349.94
+"
+20261127_235610,exact,new,rome3,grafo10358.95,data/benchmarks/rome3_350/grafo10358.95.txt,DXZ,DXZ,,1,timeout,,1530.998421,,,,,,,,85202,333,,exit=None; tail=DXZ算法求解结束: grafo10358.95  [experiment] process timeout after 1530s,2026-11-29T02:53:27,"启用DXZ算法求解: grafo10358.95
+rows: 85202
+cols: 333
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23514265
+CC Stats Cache Queries: 24281476
+CC Stats Cache Hit Rate: 0.968403
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10358.95
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10360.93,data/benchmarks/rome3_350/grafo10360.93.txt,DXZ,DXZ,,1,timeout,,1504.366612,,,,,,,,70865,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973621 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10360.93,2026-11-29T03:18:58,"启用DXZ算法求解: grafo10360.93
+rows: 70865
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 3948375
+CC Stats Cache Queries: 4055353
+CC Stats Cache Hit Rate: 0.973621
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10360.93
+"
+20261127_235610,exact,new,rome3,grafo10361.97,data/benchmarks/rome3_350/grafo10361.97.txt,DXZ,DXZ,,1,timeout,,1509.688074,,,,,,,,89166,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964227 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10361.97,2026-11-29T03:44:03,"启用DXZ算法求解: grafo10361.97
+rows: 89166
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14771153
+CC Stats Cache Queries: 15319170
+CC Stats Cache Hit Rate: 0.964227
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10361.97
+"
+20261127_235610,exact,new,rome3,grafo10363.98,data/benchmarks/rome3_350/grafo10363.98.txt,DXZ,DXZ,,1,timeout,,1519.606033,,,,,,,,81687,323,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968800 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10363.98,2026-11-29T04:09:12,"启用DXZ算法求解: grafo10363.98
+rows: 81687
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 25734033
+CC Stats Cache Queries: 26562785
+CC Stats Cache Hit Rate: 0.968800
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10363.98
+"
+20261127_235610,exact,new,rome3,grafo10366.99,data/benchmarks/rome3_350/grafo10366.99.txt,DXZ,DXZ,,1,timeout,,1518.056159,,,,,,,,85218,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964663 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10366.99,2026-11-29T04:34:32,"启用DXZ算法求解: grafo10366.99
+rows: 85218
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17582557
+CC Stats Cache Queries: 18226636
+CC Stats Cache Hit Rate: 0.964663
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10366.99
+"
+20261127_235610,exact,new,rome3,grafo10379.95,data/benchmarks/rome3_350/grafo10379.95.txt,DXZ,DXZ,,1,timeout,,1525.693780,,,,,,,,78081,304,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966658 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10379.95,2026-11-29T04:59:50,"启用DXZ算法求解: grafo10379.95
+rows: 78081
+cols: 304
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13975535
+CC Stats Cache Queries: 14457579
+CC Stats Cache Hit Rate: 0.966658
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10379.95
+"
+20261127_235610,exact,new,rome3,grafo10380.98,data/benchmarks/rome3_350/grafo10380.98.txt,DXZ,DXZ,,1,timeout,,1506.755029,,,,,,,,85239,333,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966217 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10380.98,2026-11-29T05:25:16,"启用DXZ算法求解: grafo10380.98
+rows: 85239
+cols: 333
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6717748
+CC Stats Cache Queries: 6952630
+CC Stats Cache Hit Rate: 0.966217
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10380.98
+"
+20261127_235610,exact,new,rome3,grafo10386.99,data/benchmarks/rome3_350/grafo10386.99.txt,DXZ,DXZ,,1,timeout,,1517.266586,,,,,,,,70692,283,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964148 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10386.99,2026-11-29T05:50:23,"启用DXZ算法求解: grafo10386.99
+rows: 70692
+cols: 283
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17689875
+CC Stats Cache Queries: 18347682
+CC Stats Cache Hit Rate: 0.964148
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10386.99
+"
+20261127_235610,exact,new,rome3,grafo10390.95,data/benchmarks/rome3_350/grafo10390.95.txt,DXZ,DXZ,,1,timeout,,1530.456581,,,,,,,,70724,279,,exit=None; tail=DXZ算法求解结束: grafo10390.95  [experiment] process timeout after 1530s,2026-11-29T06:15:40,"启用DXZ算法求解: grafo10390.95
+rows: 70724
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16597341
+CC Stats Cache Queries: 17247458
+CC Stats Cache Hit Rate: 0.962307
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10390.95
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10411.98,data/benchmarks/rome3_350/grafo10411.98.txt,DXZ,DXZ,,1,timeout,,1509.678753,,,,,,,,70607,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962182 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10411.98,2026-11-29T06:41:10,"启用DXZ算法求解: grafo10411.98
+rows: 70607
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10070441
+CC Stats Cache Queries: 10466259
+CC Stats Cache Hit Rate: 0.962182
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10411.98
+"
+20261127_235610,exact,new,rome3,grafo10413.93,data/benchmarks/rome3_350/grafo10413.93.txt,DXZ,DXZ,,1,timeout,,1519.229785,,,,,,,,70645,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964186 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10413.93,2026-11-29T07:06:20,"启用DXZ算法求解: grafo10413.93
+rows: 70645
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19362215
+CC Stats Cache Queries: 20081421
+CC Stats Cache Hit Rate: 0.964186
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10413.93
+"
+20261127_235610,exact,new,rome3,grafo10414.98,data/benchmarks/rome3_350/grafo10414.98.txt,DXZ,DXZ,,1,timeout,,1520.931841,,,,,,,,70794,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965614 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10414.98,2026-11-29T07:31:39,"启用DXZ算法求解: grafo10414.98
+rows: 70794
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13228532
+CC Stats Cache Queries: 13699607
+CC Stats Cache Hit Rate: 0.965614
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10414.98
+"
+20261127_235610,exact,new,rome3,grafo10422.97,data/benchmarks/rome3_350/grafo10422.97.txt,DXZ,DXZ,,1,timeout,,1517.284234,,,,,,,,81687,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964018 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10422.97,2026-11-29T07:57:00,"启用DXZ算法求解: grafo10422.97
+rows: 81687
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11069861
+CC Stats Cache Queries: 11483044
+CC Stats Cache Hit Rate: 0.964018
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10422.97
+"
+20261127_235610,exact,new,rome3,grafo10427.95,data/benchmarks/rome3_350/grafo10427.95.txt,DXZ,DXZ,,1,timeout,,1505.630407,,,,,,,,88681,352,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973258 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10427.95,2026-11-29T08:22:17,"启用DXZ算法求解: grafo10427.95
+rows: 88681
+cols: 352
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 3698246
+CC Stats Cache Queries: 3799861
+CC Stats Cache Hit Rate: 0.973258
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10427.95
+"
+20261127_235610,exact,new,rome3,grafo10429.100,data/benchmarks/rome3_350/grafo10429.100.txt,DXZ,DXZ,,1,timeout,,1509.530949,,,,,,,,88925,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966084 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10429.100,2026-11-29T08:47:23,"启用DXZ算法求解: grafo10429.100
+rows: 88925
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14295850
+CC Stats Cache Queries: 14797732
+CC Stats Cache Hit Rate: 0.966084
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10429.100
+"
+20261127_235610,exact,new,rome3,grafo10431.95,data/benchmarks/rome3_350/grafo10431.95.txt,DXZ,DXZ,,1,timeout,,1527.839661,,,,,,,,89047,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968211 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10431.95,2026-11-29T09:12:33,"启用DXZ算法求解: grafo10431.95
+rows: 89047
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24251522
+CC Stats Cache Queries: 25047757
+CC Stats Cache Hit Rate: 0.968211
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10431.95
+"
+20261127_235610,exact,new,rome3,grafo10433.97,data/benchmarks/rome3_350/grafo10433.97.txt,DXZ,DXZ,,1,timeout,,1513.131014,,,,,,,,85328,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966962 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10433.97,2026-11-29T09:38:00,"启用DXZ算法求解: grafo10433.97
+rows: 85328
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12980190
+CC Stats Cache Queries: 13423678
+CC Stats Cache Hit Rate: 0.966962
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10433.97
+"
+20261127_235610,exact,new,rome3,grafo10437.97,data/benchmarks/rome3_350/grafo10437.97.txt,DXZ,DXZ,,1,timeout,,1518.614733,,,,,,,,85363,329,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966172 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10437.97,2026-11-29T10:03:14,"启用DXZ算法求解: grafo10437.97
+rows: 85363
+cols: 329
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11271948
+CC Stats Cache Queries: 11666607
+CC Stats Cache Hit Rate: 0.966172
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10437.97
+"
+20261127_235610,exact,new,rome3,grafo10440.93,data/benchmarks/rome3_350/grafo10440.93.txt,DXZ,DXZ,,1,timeout,,1504.763252,,,,,,,,77859,310,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964750 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10440.93,2026-11-29T10:28:32,"启用DXZ算法求解: grafo10440.93
+rows: 77859
+cols: 310
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10961400
+CC Stats Cache Queries: 11361907
+CC Stats Cache Hit Rate: 0.964750
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10440.93
+"
+20261127_235610,exact,new,rome3,grafo10448.98,data/benchmarks/rome3_350/grafo10448.98.txt,DXZ,DXZ,,1,timeout,,1511.230010,,,,,,,,81602,317,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966026 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10448.98,2026-11-29T10:53:37,"启用DXZ算法求解: grafo10448.98
+rows: 81602
+cols: 317
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17910046
+CC Stats Cache Queries: 18539916
+CC Stats Cache Hit Rate: 0.966026
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10448.98
+"
+20261127_235610,exact,new,rome3,grafo10451.95,data/benchmarks/rome3_350/grafo10451.95.txt,DXZ,DXZ,,1,timeout,,1514.325396,,,,,,,,88984,344,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965819 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10451.95,2026-11-29T11:18:48,"启用DXZ算法求解: grafo10451.95
+rows: 88984
+cols: 344
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15278976
+CC Stats Cache Queries: 15819717
+CC Stats Cache Hit Rate: 0.965819
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10451.95
+"
+20261127_235610,exact,new,rome3,grafo10464.96,data/benchmarks/rome3_350/grafo10464.96.txt,DXZ,DXZ,,1,timeout,,1507.239609,,,,,,,,78006,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973714 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10464.96,2026-11-29T11:44:02,"启用DXZ算法求解: grafo10464.96
+rows: 78006
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4714824
+CC Stats Cache Queries: 4842104
+CC Stats Cache Hit Rate: 0.973714
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10464.96
+"
+20261127_235610,exact,new,rome3,grafo10481.95,data/benchmarks/rome3_350/grafo10481.95.txt,DXZ,DXZ,,1,timeout,,1515.757066,,,,,,,,77828,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968285 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10481.95,2026-11-29T12:09:10,"启用DXZ算法求解: grafo10481.95
+rows: 77828
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23542030
+CC Stats Cache Queries: 24313118
+CC Stats Cache Hit Rate: 0.968285
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10481.95
+"
+20261127_235610,exact,new,rome3,grafo10490.99,data/benchmarks/rome3_350/grafo10490.99.txt,DXZ,DXZ,,1,timeout,,1510.829760,,,,,,,,74277,297,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967085 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10490.99,2026-11-29T12:34:25,"启用DXZ算法求解: grafo10490.99
+rows: 74277
+cols: 297
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12001688
+CC Stats Cache Queries: 12410165
+CC Stats Cache Hit Rate: 0.967085
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10490.99
+"
+20261127_235610,exact,new,rome3,grafo10495.97,data/benchmarks/rome3_350/grafo10495.97.txt,DXZ,DXZ,,1,timeout,,1508.923463,,,,,,,,85349,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973787 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10495.97,2026-11-29T12:59:36,"启用DXZ算法求解: grafo10495.97
+rows: 85349
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4164140
+CC Stats Cache Queries: 4276231
+CC Stats Cache Hit Rate: 0.973787
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10495.97
+"
+20261127_235610,exact,new,rome3,grafo10503.100,data/benchmarks/rome3_350/grafo10503.100.txt,DXZ,DXZ,,1,timeout,,1512.125860,,,,,,,,89050,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965218 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10503.100,2026-11-29T13:24:45,"启用DXZ算法求解: grafo10503.100
+rows: 89050
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11408299
+CC Stats Cache Queries: 11819403
+CC Stats Cache Hit Rate: 0.965218
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10503.100
+"
+20261127_235610,exact,new,rome3,grafo10506.98,data/benchmarks/rome3_350/grafo10506.98.txt,DXZ,DXZ,,1,timeout,,1509.131175,,,,,,,,85348,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964720 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10506.98,2026-11-29T13:49:57,"启用DXZ算法求解: grafo10506.98
+rows: 85348
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8164493
+CC Stats Cache Queries: 8463070
+CC Stats Cache Hit Rate: 0.964720
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10506.98
+"
+20261127_235610,exact,new,rome3,grafo10507.93,data/benchmarks/rome3_350/grafo10507.93.txt,DXZ,DXZ,,1,timeout,,1510.252138,,,,,,,,81790,316,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966205 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10507.93,2026-11-29T14:15:07,"启用DXZ算法求解: grafo10507.93
+rows: 81790
+cols: 316
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17342529
+CC Stats Cache Queries: 17949119
+CC Stats Cache Hit Rate: 0.966205
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10507.93
+"
+20261127_235610,exact,new,rome3,grafo10517.93,data/benchmarks/rome3_350/grafo10517.93.txt,DXZ,DXZ,,1,timeout,,1508.898890,,,,,,,,88568,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968233 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10517.93,2026-11-29T14:40:17,"启用DXZ算法求解: grafo10517.93
+rows: 88568
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9431510
+CC Stats Cache Queries: 9740952
+CC Stats Cache Hit Rate: 0.968233
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10517.93
+"
+20261127_235610,exact,new,rome3,grafo10518.94,data/benchmarks/rome3_350/grafo10518.94.txt,DXZ,DXZ,,1,timeout,,1518.450661,,,,,,,,74283,298,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963927 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10518.94,2026-11-29T15:05:26,"启用DXZ算法求解: grafo10518.94
+rows: 74283
+cols: 298
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9004768
+CC Stats Cache Queries: 9341757
+CC Stats Cache Hit Rate: 0.963927
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10518.94
+"
+20261127_235610,exact,new,rome3,grafo10520.99,data/benchmarks/rome3_350/grafo10520.99.txt,DXZ,DXZ,,1,timeout,,1514.004919,,,,,,,,77958,304,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963334 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10520.99,2026-11-29T15:30:44,"启用DXZ算法求解: grafo10520.99
+rows: 77958
+cols: 304
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22938268
+CC Stats Cache Queries: 23811339
+CC Stats Cache Hit Rate: 0.963334
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10520.99
+"
+20261127_235610,exact,new,rome3,grafo10524.97,data/benchmarks/rome3_350/grafo10524.97.txt,DXZ,DXZ,,1,timeout,,1525.687403,,,,,,,,70623,276,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966341 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10524.97,2026-11-29T15:55:58,"启用DXZ算法求解: grafo10524.97
+rows: 70623
+cols: 276
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15607289
+CC Stats Cache Queries: 16150920
+CC Stats Cache Hit Rate: 0.966341
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10524.97
+"
+20261127_235610,exact,new,rome3,grafo10526.97,data/benchmarks/rome3_350/grafo10526.97.txt,DXZ,DXZ,,1,timeout,,1508.376593,,,,,,,,81648,322,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973639 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10526.97,2026-11-29T16:21:24,"启用DXZ算法求解: grafo10526.97
+rows: 81648
+cols: 322
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4661758
+CC Stats Cache Queries: 4787976
+CC Stats Cache Hit Rate: 0.973639
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10526.97
+"
+20261127_235610,exact,new,rome3,grafo10528.98,data/benchmarks/rome3_350/grafo10528.98.txt,DXZ,DXZ,,1,timeout,,1511.226389,,,,,,,,85068,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962814 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10528.98,2026-11-29T16:46:32,"启用DXZ算法求解: grafo10528.98
+rows: 85068
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21904083
+CC Stats Cache Queries: 22750078
+CC Stats Cache Hit Rate: 0.962814
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10528.98
+"
+20261127_235610,exact,new,rome3,grafo10529.98,data/benchmarks/rome3_350/grafo10529.98.txt,DXZ,DXZ,,1,timeout,,1513.481090,,,,,,,,77916,310,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967285 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10529.98,2026-11-29T17:11:43,"启用DXZ算法求解: grafo10529.98
+rows: 77916
+cols: 310
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10409509
+CC Stats Cache Queries: 10761579
+CC Stats Cache Hit Rate: 0.967285
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10529.98
+"
+20261127_235610,exact,new,rome3,grafo10542.100,data/benchmarks/rome3_350/grafo10542.100.txt,DXZ,DXZ,,1,timeout,,1508.317010,,,,,,,,70618,276,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966534 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10542.100,2026-11-29T17:36:57,"启用DXZ算法求解: grafo10542.100
+rows: 70618
+cols: 276
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11246139
+CC Stats Cache Queries: 11635535
+CC Stats Cache Hit Rate: 0.966534
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10542.100
+"
+20261127_235610,exact,new,rome3,grafo10557.98,data/benchmarks/rome3_350/grafo10557.98.txt,DXZ,DXZ,,1,timeout,,1511.230395,,,,,,,,85232,331,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968290 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10557.98,2026-11-29T18:02:05,"启用DXZ算法求解: grafo10557.98
+rows: 85232
+cols: 331
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23074013
+CC Stats Cache Queries: 23829662
+CC Stats Cache Hit Rate: 0.968290
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10557.98
+"
+20261127_235610,exact,new,rome3,grafo10558.97,data/benchmarks/rome3_350/grafo10558.97.txt,DXZ,DXZ,,1,timeout,,1517.396989,,,,,,,,78265,304,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963061 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10558.97,2026-11-29T18:27:16,"启用DXZ算法求解: grafo10558.97
+rows: 78265
+cols: 304
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18511605
+CC Stats Cache Queries: 19221631
+CC Stats Cache Hit Rate: 0.963061
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10558.97
+"
+20261127_235610,exact,new,rome3,grafo10559.98,data/benchmarks/rome3_350/grafo10559.98.txt,DXZ,DXZ,,1,timeout,,1513.613627,,,,,,,,81692,316,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966604 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10559.98,2026-11-29T18:52:34,"启用DXZ算法求解: grafo10559.98
+rows: 81692
+cols: 316
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8803763
+CC Stats Cache Queries: 9107930
+CC Stats Cache Hit Rate: 0.966604
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10559.98
+"
+20261127_235610,exact,new,rome3,grafo10561.97,data/benchmarks/rome3_350/grafo10561.97.txt,DXZ,DXZ,,1,timeout,,1512.679335,,,,,,,,70626,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962508 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10561.97,2026-11-29T19:17:47,"启用DXZ算法求解: grafo10561.97
+rows: 70626
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20132221
+CC Stats Cache Queries: 20916416
+CC Stats Cache Hit Rate: 0.962508
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10561.97
+"
+20261127_235610,exact,new,rome3,grafo10571.93,data/benchmarks/rome3_350/grafo10571.93.txt,DXZ,DXZ,,1,timeout,,1530.708625,,,,,,,,77950,308,,exit=None; tail=DXZ算法求解结束: grafo10571.93  [experiment] process timeout after 1530s,2026-11-29T19:43:00,"启用DXZ算法求解: grafo10571.93
+rows: 77950
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10799359
+CC Stats Cache Queries: 11213182
+CC Stats Cache Hit Rate: 0.963095
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10571.93
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10573.93,data/benchmarks/rome3_350/grafo10573.93.txt,DXZ,DXZ,,1,timeout,,1513.838809,,,,,,,,81729,322,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964907 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10573.93,2026-11-29T20:08:31,"启用DXZ算法求解: grafo10573.93
+rows: 81729
+cols: 322
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20137075
+CC Stats Cache Queries: 20869447
+CC Stats Cache Hit Rate: 0.964907
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10573.93
+"
+20261127_235610,exact,new,rome3,grafo10580.98,data/benchmarks/rome3_350/grafo10580.98.txt,DXZ,DXZ,,1,timeout,,1514.671757,,,,,,,,88802,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967010 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10580.98,2026-11-29T20:33:45,"启用DXZ算法求解: grafo10580.98
+rows: 88802
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19764259
+CC Stats Cache Queries: 20438524
+CC Stats Cache Hit Rate: 0.967010
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10580.98
+"
+20261127_235610,exact,new,rome3,grafo10594.94,data/benchmarks/rome3_350/grafo10594.94.txt,DXZ,DXZ,,1,timeout,,1520.141046,,,,,,,,78158,311,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963381 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10594.94,2026-11-29T20:58:59,"启用DXZ算法求解: grafo10594.94
+rows: 78158
+cols: 311
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12309330
+CC Stats Cache Queries: 12777221
+CC Stats Cache Hit Rate: 0.963381
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10594.94
+"
+20261127_235610,exact,new,rome3,grafo10607.94,data/benchmarks/rome3_350/grafo10607.94.txt,DXZ,DXZ,,1,timeout,,1510.825761,,,,,,,,85289,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964332 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10607.94,2026-11-29T21:24:20,"启用DXZ算法求解: grafo10607.94
+rows: 85289
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9842508
+CC Stats Cache Queries: 10206554
+CC Stats Cache Hit Rate: 0.964332
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10607.94
+"
+20261127_235610,exact,new,rome3,grafo10609.100,data/benchmarks/rome3_350/grafo10609.100.txt,DXZ,DXZ,,1,timeout,,1508.103560,,,,,,,,70671,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966214 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10609.100,2026-11-29T21:49:30,"启用DXZ算法求解: grafo10609.100
+rows: 70671
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14853944
+CC Stats Cache Queries: 15373352
+CC Stats Cache Hit Rate: 0.966214
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10609.100
+"
+20261127_235610,exact,new,rome3,grafo10610.95,data/benchmarks/rome3_350/grafo10610.95.txt,DXZ,DXZ,,1,timeout,,1515.170708,,,,,,,,81463,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967035 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10610.95,2026-11-29T22:14:38,"启用DXZ算法求解: grafo10610.95
+rows: 81463
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17036047
+CC Stats Cache Queries: 17616786
+CC Stats Cache Hit Rate: 0.967035
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10610.95
+"
+20261127_235610,exact,new,rome3,grafo10611.94,data/benchmarks/rome3_350/grafo10611.94.txt,DXZ,DXZ,,1,timeout,,1523.675416,,,,,,,,78112,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966574 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10611.94,2026-11-29T22:39:54,"启用DXZ算法求解: grafo10611.94
+rows: 78112
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13033384
+CC Stats Cache Queries: 13484103
+CC Stats Cache Hit Rate: 0.966574
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10611.94
+"
+20261127_235610,exact,new,rome3,grafo10613.96,data/benchmarks/rome3_350/grafo10613.96.txt,DXZ,DXZ,,1,timeout,,1508.894990,,,,,,,,88920,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966555 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10613.96,2026-11-29T23:05:17,"启用DXZ算法求解: grafo10613.96
+rows: 88920
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14246994
+CC Stats Cache Queries: 14739970
+CC Stats Cache Hit Rate: 0.966555
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10613.96
+"
+20261127_235610,exact,new,rome3,grafo10614.92,data/benchmarks/rome3_350/grafo10614.92.txt,DXZ,DXZ,,1,timeout,,1514.194317,,,,,,,,74408,291,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963119 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10614.92,2026-11-29T23:30:26,"启用DXZ算法求解: grafo10614.92
+rows: 74408
+cols: 291
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24701718
+CC Stats Cache Queries: 25647641
+CC Stats Cache Hit Rate: 0.963119
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10614.92
+"
+20261127_235610,exact,new,rome3,grafo10627.96,data/benchmarks/rome3_350/grafo10627.96.txt,DXZ,DXZ,,1,timeout,,1530.720872,,,,,,,,70635,275,,exit=None; tail=DXZ算法求解结束: grafo10627.96  [experiment] process timeout after 1530s,2026-11-29T23:55:40,"启用DXZ算法求解: grafo10627.96
+rows: 70635
+cols: 275
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18069808
+CC Stats Cache Queries: 18752202
+CC Stats Cache Hit Rate: 0.963610
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10627.96
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10629.100,data/benchmarks/rome3_350/grafo10629.100.txt,DXZ,DXZ,,1,timeout,,1507.520079,,,,,,,,74152,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965596 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10629.100,2026-11-30T00:21:11,"启用DXZ算法求解: grafo10629.100
+rows: 74152
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12055154
+CC Stats Cache Queries: 12484675
+CC Stats Cache Hit Rate: 0.965596
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10629.100
+"
+20261127_235610,exact,new,rome3,grafo10631.98,data/benchmarks/rome3_350/grafo10631.98.txt,DXZ,DXZ,,1,timeout,,1512.532060,,,,,,,,81708,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963911 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10631.98,2026-11-30T00:46:19,"启用DXZ算法求解: grafo10631.98
+rows: 81708
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19469747
+CC Stats Cache Queries: 20198689
+CC Stats Cache Hit Rate: 0.963911
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10631.98
+"
+20261127_235610,exact,new,rome3,grafo10636.95,data/benchmarks/rome3_350/grafo10636.95.txt,DXZ,DXZ,,1,timeout,,1528.995951,,,,,,,,81787,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967399 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10636.95,2026-11-30T01:11:31,"启用DXZ算法求解: grafo10636.95
+rows: 81787
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19987770
+CC Stats Cache Queries: 20661348
+CC Stats Cache Hit Rate: 0.967399
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10636.95
+"
+20261127_235610,exact,new,rome3,grafo10641.99,data/benchmarks/rome3_350/grafo10641.99.txt,DXZ,DXZ,,1,timeout,,1506.419005,,,,,,,,71088,282,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968004 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10641.99,2026-11-30T01:37:00,"启用DXZ算法求解: grafo10641.99
+rows: 71088
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6077640
+CC Stats Cache Queries: 6278531
+CC Stats Cache Hit Rate: 0.968004
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10641.99
+"
+20261127_235610,exact,new,rome3,grafo10645.95,data/benchmarks/rome3_350/grafo10645.95.txt,DXZ,DXZ,,1,timeout,,1520.342438,,,,,,,,89063,343,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966416 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10645.95,2026-11-30T02:02:07,"启用DXZ算法求解: grafo10645.95
+rows: 89063
+cols: 343
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13434885
+CC Stats Cache Queries: 13901766
+CC Stats Cache Hit Rate: 0.966416
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10645.95
+"
+20261127_235610,exact,new,rome3,grafo10647.98,data/benchmarks/rome3_350/grafo10647.98.txt,DXZ,DXZ,,1,timeout,,1512.122550,,,,,,,,74455,297,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965807 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10647.98,2026-11-30T02:27:27,"启用DXZ算法求解: grafo10647.98
+rows: 74455
+cols: 297
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6796692
+CC Stats Cache Queries: 7037318
+CC Stats Cache Hit Rate: 0.965807
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10647.98
+"
+20261127_235610,exact,new,rome3,grafo10672.98,data/benchmarks/rome3_350/grafo10672.98.txt,DXZ,DXZ,,1,timeout,,1511.105599,,,,,,,,74232,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966671 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10672.98,2026-11-30T02:52:39,"启用DXZ算法求解: grafo10672.98
+rows: 74232
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18586622
+CC Stats Cache Queries: 19227458
+CC Stats Cache Hit Rate: 0.966671
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10672.98
+"
+20261127_235610,exact,new,rome3,grafo10673.93,data/benchmarks/rome3_350/grafo10673.93.txt,DXZ,DXZ,,1,timeout,,1511.280451,,,,,,,,74476,298,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967829 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10673.93,2026-11-30T03:17:50,"启用DXZ算法求解: grafo10673.93
+rows: 74476
+cols: 298
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18409538
+CC Stats Cache Queries: 19021487
+CC Stats Cache Hit Rate: 0.967829
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10673.93
+"
+20261127_235610,exact,new,rome3,grafo10675.95,data/benchmarks/rome3_350/grafo10675.95.txt,DXZ,DXZ,,1,timeout,,1521.470984,,,,,,,,85446,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968619 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10675.95,2026-11-30T03:43:01,"启用DXZ算法求解: grafo10675.95
+rows: 85446
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21251024
+CC Stats Cache Queries: 21939512
+CC Stats Cache Hit Rate: 0.968619
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10675.95
+"
+20261127_235610,exact,new,rome3,grafo10679.100,data/benchmarks/rome3_350/grafo10679.100.txt,DXZ,DXZ,,1,timeout,,1514.242252,,,,,,,,70778,284,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963802 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10679.100,2026-11-30T04:08:23,"启用DXZ算法求解: grafo10679.100
+rows: 70778
+cols: 284
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8995438
+CC Stats Cache Queries: 9333288
+CC Stats Cache Hit Rate: 0.963802
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10679.100
+"
+20261127_235610,exact,new,rome3,grafo10680.95,data/benchmarks/rome3_350/grafo10680.95.txt,DXZ,DXZ,,1,timeout,,1511.794826,,,,,,,,81647,323,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965681 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10680.95,2026-11-30T04:33:37,"启用DXZ算法求解: grafo10680.95
+rows: 81647
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10838421
+CC Stats Cache Queries: 11223608
+CC Stats Cache Hit Rate: 0.965681
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10680.95
+"
+20261127_235610,exact,new,rome3,grafo10687.96,data/benchmarks/rome3_350/grafo10687.96.txt,DXZ,DXZ,,1,timeout,,1518.969598,,,,,,,,81630,320,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967029 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10687.96,2026-11-30T04:58:49,"启用DXZ算法求解: grafo10687.96
+rows: 81630
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19396701
+CC Stats Cache Queries: 20058044
+CC Stats Cache Hit Rate: 0.967029
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10687.96
+"
+20261127_235610,exact,new,rome3,grafo10705.97,data/benchmarks/rome3_350/grafo10705.97.txt,DXZ,DXZ,,1,timeout,,1508.741498,,,,,,,,89187,351,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973878 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10705.97,2026-11-30T05:24:08,"启用DXZ算法求解: grafo10705.97
+rows: 89187
+cols: 351
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4762304
+CC Stats Cache Queries: 4890041
+CC Stats Cache Hit Rate: 0.973878
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10705.97
+"
+20261127_235610,exact,new,rome3,grafo10709.98,data/benchmarks/rome3_350/grafo10709.98.txt,DXZ,DXZ,,1,timeout,,1522.171645,,,,,,,,88810,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962846 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10709.98,2026-11-30T05:49:17,"启用DXZ算法求解: grafo10709.98
+rows: 88810
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13626313
+CC Stats Cache Queries: 14152127
+CC Stats Cache Hit Rate: 0.962846
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10709.98
+"
+20261127_235610,exact,new,rome3,grafo10718.98,data/benchmarks/rome3_350/grafo10718.98.txt,DXZ,DXZ,,1,timeout,,1516.077510,,,,,,,,85404,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964776 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10718.98,2026-11-30T06:14:39,"启用DXZ算法求解: grafo10718.98
+rows: 85404
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13178235
+CC Stats Cache Queries: 13659369
+CC Stats Cache Hit Rate: 0.964776
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10718.98
+"
+20261127_235610,exact,new,rome3,grafo10719.96,data/benchmarks/rome3_350/grafo10719.96.txt,DXZ,DXZ,,1,timeout,,1510.031816,,,,,,,,70654,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.960905 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10719.96,2026-11-30T06:39:55,"启用DXZ算法求解: grafo10719.96
+rows: 70654
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14501093
+CC Stats Cache Queries: 15091080
+CC Stats Cache Hit Rate: 0.960905
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10719.96
+"
+20261127_235610,exact,new,rome3,grafo10720.96,data/benchmarks/rome3_350/grafo10720.96.txt,DXZ,DXZ,,1,timeout,,1525.996248,,,,,,,,85335,338,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964093 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10720.96,2026-11-30T07:05:05,"启用DXZ算法求解: grafo10720.96
+rows: 85335
+cols: 338
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16915671
+CC Stats Cache Queries: 17545681
+CC Stats Cache Hit Rate: 0.964093
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10720.96
+"
+20261127_235610,exact,new,rome3,grafo10725.99,data/benchmarks/rome3_350/grafo10725.99.txt,DXZ,DXZ,,1,timeout,,1510.259546,,,,,,,,88808,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966484 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10725.99,2026-11-30T07:30:31,"启用DXZ算法求解: grafo10725.99
+rows: 88808
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14371390
+CC Stats Cache Queries: 14869768
+CC Stats Cache Hit Rate: 0.966484
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10725.99
+"
+20261127_235610,exact,new,rome3,grafo10738.96,data/benchmarks/rome3_350/grafo10738.96.txt,DXZ,DXZ,,1,timeout,,1525.707505,,,,,,,,70596,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962394 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10738.96,2026-11-30T07:55:41,"启用DXZ算法求解: grafo10738.96
+rows: 70596
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15561705
+CC Stats Cache Queries: 16169790
+CC Stats Cache Hit Rate: 0.962394
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10738.96
+"
+20261127_235610,exact,new,rome3,grafo10741.92,data/benchmarks/rome3_350/grafo10741.92.txt,DXZ,DXZ,,1,timeout,,1515.753527,,,,,,,,77842,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966007 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10741.92,2026-11-30T08:21:07,"启用DXZ算法求解: grafo10741.92
+rows: 77842
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13741964
+CC Stats Cache Queries: 14225532
+CC Stats Cache Hit Rate: 0.966007
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10741.92
+"
+20261127_235610,exact,new,rome3,grafo10744.96,data/benchmarks/rome3_350/grafo10744.96.txt,DXZ,DXZ,,1,timeout,,1518.363669,,,,,,,,89069,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967305 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10744.96,2026-11-30T08:46:23,"启用DXZ算法求解: grafo10744.96
+rows: 89069
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8061049
+CC Stats Cache Queries: 8333513
+CC Stats Cache Hit Rate: 0.967305
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10744.96
+"
+20261127_235610,exact,new,rome3,grafo10757.96,data/benchmarks/rome3_350/grafo10757.96.txt,DXZ,DXZ,,1,timeout,,1508.560648,,,,,,,,88832,352,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964839 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10757.96,2026-11-30T09:11:41,"启用DXZ算法求解: grafo10757.96
+rows: 88832
+cols: 352
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12097816
+CC Stats Cache Queries: 12538693
+CC Stats Cache Hit Rate: 0.964839
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10757.96
+"
+20261127_235610,exact,new,rome3,grafo10762.99,data/benchmarks/rome3_350/grafo10762.99.txt,DXZ,DXZ,,1,timeout,,1520.427241,,,,,,,,78214,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967801 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10762.99,2026-11-30T09:36:50,"启用DXZ算法求解: grafo10762.99
+rows: 78214
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19351329
+CC Stats Cache Queries: 19995158
+CC Stats Cache Hit Rate: 0.967801
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10762.99
+"
+20261127_235610,exact,new,rome3,grafo10764.96,data/benchmarks/rome3_350/grafo10764.96.txt,DXZ,DXZ,,1,timeout,,1517.554914,,,,,,,,70681,275,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962326 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10764.96,2026-11-30T10:02:10,"启用DXZ算法求解: grafo10764.96
+rows: 70681
+cols: 275
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24081014
+CC Stats Cache Queries: 25023750
+CC Stats Cache Hit Rate: 0.962326
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10764.96
+"
+20261127_235610,exact,new,rome3,grafo10777.100,data/benchmarks/rome3_350/grafo10777.100.txt,DXZ,DXZ,,1,timeout,,1524.664191,,,,,,,,81701,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966206 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10777.100,2026-11-30T10:27:28,"启用DXZ算法求解: grafo10777.100
+rows: 81701
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11141709
+CC Stats Cache Queries: 11531397
+CC Stats Cache Hit Rate: 0.966206
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10777.100
+"
+20261127_235610,exact,new,rome3,grafo10786.100,data/benchmarks/rome3_350/grafo10786.100.txt,DXZ,DXZ,,1,timeout,,1517.754178,,,,,,,,74424,289,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964387 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10786.100,2026-11-30T10:52:52,"启用DXZ算法求解: grafo10786.100
+rows: 74424
+cols: 289
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11655312
+CC Stats Cache Queries: 12085718
+CC Stats Cache Hit Rate: 0.964387
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10786.100
+"
+20261127_235610,exact,new,rome3,grafo10788.98,data/benchmarks/rome3_350/grafo10788.98.txt,DXZ,DXZ,,1,timeout,,1514.437555,,,,,,,,81478,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967223 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10788.98,2026-11-30T11:18:10,"启用DXZ算法求解: grafo10788.98
+rows: 81478
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7555071
+CC Stats Cache Queries: 7811097
+CC Stats Cache Hit Rate: 0.967223
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10788.98
+"
+20261127_235610,exact,new,rome3,grafo10793.95,data/benchmarks/rome3_350/grafo10793.95.txt,DXZ,DXZ,,1,timeout,,1509.059532,,,,,,,,89058,347,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964725 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10793.95,2026-11-30T11:43:24,"启用DXZ算法求解: grafo10793.95
+rows: 89058
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12020564
+CC Stats Cache Queries: 12460090
+CC Stats Cache Hit Rate: 0.964725
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10793.95
+"
+20261127_235610,exact,new,rome3,grafo10794.100,data/benchmarks/rome3_350/grafo10794.100.txt,DXZ,DXZ,,1,timeout,,1523.260073,,,,,,,,85276,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964384 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10794.100,2026-11-30T12:08:33,"启用DXZ算法求解: grafo10794.100
+rows: 85276
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20142532
+CC Stats Cache Queries: 20886433
+CC Stats Cache Hit Rate: 0.964384
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10794.100
+"
+20261127_235610,exact,new,rome3,grafo10803.99,data/benchmarks/rome3_350/grafo10803.99.txt,DXZ,DXZ,,1,timeout,,1527.960417,,,,,,,,74402,295,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962875 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10803.99,2026-11-30T12:33:57,"启用DXZ算法求解: grafo10803.99
+rows: 74402
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12861013
+CC Stats Cache Queries: 13356884
+CC Stats Cache Hit Rate: 0.962875
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10803.99
+"
+20261127_235610,exact,new,rome3,grafo10805.98,data/benchmarks/rome3_350/grafo10805.98.txt,DXZ,DXZ,,1,timeout,,1507.492959,,,,,,,,89031,342,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965952 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10805.98,2026-11-30T12:59:25,"启用DXZ算法求解: grafo10805.98
+rows: 89031
+cols: 342
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11717702
+CC Stats Cache Queries: 12130733
+CC Stats Cache Hit Rate: 0.965952
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10805.98
+"
+20261127_235610,exact,new,rome3,grafo10809.99,data/benchmarks/rome3_350/grafo10809.99.txt,DXZ,DXZ,,1,timeout,,1528.311832,,,,,,,,89091,353,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966827 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10809.99,2026-11-30T13:24:32,"启用DXZ算法求解: grafo10809.99
+rows: 89091
+cols: 353
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24225055
+CC Stats Cache Queries: 25056248
+CC Stats Cache Hit Rate: 0.966827
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10809.99
+"
+20261127_235610,exact,new,rome3,grafo10813.93,data/benchmarks/rome3_350/grafo10813.93.txt,DXZ,DXZ,,1,timeout,,1516.721979,,,,,,,,85367,329,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966104 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10813.93,2026-11-30T13:50:01,"启用DXZ算法求解: grafo10813.93
+rows: 85367
+cols: 329
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19208065
+CC Stats Cache Queries: 19881981
+CC Stats Cache Hit Rate: 0.966104
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10813.93
+"
+20261127_235610,exact,new,rome3,grafo10815.97,data/benchmarks/rome3_350/grafo10815.97.txt,DXZ,DXZ,,1,timeout,,1524.372100,,,,,,,,81692,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966173 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10815.97,2026-11-30T14:15:17,"启用DXZ算法求解: grafo10815.97
+rows: 81692
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13353344
+CC Stats Cache Queries: 13820856
+CC Stats Cache Hit Rate: 0.966173
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10815.97
+"
+20261127_235610,exact,new,rome3,grafo10817.96,data/benchmarks/rome3_350/grafo10817.96.txt,DXZ,DXZ,,1,timeout,,1507.914730,,,,,,,,70868,282,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964672 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10817.96,2026-11-30T14:40:42,"启用DXZ算法求解: grafo10817.96
+rows: 70868
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11692858
+CC Stats Cache Queries: 12121071
+CC Stats Cache Hit Rate: 0.964672
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10817.96
+"
+20261127_235610,exact,new,rome3,grafo10822.97,data/benchmarks/rome3_350/grafo10822.97.txt,DXZ,DXZ,,1,timeout,,1531.051871,,,,,,,,74212,294,,exit=None; tail=DXZ算法求解结束: grafo10822.97  [experiment] process timeout after 1530s,2026-11-30T15:05:50,"启用DXZ算法求解: grafo10822.97
+rows: 74212
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19363647
+CC Stats Cache Queries: 20047924
+CC Stats Cache Hit Rate: 0.965868
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10822.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10823.96,data/benchmarks/rome3_350/grafo10823.96.txt,DXZ,DXZ,,1,timeout,,1503.814666,,,,,,,,85444,333,0,exit=0; tail=CC Stats Cache Hit Rate: 0.971389 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10823.96,2026-11-30T15:31:21,"启用DXZ算法求解: grafo10823.96
+rows: 85444
+cols: 333
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5338729
+CC Stats Cache Queries: 5495974
+CC Stats Cache Hit Rate: 0.971389
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10823.96
+"
+20261127_235610,exact,new,rome3,grafo10828.97,data/benchmarks/rome3_350/grafo10828.97.txt,DXZ,DXZ,,1,timeout,,1526.137117,,,,,,,,85413,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963448 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10828.97,2026-11-30T15:56:24,"启用DXZ算法求解: grafo10828.97
+rows: 85413
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23615241
+CC Stats Cache Queries: 24511170
+CC Stats Cache Hit Rate: 0.963448
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10828.97
+"
+20261127_235610,exact,new,rome3,grafo10833.98,data/benchmarks/rome3_350/grafo10833.98.txt,DXZ,DXZ,,1,timeout,,1524.617577,,,,,,,,74252,295,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962663 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10833.98,2026-11-30T16:21:51,"启用DXZ算法求解: grafo10833.98
+rows: 74252
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13565613
+CC Stats Cache Queries: 14091750
+CC Stats Cache Hit Rate: 0.962663
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10833.98
+"
+20261127_235610,exact,new,rome3,grafo10837.95,data/benchmarks/rome3_350/grafo10837.95.txt,DXZ,DXZ,,1,timeout,,1512.324111,,,,,,,,74276,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965155 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10837.95,2026-11-30T16:47:15,"启用DXZ算法求解: grafo10837.95
+rows: 74276
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10894336
+CC Stats Cache Queries: 11287650
+CC Stats Cache Hit Rate: 0.965155
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10837.95
+"
+20261127_235610,exact,new,rome3,grafo10848.94,data/benchmarks/rome3_350/grafo10848.94.txt,DXZ,DXZ,,1,timeout,,1522.679178,,,,,,,,85168,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966635 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10848.94,2026-11-30T17:12:27,"启用DXZ算法求解: grafo10848.94
+rows: 85168
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18312365
+CC Stats Cache Queries: 18944454
+CC Stats Cache Hit Rate: 0.966635
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10848.94
+"
+20261127_235610,exact,new,rome3,grafo10851.95,data/benchmarks/rome3_350/grafo10851.95.txt,DXZ,DXZ,,1,timeout,,1513.001089,,,,,,,,81987,318,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962033 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10851.95,2026-11-30T17:37:50,"启用DXZ算法求解: grafo10851.95
+rows: 81987
+cols: 318
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13386946
+CC Stats Cache Queries: 13915265
+CC Stats Cache Hit Rate: 0.962033
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10851.95
+"
+20261127_235610,exact,new,rome3,grafo10867.95,data/benchmarks/rome3_350/grafo10867.95.txt,DXZ,DXZ,,1,timeout,,1528.036998,,,,,,,,70869,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964119 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10867.95,2026-11-30T18:03:03,"启用DXZ算法求解: grafo10867.95
+rows: 70869
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17962756
+CC Stats Cache Queries: 18631263
+CC Stats Cache Hit Rate: 0.964119
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10867.95
+"
+20261127_235610,exact,new,rome3,grafo10869.96,data/benchmarks/rome3_350/grafo10869.96.txt,DXZ,DXZ,,1,timeout,,1507.708379,,,,,,,,88805,344,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965758 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10869.96,2026-11-30T18:28:31,"启用DXZ算法求解: grafo10869.96
+rows: 88805
+cols: 344
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6870578
+CC Stats Cache Queries: 7114185
+CC Stats Cache Hit Rate: 0.965758
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10869.96
+"
+20261127_235610,exact,new,rome3,grafo10871.95,data/benchmarks/rome3_350/grafo10871.95.txt,DXZ,DXZ,,1,timeout,,1524.086878,,,,,,,,85504,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967596 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10871.95,2026-11-30T18:53:39,"启用DXZ算法求解: grafo10871.95
+rows: 85504
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16007260
+CC Stats Cache Queries: 16543326
+CC Stats Cache Hit Rate: 0.967596
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10871.95
+"
+20261127_235610,exact,new,rome3,grafo10873.97,data/benchmarks/rome3_350/grafo10873.97.txt,DXZ,DXZ,,1,timeout,,1504.966187,,,,,,,,78033,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973734 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10873.97,2026-11-30T19:19:03,"启用DXZ算法求解: grafo10873.97
+rows: 78033
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4739450
+CC Stats Cache Queries: 4867295
+CC Stats Cache Hit Rate: 0.973734
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10873.97
+"
+20261127_235610,exact,new,rome3,grafo10894.97,data/benchmarks/rome3_350/grafo10894.97.txt,DXZ,DXZ,,1,timeout,,1530.957472,,,,,,,,89001,350,,exit=None; tail=DXZ算法求解结束: grafo10894.97  [experiment] process timeout after 1530s,2026-11-30T19:44:08,"启用DXZ算法求解: grafo10894.97
+rows: 89001
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21844339
+CC Stats Cache Queries: 22646553
+CC Stats Cache Hit Rate: 0.964577
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10894.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10895.98,data/benchmarks/rome3_350/grafo10895.98.txt,DXZ,DXZ,,1,timeout,,1504.273384,,,,,,,,74351,293,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973816 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10895.98,2026-11-30T20:09:39,"启用DXZ算法求解: grafo10895.98
+rows: 74351
+cols: 293
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4322476
+CC Stats Cache Queries: 4438701
+CC Stats Cache Hit Rate: 0.973816
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10895.98
+"
+20261127_235610,exact,new,rome3,grafo10899.96,data/benchmarks/rome3_350/grafo10899.96.txt,DXZ,DXZ,,1,timeout,,1512.253177,,,,,,,,85377,331,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962835 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10899.96,2026-11-30T20:34:43,"启用DXZ算法求解: grafo10899.96
+rows: 85377
+cols: 331
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17630539
+CC Stats Cache Queries: 18311075
+CC Stats Cache Hit Rate: 0.962835
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10899.96
+"
+20261127_235610,exact,new,rome3,grafo10900.93,data/benchmarks/rome3_350/grafo10900.93.txt,DXZ,DXZ,,1,timeout,,1530.748872,,,,,,,,70566,278,,exit=None; tail=DXZ算法求解结束: grafo10900.93  [experiment] process timeout after 1530s,2026-11-30T20:59:55,"启用DXZ算法求解: grafo10900.93
+rows: 70566
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 29462611
+CC Stats Cache Queries: 30544480
+CC Stats Cache Hit Rate: 0.964581
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10900.93
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10913.97,data/benchmarks/rome3_350/grafo10913.97.txt,DXZ,DXZ,,1,timeout,,1512.739651,,,,,,,,85288,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966558 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10913.97,2026-11-30T21:25:26,"启用DXZ算法求解: grafo10913.97
+rows: 85288
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15792255
+CC Stats Cache Queries: 16338647
+CC Stats Cache Hit Rate: 0.966558
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10913.97
+"
+20261127_235610,exact,new,rome3,grafo10915.97,data/benchmarks/rome3_350/grafo10915.97.txt,DXZ,DXZ,,1,timeout,,1530.910629,,,,,,,,85551,337,,exit=None; tail=DXZ算法求解结束: grafo10915.97  [experiment] process timeout after 1530s,2026-11-30T21:50:39,"启用DXZ算法求解: grafo10915.97
+rows: 85551
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18647752
+CC Stats Cache Queries: 19367062
+CC Stats Cache Hit Rate: 0.962859
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10915.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10916.95,data/benchmarks/rome3_350/grafo10916.95.txt,DXZ,DXZ,,1,timeout,,1505.239286,,,,,,,,74285,297,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973370 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10916.95,2026-11-30T22:16:10,"启用DXZ算法求解: grafo10916.95
+rows: 74285
+cols: 297
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4598235
+CC Stats Cache Queries: 4724036
+CC Stats Cache Hit Rate: 0.973370
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10916.95
+"
+20261127_235610,exact,new,rome3,grafo10923.97,data/benchmarks/rome3_350/grafo10923.97.txt,DXZ,DXZ,,1,timeout,,1530.656660,,,,,,,,77936,307,,exit=None; tail=DXZ算法求解结束: grafo10923.97  [experiment] process timeout after 1530s,2026-11-30T22:41:15,"启用DXZ算法求解: grafo10923.97
+rows: 77936
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17753425
+CC Stats Cache Queries: 18427246
+CC Stats Cache Hit Rate: 0.963433
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10923.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo10925.95,data/benchmarks/rome3_350/grafo10925.95.txt,DXZ,DXZ,,1,timeout,,1508.213239,,,,,,,,78138,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.969115 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10925.95,2026-11-30T23:06:46,"启用DXZ算法求解: grafo10925.95
+rows: 78138
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6734076
+CC Stats Cache Queries: 6948683
+CC Stats Cache Hit Rate: 0.969115
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10925.95
+"
+20261127_235610,exact,new,rome3,grafo10927.95,data/benchmarks/rome3_350/grafo10927.95.txt,DXZ,DXZ,,1,timeout,,1506.907342,,,,,,,,78040,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965813 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10927.95,2026-11-30T23:31:54,"启用DXZ算法求解: grafo10927.95
+rows: 78040
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16543661
+CC Stats Cache Queries: 17129264
+CC Stats Cache Hit Rate: 0.965813
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10927.95
+"
+20261127_235610,exact,new,rome3,grafo10934.95,data/benchmarks/rome3_350/grafo10934.95.txt,DXZ,DXZ,,1,timeout,,1507.440998,,,,,,,,88787,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967964 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10934.95,2026-11-30T23:57:01,"启用DXZ算法求解: grafo10934.95
+rows: 88787
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8128053
+CC Stats Cache Queries: 8397063
+CC Stats Cache Hit Rate: 0.967964
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10934.95
+"
+20261127_235610,exact,new,rome3,grafo10935.94,data/benchmarks/rome3_350/grafo10935.94.txt,DXZ,DXZ,,1,timeout,,1518.279765,,,,,,,,70853,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966247 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10935.94,2026-12-01T00:22:08,"启用DXZ算法求解: grafo10935.94
+rows: 70853
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15551724
+CC Stats Cache Queries: 16094976
+CC Stats Cache Hit Rate: 0.966247
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10935.94
+"
+20261127_235610,exact,new,rome3,grafo10936.98,data/benchmarks/rome3_350/grafo10936.98.txt,DXZ,DXZ,,1,timeout,,1507.028960,,,,,,,,85218,331,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962798 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10936.98,2026-12-01T00:47:27,"启用DXZ算法求解: grafo10936.98
+rows: 85218
+cols: 331
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15299291
+CC Stats Cache Queries: 15890443
+CC Stats Cache Hit Rate: 0.962798
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10936.98
+"
+20261127_235610,exact,new,rome3,grafo10944.96,data/benchmarks/rome3_350/grafo10944.96.txt,DXZ,DXZ,,1,timeout,,1510.305539,,,,,,,,77998,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967808 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10944.96,2026-12-01T01:12:34,"启用DXZ算法求解: grafo10944.96
+rows: 77998
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7328584
+CC Stats Cache Queries: 7572351
+CC Stats Cache Hit Rate: 0.967808
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10944.96
+"
+20261127_235610,exact,new,rome3,grafo10949.95,data/benchmarks/rome3_350/grafo10949.95.txt,DXZ,DXZ,,1,timeout,,1505.393333,,,,,,,,70949,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967689 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10949.95,2026-12-01T01:37:44,"启用DXZ算法求解: grafo10949.95
+rows: 70949
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7846370
+CC Stats Cache Queries: 8108363
+CC Stats Cache Hit Rate: 0.967689
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10949.95
+"
+20261127_235610,exact,new,rome3,grafo10951.97,data/benchmarks/rome3_350/grafo10951.97.txt,DXZ,DXZ,,1,timeout,,1514.309225,,,,,,,,88799,351,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964225 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10951.97,2026-12-01T02:02:49,"启用DXZ算法求解: grafo10951.97
+rows: 88799
+cols: 351
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21287149
+CC Stats Cache Queries: 22076943
+CC Stats Cache Hit Rate: 0.964225
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10951.97
+"
+20261127_235610,exact,new,rome3,grafo10955.94,data/benchmarks/rome3_350/grafo10955.94.txt,DXZ,DXZ,,1,timeout,,1518.192203,,,,,,,,70699,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964073 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10955.94,2026-12-01T02:28:04,"启用DXZ算法求解: grafo10955.94
+rows: 70699
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18151457
+CC Stats Cache Queries: 18827879
+CC Stats Cache Hit Rate: 0.964073
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10955.94
+"
+20261127_235610,exact,new,rome3,grafo10959.97,data/benchmarks/rome3_350/grafo10959.97.txt,DXZ,DXZ,,1,timeout,,1509.629190,,,,,,,,85483,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967164 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10959.97,2026-12-01T02:53:22,"启用DXZ算法求解: grafo10959.97
+rows: 85483
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8509724
+CC Stats Cache Queries: 8798639
+CC Stats Cache Hit Rate: 0.967164
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10959.97
+"
+20261127_235610,exact,new,rome3,grafo10960.98,data/benchmarks/rome3_350/grafo10960.98.txt,DXZ,DXZ,,1,timeout,,1511.981116,,,,,,,,70663,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962107 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10960.98,2026-12-01T03:18:31,"启用DXZ算法求解: grafo10960.98
+rows: 70663
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20154716
+CC Stats Cache Queries: 20948518
+CC Stats Cache Hit Rate: 0.962107
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10960.98
+"
+20261127_235610,exact,new,rome3,grafo10966.96,data/benchmarks/rome3_350/grafo10966.96.txt,DXZ,DXZ,,1,timeout,,1509.792552,,,,,,,,85124,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973969 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10966.96,2026-12-01T03:43:43,"启用DXZ算法求解: grafo10966.96
+rows: 85124
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4504618
+CC Stats Cache Queries: 4625011
+CC Stats Cache Hit Rate: 0.973969
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10966.96
+"
+20261127_235610,exact,new,rome3,grafo10969.98,data/benchmarks/rome3_350/grafo10969.98.txt,DXZ,DXZ,,1,timeout,,1508.704573,,,,,,,,85134,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966857 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10969.98,2026-12-01T04:08:53,"启用DXZ算法求解: grafo10969.98
+rows: 85134
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13156640
+CC Stats Cache Queries: 13607640
+CC Stats Cache Hit Rate: 0.966857
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10969.98
+"
+20261127_235610,exact,new,rome3,grafo10980.95,data/benchmarks/rome3_350/grafo10980.95.txt,DXZ,DXZ,,1,timeout,,1518.886415,,,,,,,,70897,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964278 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10980.95,2026-12-01T04:34:02,"启用DXZ算法求解: grafo10980.95
+rows: 70897
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 31417878
+CC Stats Cache Queries: 32581776
+CC Stats Cache Hit Rate: 0.964278
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10980.95
+"
+20261127_235610,exact,new,rome3,grafo10984.98,data/benchmarks/rome3_350/grafo10984.98.txt,DXZ,DXZ,,1,timeout,,1511.744309,,,,,,,,89009,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973885 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10984.98,2026-12-01T04:59:21,"启用DXZ算法求解: grafo10984.98
+rows: 89009
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4749346
+CC Stats Cache Queries: 4876703
+CC Stats Cache Hit Rate: 0.973885
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10984.98
+"
+20261127_235610,exact,new,rome3,grafo10987.96,data/benchmarks/rome3_350/grafo10987.96.txt,DXZ,DXZ,,1,timeout,,1513.249571,,,,,,,,81324,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964081 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10987.96,2026-12-01T05:24:33,"启用DXZ算法求解: grafo10987.96
+rows: 81324
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17803179
+CC Stats Cache Queries: 18466483
+CC Stats Cache Hit Rate: 0.964081
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10987.96
+"
+20261127_235610,exact,new,rome3,grafo10990.96,data/benchmarks/rome3_350/grafo10990.96.txt,DXZ,DXZ,,1,timeout,,1514.960368,,,,,,,,74491,295,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968876 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10990.96,2026-12-01T05:49:46,"启用DXZ算法求解: grafo10990.96
+rows: 74491
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 25251380
+CC Stats Cache Queries: 26062544
+CC Stats Cache Hit Rate: 0.968876
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10990.96
+"
+20261127_235610,exact,new,rome3,grafo10991.97,data/benchmarks/rome3_350/grafo10991.97.txt,DXZ,DXZ,,1,timeout,,1525.988297,,,,,,,,74439,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963357 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10991.97,2026-12-01T06:15:01,"启用DXZ算法求解: grafo10991.97
+rows: 74439
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9064618
+CC Stats Cache Queries: 9409411
+CC Stats Cache Hit Rate: 0.963357
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10991.97
+"
+20261127_235610,exact,new,rome3,grafo10996.97,data/benchmarks/rome3_350/grafo10996.97.txt,DXZ,DXZ,,1,timeout,,1512.097805,,,,,,,,89041,343,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966718 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10996.97,2026-12-01T06:40:27,"启用DXZ算法求解: grafo10996.97
+rows: 89041
+cols: 343
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16121736
+CC Stats Cache Queries: 16676767
+CC Stats Cache Hit Rate: 0.966718
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10996.97
+"
+20261127_235610,exact,new,rome3,grafo10999.92,data/benchmarks/rome3_350/grafo10999.92.txt,DXZ,DXZ,,1,timeout,,1521.789854,,,,,,,,81670,323,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964351 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10999.92,2026-12-01T07:05:39,"启用DXZ算法求解: grafo10999.92
+rows: 81670
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 26552777
+CC Stats Cache Queries: 27534343
+CC Stats Cache Hit Rate: 0.964351
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10999.92
+"
+20261127_235610,exact,new,rome3,grafo11002.96,data/benchmarks/rome3_350/grafo11002.96.txt,DXZ,DXZ,,1,timeout,,1513.676105,,,,,,,,85432,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964294 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11002.96,2026-12-01T07:31:01,"启用DXZ算法求解: grafo11002.96
+rows: 85432
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14731050
+CC Stats Cache Queries: 15276516
+CC Stats Cache Hit Rate: 0.964294
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11002.96
+"
+20261127_235610,exact,new,rome3,grafo11006.97,data/benchmarks/rome3_350/grafo11006.97.txt,DXZ,DXZ,,1,timeout,,1509.617184,,,,,,,,78150,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966331 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11006.97,2026-12-01T07:56:14,"启用DXZ算法求解: grafo11006.97
+rows: 78150
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5878621
+CC Stats Cache Queries: 6083443
+CC Stats Cache Hit Rate: 0.966331
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11006.97
+"
+20261127_235610,exact,new,rome3,grafo11012.96,data/benchmarks/rome3_350/grafo11012.96.txt,DXZ,DXZ,,1,timeout,,1511.456772,,,,,,,,88683,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963583 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11012.96,2026-12-01T08:21:24,"启用DXZ算法求解: grafo11012.96
+rows: 88683
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23243840
+CC Stats Cache Queries: 24122304
+CC Stats Cache Hit Rate: 0.963583
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11012.96
+"
+20261127_235610,exact,new,rome3,grafo11017.97,data/benchmarks/rome3_350/grafo11017.97.txt,DXZ,DXZ,,1,timeout,,1516.513172,,,,,,,,70651,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967290 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11017.97,2026-12-01T08:46:35,"启用DXZ算法求解: grafo11017.97
+rows: 70651
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17955949
+CC Stats Cache Queries: 18563144
+CC Stats Cache Hit Rate: 0.967290
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11017.97
+"
+20261127_235610,exact,new,rome3,grafo11021.96,data/benchmarks/rome3_350/grafo11021.96.txt,DXZ,DXZ,,1,timeout,,1520.858492,,,,,,,,70715,275,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965867 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11021.96,2026-12-01T09:11:52,"启用DXZ算法求解: grafo11021.96
+rows: 70715
+cols: 275
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10411402
+CC Stats Cache Queries: 10779329
+CC Stats Cache Hit Rate: 0.965867
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11021.96
+"
+20261127_235610,exact,new,rome3,grafo11033.94,data/benchmarks/rome3_350/grafo11033.94.txt,DXZ,DXZ,,1,timeout,,1513.417948,,,,,,,,81590,327,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963636 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11033.94,2026-12-01T09:37:13,"启用DXZ算法求解: grafo11033.94
+rows: 81590
+cols: 327
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19899776
+CC Stats Cache Queries: 20650722
+CC Stats Cache Hit Rate: 0.963636
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11033.94
+"
+20261127_235610,exact,new,rome3,grafo11034.95,data/benchmarks/rome3_350/grafo11034.95.txt,DXZ,DXZ,,1,timeout,,1520.370562,,,,,,,,85265,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966749 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11034.95,2026-12-01T10:02:26,"启用DXZ算法求解: grafo11034.95
+rows: 85265
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10065460
+CC Stats Cache Queries: 10411656
+CC Stats Cache Hit Rate: 0.966749
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11034.95
+"
+20261127_235610,exact,new,rome3,grafo11038.100,data/benchmarks/rome3_350/grafo11038.100.txt,DXZ,DXZ,,1,timeout,,1513.870011,,,,,,,,81599,324,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964408 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11038.100,2026-12-01T10:27:47,"启用DXZ算法求解: grafo11038.100
+rows: 81599
+cols: 324
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12421656
+CC Stats Cache Queries: 12880090
+CC Stats Cache Hit Rate: 0.964408
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11038.100
+"
+20261127_235610,exact,new,rome3,grafo11040.95,data/benchmarks/rome3_350/grafo11040.95.txt,DXZ,DXZ,,1,timeout,,1515.862733,,,,,,,,78147,304,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963529 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11040.95,2026-12-01T10:53:00,"启用DXZ算法求解: grafo11040.95
+rows: 78147
+cols: 304
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22043477
+CC Stats Cache Queries: 22877859
+CC Stats Cache Hit Rate: 0.963529
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11040.95
+"
+20261127_235610,exact,new,rome3,grafo11051.100,data/benchmarks/rome3_350/grafo11051.100.txt,DXZ,DXZ,,1,timeout,,1513.193057,,,,,,,,77950,300,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967342 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11051.100,2026-12-01T11:18:16,"启用DXZ算法求解: grafo11051.100
+rows: 77950
+cols: 300
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16880374
+CC Stats Cache Queries: 17450264
+CC Stats Cache Hit Rate: 0.967342
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11051.100
+"
+20261127_235610,exact,new,rome3,grafo11052.97,data/benchmarks/rome3_350/grafo11052.97.txt,DXZ,DXZ,,1,timeout,,1512.523211,,,,,,,,89059,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.971462 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11052.97,2026-12-01T11:43:30,"启用DXZ算法求解: grafo11052.97
+rows: 89059
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5892623
+CC Stats Cache Queries: 6065728
+CC Stats Cache Hit Rate: 0.971462
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11052.97
+"
+20261127_235610,exact,new,rome3,grafo11057.96,data/benchmarks/rome3_350/grafo11057.96.txt,DXZ,DXZ,,1,timeout,,1513.009574,,,,,,,,70817,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964228 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11057.96,2026-12-01T12:08:42,"启用DXZ算法求解: grafo11057.96
+rows: 70817
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23088864
+CC Stats Cache Queries: 23945452
+CC Stats Cache Hit Rate: 0.964228
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11057.96
+"
+20261127_235610,exact,new,rome3,grafo11062.99,data/benchmarks/rome3_350/grafo11062.99.txt,DXZ,DXZ,,1,timeout,,1523.103969,,,,,,,,81702,324,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966937 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11062.99,2026-12-01T12:33:55,"启用DXZ算法求解: grafo11062.99
+rows: 81702
+cols: 324
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15088407
+CC Stats Cache Queries: 15604338
+CC Stats Cache Hit Rate: 0.966937
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11062.99
+"
+20261127_235610,exact,new,rome3,grafo11066.96,data/benchmarks/rome3_350/grafo11066.96.txt,DXZ,DXZ,,1,timeout,,1508.177137,,,,,,,,89065,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973383 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11066.96,2026-12-01T12:59:18,"启用DXZ算法求解: grafo11066.96
+rows: 89065
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4096930
+CC Stats Cache Queries: 4208959
+CC Stats Cache Hit Rate: 0.973383
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11066.96
+"
+20261127_235610,exact,new,rome3,grafo11090.93,data/benchmarks/rome3_350/grafo11090.93.txt,DXZ,DXZ,,1,timeout,,1516.857120,,,,,,,,70779,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964029 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11090.93,2026-12-01T13:24:26,"启用DXZ算法求解: grafo11090.93
+rows: 70779
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 27423657
+CC Stats Cache Queries: 28446920
+CC Stats Cache Hit Rate: 0.964029
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11090.93
+"
+20261127_235610,exact,new,rome3,grafo11092.97,data/benchmarks/rome3_350/grafo11092.97.txt,DXZ,DXZ,,1,timeout,,1530.846861,,,,,,,,74322,295,,exit=None; tail=DXZ算法求解结束: grafo11092.97  [experiment] process timeout after 1530s,2026-12-01T13:49:43,"启用DXZ算法求解: grafo11092.97
+rows: 74322
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16419352
+CC Stats Cache Queries: 16984625
+CC Stats Cache Hit Rate: 0.966719
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11092.97
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11094.98,data/benchmarks/rome3_350/grafo11094.98.txt,DXZ,DXZ,,1,timeout,,1510.780949,,,,,,,,85265,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966714 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11094.98,2026-12-01T14:15:14,"启用DXZ算法求解: grafo11094.98
+rows: 85265
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15581179
+CC Stats Cache Queries: 16117672
+CC Stats Cache Hit Rate: 0.966714
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11094.98
+"
+20261127_235610,exact,new,rome3,grafo11097.96,data/benchmarks/rome3_350/grafo11097.96.txt,DXZ,DXZ,,1,timeout,,1508.936334,,,,,,,,85215,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966479 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11097.96,2026-12-01T14:40:25,"启用DXZ算法求解: grafo11097.96
+rows: 85215
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14571449
+CC Stats Cache Queries: 15076841
+CC Stats Cache Hit Rate: 0.966479
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11097.96
+"
+20261127_235610,exact,new,rome3,grafo11098.96,data/benchmarks/rome3_350/grafo11098.96.txt,DXZ,DXZ,,1,timeout,,1517.046084,,,,,,,,89187,347,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967524 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11098.96,2026-12-01T15:05:34,"启用DXZ算法求解: grafo11098.96
+rows: 89187
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17985875
+CC Stats Cache Queries: 18589600
+CC Stats Cache Hit Rate: 0.967524
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11098.96
+"
+20261127_235610,exact,new,rome3,grafo11104.95,data/benchmarks/rome3_350/grafo11104.95.txt,DXZ,DXZ,,1,timeout,,1530.449366,,,,,,,,89038,350,,exit=None; tail=DXZ算法求解结束: grafo11104.95  [experiment] process timeout after 1530s,2026-12-01T15:30:51,"启用DXZ算法求解: grafo11104.95
+rows: 89038
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16539163
+CC Stats Cache Queries: 17110789
+CC Stats Cache Hit Rate: 0.966593
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11104.95
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11118.99,data/benchmarks/rome3_350/grafo11118.99.txt,DXZ,DXZ,,1,timeout,,1508.175922,,,,,,,,78011,311,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965947 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11118.99,2026-12-01T15:56:21,"启用DXZ算法求解: grafo11118.99
+rows: 78011
+cols: 311
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8879029
+CC Stats Cache Queries: 9192047
+CC Stats Cache Hit Rate: 0.965947
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11118.99
+"
+20261127_235610,exact,new,rome3,grafo11132.95,data/benchmarks/rome3_350/grafo11132.95.txt,DXZ,DXZ,,1,timeout,,1521.550475,,,,,,,,85387,330,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962512 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11132.95,2026-12-01T16:21:29,"启用DXZ算法求解: grafo11132.95
+rows: 85387
+cols: 330
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19004811
+CC Stats Cache Queries: 19745007
+CC Stats Cache Hit Rate: 0.962512
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11132.95
+"
+20261127_235610,exact,new,rome3,grafo11135.95,data/benchmarks/rome3_350/grafo11135.95.txt,DXZ,DXZ,,1,timeout,,1525.545334,,,,,,,,81790,317,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967622 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11135.95,2026-12-01T16:46:51,"启用DXZ算法求解: grafo11135.95
+rows: 81790
+cols: 317
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17355281
+CC Stats Cache Queries: 17936006
+CC Stats Cache Hit Rate: 0.967622
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11135.95
+"
+20261127_235610,exact,new,rome3,grafo11141.95,data/benchmarks/rome3_350/grafo11141.95.txt,DXZ,DXZ,,1,timeout,,1508.251525,,,,,,,,70829,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963960 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11141.95,2026-12-01T17:12:17,"启用DXZ算法求解: grafo11141.95
+rows: 70829
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7801772
+CC Stats Cache Queries: 8093459
+CC Stats Cache Hit Rate: 0.963960
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11141.95
+"
+20261127_235610,exact,new,rome3,grafo11150.99,data/benchmarks/rome3_350/grafo11150.99.txt,DXZ,DXZ,,1,timeout,,1526.641283,,,,,,,,74285,288,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963589 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11150.99,2026-12-01T17:37:25,"启用DXZ算法求解: grafo11150.99
+rows: 74285
+cols: 288
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24401603
+CC Stats Cache Queries: 25323652
+CC Stats Cache Hit Rate: 0.963589
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11150.99
+"
+20261127_235610,exact,new,rome3,grafo11152.98,data/benchmarks/rome3_350/grafo11152.98.txt,DXZ,DXZ,,1,timeout,,1522.628871,,,,,,,,74577,293,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965541 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11152.98,2026-12-01T18:02:51,"启用DXZ算法求解: grafo11152.98
+rows: 74577
+cols: 293
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14004204
+CC Stats Cache Queries: 14503993
+CC Stats Cache Hit Rate: 0.965541
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11152.98
+"
+20261127_235610,exact,new,rome3,grafo11154.95,data/benchmarks/rome3_350/grafo11154.95.txt,DXZ,DXZ,,1,timeout,,1511.599258,,,,,,,,85405,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964422 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11154.95,2026-12-01T18:28:14,"启用DXZ算法求解: grafo11154.95
+rows: 85405
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9378014
+CC Stats Cache Queries: 9723975
+CC Stats Cache Hit Rate: 0.964422
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11154.95
+"
+20261127_235610,exact,new,rome3,grafo11174.91,data/benchmarks/rome3_350/grafo11174.91.txt,DXZ,DXZ,,1,timeout,,1530.886531,,,,,,,,70680,282,,exit=None; tail=DXZ算法求解结束: grafo11174.91  [experiment] process timeout after 1530s,2026-12-01T18:53:26,"启用DXZ算法求解: grafo11174.91
+rows: 70680
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14345055
+CC Stats Cache Queries: 14876907
+CC Stats Cache Hit Rate: 0.964250
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11174.91
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11177.98,data/benchmarks/rome3_350/grafo11177.98.txt,DXZ,DXZ,,1,timeout,,1510.048286,,,,,,,,74422,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965084 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11177.98,2026-12-01T19:18:57,"启用DXZ算法求解: grafo11177.98
+rows: 74422
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14541823
+CC Stats Cache Queries: 15067938
+CC Stats Cache Hit Rate: 0.965084
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11177.98
+"
+20261127_235610,exact,new,rome3,grafo11184.93,data/benchmarks/rome3_350/grafo11184.93.txt,DXZ,DXZ,,1,timeout,,1515.366946,,,,,,,,74404,292,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968617 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11184.93,2026-12-01T19:44:07,"启用DXZ算法求解: grafo11184.93
+rows: 74404
+cols: 292
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24640733
+CC Stats Cache Queries: 25439100
+CC Stats Cache Hit Rate: 0.968617
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11184.93
+"
+20261127_235610,exact,new,rome3,grafo11186.93,data/benchmarks/rome3_350/grafo11186.93.txt,DXZ,DXZ,,1,timeout,,1515.217007,,,,,,,,71092,275,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963395 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11186.93,2026-12-01T20:09:22,"启用DXZ算法求解: grafo11186.93
+rows: 71092
+cols: 275
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 24184755
+CC Stats Cache Queries: 25103684
+CC Stats Cache Hit Rate: 0.963395
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11186.93
+"
+20261127_235610,exact,new,rome3,grafo11188.99,data/benchmarks/rome3_350/grafo11188.99.txt,DXZ,DXZ,,1,timeout,,1519.566743,,,,,,,,74380,291,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967096 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11188.99,2026-12-01T20:34:37,"启用DXZ算法求解: grafo11188.99
+rows: 74380
+cols: 291
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19498283
+CC Stats Cache Queries: 20161686
+CC Stats Cache Hit Rate: 0.967096
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11188.99
+"
+20261127_235610,exact,new,rome3,grafo11203.100,data/benchmarks/rome3_350/grafo11203.100.txt,DXZ,DXZ,,1,timeout,,1515.387390,,,,,,,,85465,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964392 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11203.100,2026-12-01T20:59:57,"启用DXZ算法求解: grafo11203.100
+rows: 85465
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9156479
+CC Stats Cache Queries: 9494565
+CC Stats Cache Hit Rate: 0.964392
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11203.100
+"
+20261127_235610,exact,new,rome3,grafo11217.95,data/benchmarks/rome3_350/grafo11217.95.txt,DXZ,DXZ,,1,timeout,,1519.031371,,,,,,,,70836,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963513 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11217.95,2026-12-01T21:25:12,"启用DXZ算法求解: grafo11217.95
+rows: 70836
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12844832
+CC Stats Cache Queries: 13331256
+CC Stats Cache Hit Rate: 0.963513
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11217.95
+"
+20261127_235610,exact,new,rome3,grafo11219.94,data/benchmarks/rome3_350/grafo11219.94.txt,DXZ,DXZ,,1,timeout,,1522.863500,,,,,,,,70515,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965140 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11219.94,2026-12-01T21:50:31,"启用DXZ算法求解: grafo11219.94
+rows: 70515
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13087840
+CC Stats Cache Queries: 13560556
+CC Stats Cache Hit Rate: 0.965140
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11219.94
+"
+20261127_235610,exact,new,rome3,grafo11222.93,data/benchmarks/rome3_350/grafo11222.93.txt,DXZ,DXZ,,1,timeout,,1512.474081,,,,,,,,74387,290,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962125 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11222.93,2026-12-01T22:15:54,"启用DXZ算法求解: grafo11222.93
+rows: 74387
+cols: 290
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17292061
+CC Stats Cache Queries: 17972779
+CC Stats Cache Hit Rate: 0.962125
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11222.93
+"
+20261127_235610,exact,new,rome3,grafo11232.92,data/benchmarks/rome3_350/grafo11232.92.txt,DXZ,DXZ,,1,timeout,,1526.688926,,,,,,,,70569,286,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964961 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11232.92,2026-12-01T22:41:06,"启用DXZ算法求解: grafo11232.92
+rows: 70569
+cols: 286
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20265697
+CC Stats Cache Queries: 21001573
+CC Stats Cache Hit Rate: 0.964961
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11232.92
+"
+20261127_235610,exact,new,rome3,grafo11233.93,data/benchmarks/rome3_350/grafo11233.93.txt,DXZ,DXZ,,1,timeout,,1515.055464,,,,,,,,70712,276,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966366 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11233.93,2026-12-01T23:06:33,"启用DXZ算法求解: grafo11233.93
+rows: 70712
+cols: 276
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23483888
+CC Stats Cache Queries: 24301245
+CC Stats Cache Hit Rate: 0.966366
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11233.93
+"
+20261127_235610,exact,new,rome3,grafo11248.99,data/benchmarks/rome3_350/grafo11248.99.txt,DXZ,DXZ,,1,timeout,,1527.785661,,,,,,,,70921,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965690 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11248.99,2026-12-01T23:31:48,"启用DXZ算法求解: grafo11248.99
+rows: 70921
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14896750
+CC Stats Cache Queries: 15426009
+CC Stats Cache Hit Rate: 0.965690
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11248.99
+"
+20261127_235610,exact,new,rome3,grafo11270.93,data/benchmarks/rome3_350/grafo11270.93.txt,DXZ,DXZ,,1,timeout,,1506.443641,,,,,,,,81582,323,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967844 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11270.93,2026-12-01T23:57:16,"启用DXZ算法求解: grafo11270.93
+rows: 81582
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9565054
+CC Stats Cache Queries: 9882845
+CC Stats Cache Hit Rate: 0.967844
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11270.93
+"
+20261127_235610,exact,new,rome3,grafo11272.99,data/benchmarks/rome3_350/grafo11272.99.txt,DXZ,DXZ,,1,timeout,,1521.988741,,,,,,,,81695,317,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963131 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11272.99,2026-12-02T00:22:22,"启用DXZ算法求解: grafo11272.99
+rows: 81695
+cols: 317
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22177714
+CC Stats Cache Queries: 23026696
+CC Stats Cache Hit Rate: 0.963131
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11272.99
+"
+20261127_235610,exact,new,rome3,grafo11287.93,data/benchmarks/rome3_350/grafo11287.93.txt,DXZ,DXZ,,1,timeout,,1523.116705,,,,,,,,78010,306,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965274 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11287.93,2026-12-02T00:47:44,"启用DXZ算法求解: grafo11287.93
+rows: 78010
+cols: 306
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12726085
+CC Stats Cache Queries: 13183908
+CC Stats Cache Hit Rate: 0.965274
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11287.93
+"
+20261127_235610,exact,new,rome3,grafo11305.99,data/benchmarks/rome3_350/grafo11305.99.txt,DXZ,DXZ,,1,timeout,,1510.058625,,,,,,,,89101,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962929 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11305.99,2026-12-02T01:13:08,"启用DXZ算法求解: grafo11305.99
+rows: 89101
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15209260
+CC Stats Cache Queries: 15794792
+CC Stats Cache Hit Rate: 0.962929
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11305.99
+"
+20261127_235610,exact,new,rome3,grafo11316.99,data/benchmarks/rome3_350/grafo11316.99.txt,DXZ,DXZ,,1,timeout,,1530.849233,,,,,,,,74409,290,,exit=None; tail=DXZ算法求解结束: grafo11316.99  [experiment] process timeout after 1530s,2026-12-02T01:38:18,"启用DXZ算法求解: grafo11316.99
+rows: 74409
+cols: 290
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14825001
+CC Stats Cache Queries: 15358533
+CC Stats Cache Hit Rate: 0.965262
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11316.99
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11355.92,data/benchmarks/rome3_350/grafo11355.92.txt,DXZ,DXZ,,1,timeout,,1508.839491,,,,,,,,70708,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965722 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11355.92,2026-12-02T02:03:48,"启用DXZ算法求解: grafo11355.92
+rows: 70708
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8902858
+CC Stats Cache Queries: 9218860
+CC Stats Cache Hit Rate: 0.965722
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11355.92
+"
+20261127_235610,exact,new,rome3,grafo11367.92,data/benchmarks/rome3_350/grafo11367.92.txt,DXZ,DXZ,,1,timeout,,1524.259885,,,,,,,,77969,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966210 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11367.92,2026-12-02T02:28:57,"启用DXZ算法求解: grafo11367.92
+rows: 77969
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22460221
+CC Stats Cache Queries: 23245683
+CC Stats Cache Hit Rate: 0.966210
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11367.92
+"
+20261127_235610,exact,new,rome3,grafo11380.97,data/benchmarks/rome3_350/grafo11380.97.txt,DXZ,DXZ,,1,timeout,,1516.891700,,,,,,,,81722,319,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965681 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11380.97,2026-12-02T02:54:22,"启用DXZ算法求解: grafo11380.97
+rows: 81722
+cols: 319
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11838590
+CC Stats Cache Queries: 12259313
+CC Stats Cache Hit Rate: 0.965681
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11380.97
+"
+20261127_235610,exact,new,rome3,grafo11381.92,data/benchmarks/rome3_350/grafo11381.92.txt,DXZ,DXZ,,1,timeout,,1510.394956,,,,,,,,85345,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964706 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11381.92,2026-12-02T03:19:38,"启用DXZ算法求解: grafo11381.92
+rows: 85345
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9501798
+CC Stats Cache Queries: 9849427
+CC Stats Cache Hit Rate: 0.964706
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11381.92
+"
+20261127_235610,exact,new,rome3,grafo11390.90,data/benchmarks/rome3_350/grafo11390.90.txt,DXZ,DXZ,,1,timeout,,1530.183807,,,,,,,,70581,278,,exit=None; tail=DXZ算法求解结束: grafo11390.90  [experiment] process timeout after 1530s,2026-12-02T03:44:49,"启用DXZ算法求解: grafo11390.90
+rows: 70581
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20885616
+CC Stats Cache Queries: 21616180
+CC Stats Cache Hit Rate: 0.966203
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11390.90
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11393.92,data/benchmarks/rome3_350/grafo11393.92.txt,DXZ,DXZ,,1,timeout,,1517.399460,,,,,,,,78039,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964459 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11393.92,2026-12-02T04:10:19,"启用DXZ算法求解: grafo11393.92
+rows: 78039
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10045261
+CC Stats Cache Queries: 10415431
+CC Stats Cache Hit Rate: 0.964459
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11393.92
+"
+20261127_235610,exact,new,rome3,grafo11404.92,data/benchmarks/rome3_350/grafo11404.92.txt,DXZ,DXZ,,1,timeout,,1509.306580,,,,,,,,70629,283,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966085 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11404.92,2026-12-02T04:35:36,"启用DXZ算法求解: grafo11404.92
+rows: 70629
+cols: 283
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12248514
+CC Stats Cache Queries: 12678510
+CC Stats Cache Hit Rate: 0.966085
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11404.92
+"
+20261127_235610,exact,new,rome3,grafo11419.92,data/benchmarks/rome3_350/grafo11419.92.txt,DXZ,DXZ,,1,timeout,,1521.373020,,,,,,,,85377,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967472 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11419.92,2026-12-02T05:00:46,"启用DXZ算法求解: grafo11419.92
+rows: 85377
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18905594
+CC Stats Cache Queries: 19541232
+CC Stats Cache Hit Rate: 0.967472
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11419.92
+"
+20261127_235610,exact,new,rome3,grafo11433.92,data/benchmarks/rome3_350/grafo11433.92.txt,DXZ,DXZ,,1,timeout,,1518.969094,,,,,,,,74646,299,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962769 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11433.92,2026-12-02T05:26:07,"启用DXZ算法求解: grafo11433.92
+rows: 74646
+cols: 299
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11583805
+CC Stats Cache Queries: 12031762
+CC Stats Cache Hit Rate: 0.962769
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11433.92
+"
+20261127_235610,exact,new,rome3,grafo11453.91,data/benchmarks/rome3_350/grafo11453.91.txt,DXZ,DXZ,,1,timeout,,1508.599753,,,,,,,,70812,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966141 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11453.91,2026-12-02T05:51:26,"启用DXZ算法求解: grafo11453.91
+rows: 70812
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11320774
+CC Stats Cache Queries: 11717512
+CC Stats Cache Hit Rate: 0.966141
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11453.91
+"
+20261127_235610,exact,new,rome3,grafo11471.91,data/benchmarks/rome3_350/grafo11471.91.txt,DXZ,DXZ,,1,timeout,,1530.675896,,,,,,,,81606,322,,exit=None; tail=DXZ算法求解结束: grafo11471.91  [experiment] process timeout after 1530s,2026-12-02T06:16:35,"启用DXZ算法求解: grafo11471.91
+rows: 81606
+cols: 322
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19941234
+CC Stats Cache Queries: 20621780
+CC Stats Cache Hit Rate: 0.966999
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11471.91
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo11506.91,data/benchmarks/rome3_350/grafo11506.91.txt,DXZ,DXZ,,1,timeout,,1512.271113,,,,,,,,74225,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962214 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11506.91,2026-12-02T06:42:05,"启用DXZ算法求解: grafo11506.91
+rows: 74225
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11066919
+CC Stats Cache Queries: 11501516
+CC Stats Cache Hit Rate: 0.962214
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11506.91
+"
+20261127_235610,exact,new,rome3,grafo11557.95,data/benchmarks/rome3_350/grafo11557.95.txt,DXZ,DXZ,,1,timeout,,1510.875072,,,,,,,,74366,297,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966266 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11557.95,2026-12-02T07:07:18,"启用DXZ算法求解: grafo11557.95
+rows: 74366
+cols: 297
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10160279
+CC Stats Cache Queries: 10514994
+CC Stats Cache Hit Rate: 0.966266
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11557.95
+"
+20261127_235610,exact,new,rome3,grafo11602.95,data/benchmarks/rome3_350/grafo11602.95.txt,DXZ,DXZ,,1,timeout,,1523.379790,,,,,,,,74457,295,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966976 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11602.95,2026-12-02T07:32:29,"启用DXZ算法求解: grafo11602.95
+rows: 74457
+cols: 295
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21858747
+CC Stats Cache Queries: 22605267
+CC Stats Cache Hit Rate: 0.966976
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11602.95
+"
+20261127_235610,exact,new,rome3,grafo11624.96,data/benchmarks/rome3_350/grafo11624.96.txt,DXZ,DXZ,,1,timeout,,1514.061823,,,,,,,,89074,344,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966381 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11624.96,2026-12-02T07:57:52,"启用DXZ算法求解: grafo11624.96
+rows: 89074
+cols: 344
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15428645
+CC Stats Cache Queries: 15965384
+CC Stats Cache Hit Rate: 0.966381
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11624.96
+"
+20261127_235610,exact,new,rome3,grafo11657.100,data/benchmarks/rome3_350/grafo11657.100.txt,DXZ,DXZ,,1,timeout,,1521.473031,,,,,,,,81619,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964001 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo11657.100,2026-12-02T08:23:06,"启用DXZ算法求解: grafo11657.100
+rows: 81619
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14103078
+CC Stats Cache Queries: 14629732
+CC Stats Cache Hit Rate: 0.964001
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo11657.100
+"
+20261127_235610,exact,new,rome3,grafo3158.98,data/benchmarks/rome3_350/grafo3158.98.txt,DXZ,DXZ,,1,timeout,,1506.032555,,,,,,,,89070,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973976 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo3158.98,2026-12-02T08:48:27,"启用DXZ算法求解: grafo3158.98
+rows: 89070
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5367086
+CC Stats Cache Queries: 5510490
+CC Stats Cache Hit Rate: 0.973976
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo3158.98
+"
+20261127_235610,exact,new,rome3,grafo3184.91,data/benchmarks/rome3_350/grafo3184.91.txt,DXZ,DXZ,,1,timeout,,1520.027763,,,,,,,,81861,315,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967377 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo3184.91,2026-12-02T09:13:33,"启用DXZ算法求解: grafo3184.91
+rows: 81861
+cols: 315
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21107073
+CC Stats Cache Queries: 21818865
+CC Stats Cache Hit Rate: 0.967377
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo3184.91
+"
+20261127_235610,exact,new,rome3,grafo3482.98,data/benchmarks/rome3_350/grafo3482.98.txt,DXZ,DXZ,,1,timeout,,1523.790368,,,,,,,,85484,330,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965710 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo3482.98,2026-12-02T09:38:54,"启用DXZ算法求解: grafo3482.98
+rows: 85484
+cols: 330
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13447538
+CC Stats Cache Queries: 13925030
+CC Stats Cache Hit Rate: 0.965710
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo3482.98
+"
+20261127_235610,exact,new,rome3,grafo3699.99,data/benchmarks/rome3_350/grafo3699.99.txt,DXZ,DXZ,,1,timeout,,1508.640952,,,,,,,,78012,310,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966887 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo3699.99,2026-12-02T10:04:17,"启用DXZ算法求解: grafo3699.99
+rows: 78012
+cols: 310
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6754182
+CC Stats Cache Queries: 6985492
+CC Stats Cache Hit Rate: 0.966887
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo3699.99
+"
+20261127_235610,exact,new,rome3,grafo6278.98,data/benchmarks/rome3_350/grafo6278.98.txt,DXZ,DXZ,,1,timeout,,1516.397609,,,,,,,,70797,279,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962736 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo6278.98,2026-12-02T10:29:26,"启用DXZ算法求解: grafo6278.98
+rows: 70797
+cols: 279
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16215521
+CC Stats Cache Queries: 16843160
+CC Stats Cache Hit Rate: 0.962736
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo6278.98
+"
+20261127_235610,exact,new,rome3,grafo6585.97,data/benchmarks/rome3_350/grafo6585.97.txt,DXZ,DXZ,,1,timeout,,1523.717723,,,,,,,,70488,276,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966304 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo6585.97,2026-12-02T10:54:42,"启用DXZ算法求解: grafo6585.97
+rows: 70488
+cols: 276
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14428175
+CC Stats Cache Queries: 14931304
+CC Stats Cache Hit Rate: 0.966304
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo6585.97
+"
+20261127_235610,exact,new,rome3,grafo6654.87,data/benchmarks/rome3_350/grafo6654.87.txt,DXZ,DXZ,,1,timeout,,1518.209024,,,,,,,,74324,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966835 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo6654.87,2026-12-02T11:20:06,"启用DXZ算法求解: grafo6654.87
+rows: 74324
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16556503
+CC Stats Cache Queries: 17124431
+CC Stats Cache Hit Rate: 0.966835
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo6654.87
+"
+20261127_235610,exact,new,rome3,grafo6660.98,data/benchmarks/rome3_350/grafo6660.98.txt,DXZ,DXZ,,1,timeout,,1515.350806,,,,,,,,85261,335,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966311 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo6660.98,2026-12-02T11:45:24,"启用DXZ算法求解: grafo6660.98
+rows: 85261
+cols: 335
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14005472
+CC Stats Cache Queries: 14493749
+CC Stats Cache Hit Rate: 0.966311
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo6660.98
+"
+20261127_235610,exact,new,rome3,grafo6999.94,data/benchmarks/rome3_350/grafo6999.94.txt,DXZ,DXZ,,1,timeout,,1515.026497,,,,,,,,81528,318,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967097 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo6999.94,2026-12-02T12:10:40,"启用DXZ算法求解: grafo6999.94
+rows: 81528
+cols: 318
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9140399
+CC Stats Cache Queries: 9451373
+CC Stats Cache Hit Rate: 0.967097
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo6999.94
+"
+20261127_235610,exact,new,rome3,grafo7101.86,data/benchmarks/rome3_350/grafo7101.86.txt,DXZ,DXZ,,1,timeout,,1524.454977,,,,,,,,81421,324,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964331 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7101.86,2026-12-02T12:35:55,"启用DXZ算法求解: grafo7101.86
+rows: 81421
+cols: 324
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11086003
+CC Stats Cache Queries: 11496050
+CC Stats Cache Hit Rate: 0.964331
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7101.86
+"
+20261127_235610,exact,new,rome3,grafo7223.40,data/benchmarks/rome3_350/grafo7223.40.txt,DXZ,DXZ,,1,timeout,,1503.970816,,,,,,,,89231,351,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973992 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7223.40,2026-12-02T13:01:19,"启用DXZ算法求解: grafo7223.40
+rows: 89231
+cols: 351
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4195984
+CC Stats Cache Queries: 4308027
+CC Stats Cache Hit Rate: 0.973992
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7223.40
+"
+20261127_235610,exact,new,rome3,grafo7418.99,data/benchmarks/rome3_350/grafo7418.99.txt,DXZ,DXZ,,1,timeout,,1514.156536,,,,,,,,89002,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963592 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7418.99,2026-12-02T13:26:23,"启用DXZ算法求解: grafo7418.99
+rows: 89002
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20063817
+CC Stats Cache Queries: 20821900
+CC Stats Cache Hit Rate: 0.963592
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7418.99
+"
+20261127_235610,exact,new,rome3,grafo7587.95,data/benchmarks/rome3_350/grafo7587.95.txt,DXZ,DXZ,,1,timeout,,1516.482757,,,,,,,,70670,283,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962933 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7587.95,2026-12-02T13:51:37,"启用DXZ算法求解: grafo7587.95
+rows: 70670
+cols: 283
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 25309191
+CC Stats Cache Queries: 26283448
+CC Stats Cache Hit Rate: 0.962933
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7587.95
+"
+20261127_235610,exact,new,rome3,grafo7637.99,data/benchmarks/rome3_350/grafo7637.99.txt,DXZ,DXZ,,1,timeout,,1530.901257,,,,,,,,70864,282,,exit=None; tail=DXZ算法求解结束: grafo7637.99  [experiment] process timeout after 1530s,2026-12-02T14:16:54,"启用DXZ算法求解: grafo7637.99
+rows: 70864
+cols: 282
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23273445
+CC Stats Cache Queries: 24023787
+CC Stats Cache Hit Rate: 0.968767
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7637.99
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo7771.95,data/benchmarks/rome3_350/grafo7771.95.txt,DXZ,DXZ,,1,timeout,,1507.532584,,,,,,,,89171,347,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973833 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7771.95,2026-12-02T14:42:25,"启用DXZ算法求解: grafo7771.95
+rows: 89171
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4620569
+CC Stats Cache Queries: 4744723
+CC Stats Cache Hit Rate: 0.973833
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7771.95
+"
+20261127_235610,exact,new,rome3,grafo7777.87,data/benchmarks/rome3_350/grafo7777.87.txt,DXZ,DXZ,,1,timeout,,1509.400331,,,,,,,,85594,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963418 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7777.87,2026-12-02T15:07:32,"启用DXZ算法求解: grafo7777.87
+rows: 85594
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13967246
+CC Stats Cache Queries: 14497597
+CC Stats Cache Hit Rate: 0.963418
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7777.87
+"
+20261127_235610,exact,new,rome3,grafo7793.98,data/benchmarks/rome3_350/grafo7793.98.txt,DXZ,DXZ,,1,timeout,,1528.902113,,,,,,,,77927,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965012 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7793.98,2026-12-02T15:32:42,"启用DXZ算法求解: grafo7793.98
+rows: 77927
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20636579
+CC Stats Cache Queries: 21384801
+CC Stats Cache Hit Rate: 0.965012
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7793.98
+"
+20261127_235610,exact,new,rome3,grafo7910.88,data/benchmarks/rome3_350/grafo7910.88.txt,DXZ,DXZ,,1,timeout,,1519.073633,,,,,,,,85389,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964876 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7910.88,2026-12-02T15:58:10,"启用DXZ算法求解: grafo7910.88
+rows: 85389
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9524301
+CC Stats Cache Queries: 9871010
+CC Stats Cache Hit Rate: 0.964876
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7910.88
+"
+20261127_235610,exact,new,rome3,grafo7978.90,data/benchmarks/rome3_350/grafo7978.90.txt,DXZ,DXZ,,1,timeout,,1508.000405,,,,,,,,74484,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966835 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo7978.90,2026-12-02T16:23:30,"启用DXZ算法求解: grafo7978.90
+rows: 74484
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8126677
+CC Stats Cache Queries: 8405444
+CC Stats Cache Hit Rate: 0.966835
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo7978.90
+"
+20261127_235610,exact,new,rome3,grafo8000.99,data/benchmarks/rome3_350/grafo8000.99.txt,DXZ,DXZ,,1,timeout,,1530.674011,,,,,,,,70781,278,,exit=None; tail=DXZ算法求解结束: grafo8000.99  [experiment] process timeout after 1530s,2026-12-02T16:48:38,"启用DXZ算法求解: grafo8000.99
+rows: 70781
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14777165
+CC Stats Cache Queries: 15297169
+CC Stats Cache Hit Rate: 0.966007
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8000.99
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo8035.98,data/benchmarks/rome3_350/grafo8035.98.txt,DXZ,DXZ,,1,timeout,,1503.703426,,,,,,,,81805,324,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973846 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8035.98,2026-12-02T17:14:08,"启用DXZ算法求解: grafo8035.98
+rows: 81805
+cols: 324
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4610722
+CC Stats Cache Queries: 4734548
+CC Stats Cache Hit Rate: 0.973846
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8035.98
+"
+20261127_235610,exact,new,rome3,grafo8108.85,data/benchmarks/rome3_350/grafo8108.85.txt,DXZ,DXZ,,1,timeout,,1523.437599,,,,,,,,85465,338,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964033 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8108.85,2026-12-02T17:39:12,"启用DXZ算法求解: grafo8108.85
+rows: 85465
+cols: 338
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22478889
+CC Stats Cache Queries: 23317561
+CC Stats Cache Hit Rate: 0.964033
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8108.85
+"
+20261127_235610,exact,new,rome3,grafo8189.85,data/benchmarks/rome3_350/grafo8189.85.txt,DXZ,DXZ,,1,timeout,,1512.843489,,,,,,,,85452,333,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965918 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8189.85,2026-12-02T18:04:35,"启用DXZ算法求解: grafo8189.85
+rows: 85452
+cols: 333
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13881392
+CC Stats Cache Queries: 14371196
+CC Stats Cache Hit Rate: 0.965918
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8189.85
+"
+20261127_235610,exact,new,rome3,grafo8201.85,data/benchmarks/rome3_350/grafo8201.85.txt,DXZ,DXZ,,1,timeout,,1526.906595,,,,,,,,85390,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964311 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8201.85,2026-12-02T18:29:48,"启用DXZ算法求解: grafo8201.85
+rows: 85390
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14602262
+CC Stats Cache Queries: 15142691
+CC Stats Cache Hit Rate: 0.964311
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8201.85
+"
+20261127_235610,exact,new,rome3,grafo8206.90,data/benchmarks/rome3_350/grafo8206.90.txt,DXZ,DXZ,,1,timeout,,1503.357248,,,,,,,,88989,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968471 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8206.90,2026-12-02T18:55:15,"启用DXZ算法求解: grafo8206.90
+rows: 88989
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7281219
+CC Stats Cache Queries: 7518265
+CC Stats Cache Hit Rate: 0.968471
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8206.90
+"
+20261127_235610,exact,new,rome3,grafo8207.88,data/benchmarks/rome3_350/grafo8207.88.txt,DXZ,DXZ,,1,timeout,,1511.737032,,,,,,,,70618,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966128 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8207.88,2026-12-02T19:20:18,"启用DXZ算法求解: grafo8207.88
+rows: 70618
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17863980
+CC Stats Cache Queries: 18490287
+CC Stats Cache Hit Rate: 0.966128
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8207.88
+"
+20261127_235610,exact,new,rome3,grafo8218.92,data/benchmarks/rome3_350/grafo8218.92.txt,DXZ,DXZ,,1,timeout,,1516.710543,,,,,,,,78013,306,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962707 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8218.92,2026-12-02T19:45:30,"启用DXZ算法求解: grafo8218.92
+rows: 78013
+cols: 306
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14975495
+CC Stats Cache Queries: 15555605
+CC Stats Cache Hit Rate: 0.962707
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8218.92
+"
+20261127_235610,exact,new,rome3,grafo8221.94,data/benchmarks/rome3_350/grafo8221.94.txt,DXZ,DXZ,,1,timeout,,1506.538534,,,,,,,,78259,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973913 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8221.94,2026-12-02T20:10:47,"启用DXZ算法求解: grafo8221.94
+rows: 78259
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4486936
+CC Stats Cache Queries: 4607123
+CC Stats Cache Hit Rate: 0.973913
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8221.94
+"
+20261127_235610,exact,new,rome3,grafo8224.100,data/benchmarks/rome3_350/grafo8224.100.txt,DXZ,DXZ,,1,timeout,,1508.819845,,,,,,,,85487,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967506 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8224.100,2026-12-02T20:35:53,"启用DXZ算法求解: grafo8224.100
+rows: 85487
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10158140
+CC Stats Cache Queries: 10499304
+CC Stats Cache Hit Rate: 0.967506
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8224.100
+"
+20261127_235610,exact,new,rome3,grafo8330.88,data/benchmarks/rome3_350/grafo8330.88.txt,DXZ,DXZ,,1,timeout,,1508.486401,,,,,,,,89221,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973755 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8330.88,2026-12-02T21:01:02,"启用DXZ算法求解: grafo8330.88
+rows: 89221
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4423154
+CC Stats Cache Queries: 4542368
+CC Stats Cache Hit Rate: 0.973755
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8330.88
+"
+20261127_235610,exact,new,rome3,grafo8342.97,data/benchmarks/rome3_350/grafo8342.97.txt,DXZ,DXZ,,1,timeout,,1514.438999,,,,,,,,81606,324,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964346 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8342.97,2026-12-02T21:26:11,"启用DXZ算法求解: grafo8342.97
+rows: 81606
+cols: 324
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20245495
+CC Stats Cache Queries: 20994013
+CC Stats Cache Hit Rate: 0.964346
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8342.97
+"
+20261127_235610,exact,new,rome3,grafo8348.99,data/benchmarks/rome3_350/grafo8348.99.txt,DXZ,DXZ,,1,timeout,,1518.769489,,,,,,,,85362,331,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964756 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8348.99,2026-12-02T21:51:25,"启用DXZ算法求解: grafo8348.99
+rows: 85362
+cols: 331
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 30780738
+CC Stats Cache Queries: 31905221
+CC Stats Cache Hit Rate: 0.964756
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8348.99
+"
+20261127_235610,exact,new,rome3,grafo8378.99,data/benchmarks/rome3_350/grafo8378.99.txt,DXZ,DXZ,,1,timeout,,1509.946416,,,,,,,,70718,280,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962521 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8378.99,2026-12-02T22:16:44,"启用DXZ算法求解: grafo8378.99
+rows: 70718
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9904982
+CC Stats Cache Queries: 10290663
+CC Stats Cache Hit Rate: 0.962521
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8378.99
+"
+20261127_235610,exact,new,rome3,grafo8465.85,data/benchmarks/rome3_350/grafo8465.85.txt,DXZ,DXZ,,1,timeout,,1511.507576,,,,,,,,70836,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.968237 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8465.85,2026-12-02T22:41:54,"启用DXZ算法求解: grafo8465.85
+rows: 70836
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6181222
+CC Stats Cache Queries: 6383995
+CC Stats Cache Hit Rate: 0.968237
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8465.85
+"
+20261127_235610,exact,new,rome3,grafo8476.95,data/benchmarks/rome3_350/grafo8476.95.txt,DXZ,DXZ,,1,timeout,,1512.521958,,,,,,,,81942,318,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965721 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8476.95,2026-12-02T23:07:05,"启用DXZ算法求解: grafo8476.95
+rows: 81942
+cols: 318
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13096741
+CC Stats Cache Queries: 13561621
+CC Stats Cache Hit Rate: 0.965721
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8476.95
+"
+20261127_235610,exact,new,rome3,grafo8487.87,data/benchmarks/rome3_350/grafo8487.87.txt,DXZ,DXZ,,1,timeout,,1516.175239,,,,,,,,74316,294,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962969 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8487.87,2026-12-02T23:32:18,"启用DXZ算法求解: grafo8487.87
+rows: 74316
+cols: 294
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12198975
+CC Stats Cache Queries: 12668081
+CC Stats Cache Hit Rate: 0.962969
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8487.87
+"
+20261127_235610,exact,new,rome3,grafo8500.89,data/benchmarks/rome3_350/grafo8500.89.txt,DXZ,DXZ,,1,timeout,,1508.341091,,,,,,,,77815,311,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963641 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8500.89,2026-12-02T23:57:34,"启用DXZ算法求解: grafo8500.89
+rows: 77815
+cols: 311
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17470906
+CC Stats Cache Queries: 18130104
+CC Stats Cache Hit Rate: 0.963641
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8500.89
+"
+20261127_235610,exact,new,rome3,grafo8531.88,data/benchmarks/rome3_350/grafo8531.88.txt,DXZ,DXZ,,1,timeout,,1527.399092,,,,,,,,78261,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963151 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8531.88,2026-12-03T00:22:42,"启用DXZ算法求解: grafo8531.88
+rows: 78261
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9823737
+CC Stats Cache Queries: 10199583
+CC Stats Cache Hit Rate: 0.963151
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8531.88
+"
+20261127_235610,exact,new,rome3,grafo8543.87,data/benchmarks/rome3_350/grafo8543.87.txt,DXZ,DXZ,,1,timeout,,1512.825010,,,,,,,,78139,302,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966247 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8543.87,2026-12-03T00:48:10,"启用DXZ算法求解: grafo8543.87
+rows: 78139
+cols: 302
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 18273622
+CC Stats Cache Queries: 18911951
+CC Stats Cache Hit Rate: 0.966247
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8543.87
+"
+20261127_235610,exact,new,rome3,grafo8564.100,data/benchmarks/rome3_350/grafo8564.100.txt,DXZ,DXZ,,1,timeout,,1515.708027,,,,,,,,74351,293,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963053 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8564.100,2026-12-03T01:13:23,"启用DXZ算法求解: grafo8564.100
+rows: 74351
+cols: 293
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 23899288
+CC Stats Cache Queries: 24816168
+CC Stats Cache Hit Rate: 0.963053
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8564.100
+"
+20261127_235610,exact,new,rome3,grafo8581.94,data/benchmarks/rome3_350/grafo8581.94.txt,DXZ,DXZ,,1,timeout,,1510.290036,,,,,,,,77974,301,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966525 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8581.94,2026-12-03T01:38:38,"启用DXZ算法求解: grafo8581.94
+rows: 77974
+cols: 301
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20550397
+CC Stats Cache Queries: 21262142
+CC Stats Cache Hit Rate: 0.966525
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8581.94
+"
+20261127_235610,exact,new,rome3,grafo8585.91,data/benchmarks/rome3_350/grafo8585.91.txt,DXZ,DXZ,,1,timeout,,1518.308193,,,,,,,,88992,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964761 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8585.91,2026-12-03T02:03:49,"启用DXZ算法求解: grafo8585.91
+rows: 88992
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17628796
+CC Stats Cache Queries: 18272706
+CC Stats Cache Hit Rate: 0.964761
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8585.91
+"
+20261127_235610,exact,new,rome3,grafo8620.86,data/benchmarks/rome3_350/grafo8620.86.txt,DXZ,DXZ,,1,timeout,,1507.300964,,,,,,,,89022,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.973914 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8620.86,2026-12-03T02:29:07,"启用DXZ算法求解: grafo8620.86
+rows: 89022
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 4781824
+CC Stats Cache Queries: 4909904
+CC Stats Cache Hit Rate: 0.973914
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8620.86
+"
+20261127_235610,exact,new,rome3,grafo8655.95,data/benchmarks/rome3_350/grafo8655.95.txt,DXZ,DXZ,,1,timeout,,1510.471996,,,,,,,,88863,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965912 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8655.95,2026-12-03T02:54:14,"启用DXZ算法求解: grafo8655.95
+rows: 88863
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14245865
+CC Stats Cache Queries: 14748617
+CC Stats Cache Hit Rate: 0.965912
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8655.95
+"
+20261127_235610,exact,new,rome3,grafo8701.90,data/benchmarks/rome3_350/grafo8701.90.txt,DXZ,DXZ,,1,timeout,,1521.359211,,,,,,,,77860,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964276 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8701.90,2026-12-03T03:19:25,"启用DXZ算法求解: grafo8701.90
+rows: 77860
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11894453
+CC Stats Cache Queries: 12335107
+CC Stats Cache Hit Rate: 0.964276
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8701.90
+"
+20261127_235610,exact,new,rome3,grafo8712.90,data/benchmarks/rome3_350/grafo8712.90.txt,DXZ,DXZ,,1,timeout,,1507.016229,,,,,,,,88800,348,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964449 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8712.90,2026-12-03T03:44:46,"启用DXZ算法求解: grafo8712.90
+rows: 88800
+cols: 348
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11664623
+CC Stats Cache Queries: 12094602
+CC Stats Cache Hit Rate: 0.964449
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8712.90
+"
+20261127_235610,exact,new,rome3,grafo8720.100,data/benchmarks/rome3_350/grafo8720.100.txt,DXZ,DXZ,,1,timeout,,1517.532735,,,,,,,,89168,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963178 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8720.100,2026-12-03T04:09:53,"启用DXZ算法求解: grafo8720.100
+rows: 89168
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10640881
+CC Stats Cache Queries: 11047678
+CC Stats Cache Hit Rate: 0.963178
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8720.100
+"
+20261127_235610,exact,new,rome3,grafo8751.87,data/benchmarks/rome3_350/grafo8751.87.txt,DXZ,DXZ,,1,timeout,,1513.661314,,,,,,,,81863,320,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965774 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8751.87,2026-12-03T04:35:11,"启用DXZ算法求解: grafo8751.87
+rows: 81863
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11236360
+CC Stats Cache Queries: 11634565
+CC Stats Cache Hit Rate: 0.965774
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8751.87
+"
+20261127_235610,exact,new,rome3,grafo8776.96,data/benchmarks/rome3_350/grafo8776.96.txt,DXZ,DXZ,,1,timeout,,1509.795032,,,,,,,,78060,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965068 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8776.96,2026-12-03T05:00:24,"启用DXZ算法求解: grafo8776.96
+rows: 78060
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14018231
+CC Stats Cache Queries: 14525645
+CC Stats Cache Hit Rate: 0.965068
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8776.96
+"
+20261127_235610,exact,new,rome3,grafo8778.90,data/benchmarks/rome3_350/grafo8778.90.txt,DXZ,DXZ,,1,timeout,,1511.513407,,,,,,,,85500,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966656 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8778.90,2026-12-03T05:25:34,"启用DXZ算法求解: grafo8778.90
+rows: 85500
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17349767
+CC Stats Cache Queries: 17948242
+CC Stats Cache Hit Rate: 0.966656
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8778.90
+"
+20261127_235610,exact,new,rome3,grafo8779.88,data/benchmarks/rome3_350/grafo8779.88.txt,DXZ,DXZ,,1,timeout,,1517.050846,,,,,,,,85318,337,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967093 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8779.88,2026-12-03T05:50:46,"启用DXZ算法求解: grafo8779.88
+rows: 85318
+cols: 337
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10206894
+CC Stats Cache Queries: 10554198
+CC Stats Cache Hit Rate: 0.967093
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8779.88
+"
+20261127_235610,exact,new,rome3,grafo8784.94,data/benchmarks/rome3_350/grafo8784.94.txt,DXZ,DXZ,,1,timeout,,1507.770278,,,,,,,,88915,345,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964009 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8784.94,2026-12-03T06:16:03,"启用DXZ算法求解: grafo8784.94
+rows: 88915
+cols: 345
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11794184
+CC Stats Cache Queries: 12234513
+CC Stats Cache Hit Rate: 0.964009
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8784.94
+"
+20261127_235610,exact,new,rome3,grafo8790.97,data/benchmarks/rome3_350/grafo8790.97.txt,DXZ,DXZ,,1,timeout,,1514.707831,,,,,,,,89079,349,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965662 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8790.97,2026-12-03T06:41:10,"启用DXZ算法求解: grafo8790.97
+rows: 89079
+cols: 349
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14118284
+CC Stats Cache Queries: 14620320
+CC Stats Cache Hit Rate: 0.965662
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8790.97
+"
+20261127_235610,exact,new,rome3,grafo8792.98,data/benchmarks/rome3_350/grafo8792.98.txt,DXZ,DXZ,,1,timeout,,1516.488866,,,,,,,,89178,342,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965831 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8792.98,2026-12-03T07:06:25,"启用DXZ算法求解: grafo8792.98
+rows: 89178
+cols: 342
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13348315
+CC Stats Cache Queries: 13820543
+CC Stats Cache Hit Rate: 0.965831
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8792.98
+"
+20261127_235610,exact,new,rome3,grafo8800.93,data/benchmarks/rome3_350/grafo8800.93.txt,DXZ,DXZ,,1,timeout,,1509.187751,,,,,,,,78095,309,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963630 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8800.93,2026-12-03T07:31:42,"启用DXZ算法求解: grafo8800.93
+rows: 78095
+cols: 309
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 14865070
+CC Stats Cache Queries: 15426119
+CC Stats Cache Hit Rate: 0.963630
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8800.93
+"
+20261127_235610,exact,new,rome3,grafo8803.96,data/benchmarks/rome3_350/grafo8803.96.txt,DXZ,DXZ,,1,timeout,,1520.812802,,,,,,,,70564,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967209 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8803.96,2026-12-03T07:56:51,"启用DXZ算法求解: grafo8803.96
+rows: 70564
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19696818
+CC Stats Cache Queries: 20364592
+CC Stats Cache Hit Rate: 0.967209
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8803.96
+"
+20261127_235610,exact,new,rome3,grafo8808.91,data/benchmarks/rome3_350/grafo8808.91.txt,DXZ,DXZ,,1,timeout,,1530.858653,,,,,,,,70599,281,,exit=None; tail=DXZ算法求解结束: grafo8808.91  [experiment] process timeout after 1530s,2026-12-03T08:22:12,"启用DXZ算法求解: grafo8808.91
+rows: 70599
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20116572
+CC Stats Cache Queries: 20820540
+CC Stats Cache Hit Rate: 0.966189
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8808.91
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo8814.88,data/benchmarks/rome3_350/grafo8814.88.txt,DXZ,DXZ,,1,timeout,,1504.315902,,,,,,,,85323,336,0,exit=0; tail=CC Stats Cache Hit Rate: 0.972886 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8814.88,2026-12-03T08:47:43,"启用DXZ算法求解: grafo8814.88
+rows: 85323
+cols: 336
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 5570550
+CC Stats Cache Queries: 5725797
+CC Stats Cache Hit Rate: 0.972886
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8814.88
+"
+20261127_235610,exact,new,rome3,grafo8817.88,data/benchmarks/rome3_350/grafo8817.88.txt,DXZ,DXZ,,1,timeout,,1530.860785,,,,,,,,88955,347,,exit=None; tail=DXZ算法求解结束: grafo8817.88  [experiment] process timeout after 1530s,2026-12-03T09:12:47,"启用DXZ算法求解: grafo8817.88
+rows: 88955
+cols: 347
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11523036
+CC Stats Cache Queries: 11943255
+CC Stats Cache Hit Rate: 0.964815
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8817.88
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo8824.91,data/benchmarks/rome3_350/grafo8824.91.txt,DXZ,DXZ,,1,timeout,,1510.951533,,,,,,,,78113,307,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966102 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8824.91,2026-12-03T09:38:18,"启用DXZ算法求解: grafo8824.91
+rows: 78113
+cols: 307
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 16577070
+CC Stats Cache Queries: 17158711
+CC Stats Cache Hit Rate: 0.966102
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8824.91
+"
+20261127_235610,exact,new,rome3,grafo8830.88,data/benchmarks/rome3_350/grafo8830.88.txt,DXZ,DXZ,,1,timeout,,1513.025943,,,,,,,,81740,316,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967645 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8830.88,2026-12-03T10:03:29,"启用DXZ算法求解: grafo8830.88
+rows: 81740
+cols: 316
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20694125
+CC Stats Cache Queries: 21386080
+CC Stats Cache Hit Rate: 0.967645
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8830.88
+"
+20261127_235610,exact,new,rome3,grafo8842.89,data/benchmarks/rome3_350/grafo8842.89.txt,DXZ,DXZ,,1,timeout,,1527.533139,,,,,,,,70906,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967995 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8842.89,2026-12-03T10:28:42,"启用DXZ算法求解: grafo8842.89
+rows: 70906
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 17774980
+CC Stats Cache Queries: 18362669
+CC Stats Cache Hit Rate: 0.967995
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8842.89
+"
+20261127_235610,exact,new,rome3,grafo8855.100,data/benchmarks/rome3_350/grafo8855.100.txt,DXZ,DXZ,,1,timeout,,1514.436783,,,,,,,,71020,278,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964828 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8855.100,2026-12-03T10:54:09,"启用DXZ算法求解: grafo8855.100
+rows: 71020
+cols: 278
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 6783657
+CC Stats Cache Queries: 7030946
+CC Stats Cache Hit Rate: 0.964828
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8855.100
+"
+20261127_235610,exact,new,rome3,grafo8858.92,data/benchmarks/rome3_350/grafo8858.92.txt,DXZ,DXZ,,1,timeout,,1512.910230,,,,,,,,70844,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967716 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8858.92,2026-12-03T11:19:24,"启用DXZ算法求解: grafo8858.92
+rows: 70844
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19925859
+CC Stats Cache Queries: 20590601
+CC Stats Cache Hit Rate: 0.967716
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8858.92
+"
+20261127_235610,exact,new,rome3,grafo8875.98,data/benchmarks/rome3_350/grafo8875.98.txt,DXZ,DXZ,,1,timeout,,1530.761216,,,,,,,,88711,346,,exit=None; tail=DXZ算法求解结束: grafo8875.98  [experiment] process timeout after 1530s,2026-12-03T11:44:37,"启用DXZ算法求解: grafo8875.98
+rows: 88711
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15025021
+CC Stats Cache Queries: 15550660
+CC Stats Cache Hit Rate: 0.966198
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8875.98
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo8876.88,data/benchmarks/rome3_350/grafo8876.88.txt,DXZ,DXZ,,1,timeout,,1505.797759,,,,,,,,78085,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965127 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8876.88,2026-12-03T12:10:07,"启用DXZ算法求解: grafo8876.88
+rows: 78085
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8024517
+CC Stats Cache Queries: 8314469
+CC Stats Cache Hit Rate: 0.965127
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8876.88
+"
+20261127_235610,exact,new,rome3,grafo8885.88,data/benchmarks/rome3_350/grafo8885.88.txt,DXZ,DXZ,,1,timeout,,1512.766946,,,,,,,,85208,331,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967571 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8885.88,2026-12-03T12:35:13,"启用DXZ算法求解: grafo8885.88
+rows: 85208
+cols: 331
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20795521
+CC Stats Cache Queries: 21492511
+CC Stats Cache Hit Rate: 0.967571
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8885.88
+"
+20261127_235610,exact,new,rome3,grafo8887.89,data/benchmarks/rome3_350/grafo8887.89.txt,DXZ,DXZ,,1,timeout,,1524.789866,,,,,,,,88855,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.962195 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8887.89,2026-12-03T13:00:26,"启用DXZ算法求解: grafo8887.89
+rows: 88855
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 15099408
+CC Stats Cache Queries: 15692664
+CC Stats Cache Hit Rate: 0.962195
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8887.89
+"
+20261127_235610,exact,new,rome3,grafo8890.95,data/benchmarks/rome3_350/grafo8890.95.txt,DXZ,DXZ,,1,timeout,,1511.708575,,,,,,,,78047,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965539 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8890.95,2026-12-03T13:25:51,"启用DXZ算法求解: grafo8890.95
+rows: 78047
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10037776
+CC Stats Cache Queries: 10396030
+CC Stats Cache Hit Rate: 0.965539
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8890.95
+"
+20261127_235610,exact,new,rome3,grafo8902.89,data/benchmarks/rome3_350/grafo8902.89.txt,DXZ,DXZ,,1,timeout,,1507.965353,,,,,,,,85568,332,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964333 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8902.89,2026-12-03T13:51:02,"启用DXZ算法求解: grafo8902.89
+rows: 85568
+cols: 332
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12875069
+CC Stats Cache Queries: 13351273
+CC Stats Cache Hit Rate: 0.964333
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8902.89
+"
+20261127_235610,exact,new,rome3,grafo8908.96,data/benchmarks/rome3_350/grafo8908.96.txt,DXZ,DXZ,,1,timeout,,1525.375393,,,,,,,,85315,334,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967394 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8908.96,2026-12-03T14:16:10,"启用DXZ算法求解: grafo8908.96
+rows: 85315
+cols: 334
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22618959
+CC Stats Cache Queries: 23381321
+CC Stats Cache Hit Rate: 0.967394
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8908.96
+"
+20261127_235610,exact,new,rome3,grafo8919.92,data/benchmarks/rome3_350/grafo8919.92.txt,DXZ,DXZ,,1,timeout,,1517.546442,,,,,,,,78009,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963836 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8919.92,2026-12-03T14:41:36,"启用DXZ算法求解: grafo8919.92
+rows: 78009
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12257304
+CC Stats Cache Queries: 12717204
+CC Stats Cache Hit Rate: 0.963836
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8919.92
+"
+20261127_235610,exact,new,rome3,grafo8941.90,data/benchmarks/rome3_350/grafo8941.90.txt,DXZ,DXZ,,1,timeout,,1505.597696,,,,,,,,81666,320,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966420 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8941.90,2026-12-03T15:06:53,"启用DXZ算法求解: grafo8941.90
+rows: 81666
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10793916
+CC Stats Cache Queries: 11168974
+CC Stats Cache Hit Rate: 0.966420
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8941.90
+"
+20261127_235610,exact,new,rome3,grafo8952.90,data/benchmarks/rome3_350/grafo8952.90.txt,DXZ,DXZ,,1,timeout,,1523.361267,,,,,,,,77910,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963172 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8952.90,2026-12-03T15:31:59,"启用DXZ算法求解: grafo8952.90
+rows: 77910
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 20397804
+CC Stats Cache Queries: 21177735
+CC Stats Cache Hit Rate: 0.963172
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8952.90
+"
+20261127_235610,exact,new,rome3,grafo8954.91,data/benchmarks/rome3_350/grafo8954.91.txt,DXZ,DXZ,,1,timeout,,1516.834688,,,,,,,,81656,321,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963596 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8954.91,2026-12-03T15:57:22,"启用DXZ算法求解: grafo8954.91
+rows: 81656
+cols: 321
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10386392
+CC Stats Cache Queries: 10778781
+CC Stats Cache Hit Rate: 0.963596
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8954.91
+"
+20261127_235610,exact,new,rome3,grafo8956.92,data/benchmarks/rome3_350/grafo8956.92.txt,DXZ,DXZ,,1,timeout,,1511.307564,,,,,,,,78205,305,0,exit=0; tail=CC Stats Cache Hit Rate: 0.963904 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8956.92,2026-12-03T16:22:39,"启用DXZ算法求解: grafo8956.92
+rows: 78205
+cols: 305
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11486096
+CC Stats Cache Queries: 11916222
+CC Stats Cache Hit Rate: 0.963904
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8956.92
+"
+20261127_235610,exact,new,rome3,grafo8959.90,data/benchmarks/rome3_350/grafo8959.90.txt,DXZ,DXZ,,1,timeout,,1524.109995,,,,,,,,70640,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967973 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8959.90,2026-12-03T16:47:50,"启用DXZ算法求解: grafo8959.90
+rows: 70640
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22476040
+CC Stats Cache Queries: 23219709
+CC Stats Cache Hit Rate: 0.967973
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8959.90
+"
+20261127_235610,exact,new,rome3,grafo8968.90,data/benchmarks/rome3_350/grafo8968.90.txt,DXZ,DXZ,,1,timeout,,1516.248853,,,,,,,,89161,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964946 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8968.90,2026-12-03T17:13:15,"启用DXZ算法求解: grafo8968.90
+rows: 89161
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10282801
+CC Stats Cache Queries: 10656351
+CC Stats Cache Hit Rate: 0.964946
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8968.90
+"
+20261127_235610,exact,new,rome3,grafo8991.99,data/benchmarks/rome3_350/grafo8991.99.txt,DXZ,DXZ,,1,timeout,,1510.973601,,,,,,,,70605,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966214 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo8991.99,2026-12-03T17:38:31,"启用DXZ算法求解: grafo8991.99
+rows: 70605
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 11386313
+CC Stats Cache Queries: 11784462
+CC Stats Cache Hit Rate: 0.966214
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8991.99
+"
+20261127_235610,exact,new,rome3,grafo8993.87,data/benchmarks/rome3_350/grafo8993.87.txt,DXZ,DXZ,,1,timeout,,1530.679950,,,,,,,,81638,318,,exit=None; tail=DXZ算法求解结束: grafo8993.87  [experiment] process timeout after 1530s,2026-12-03T18:03:42,"启用DXZ算法求解: grafo8993.87
+rows: 81638
+cols: 318
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 22931948
+CC Stats Cache Queries: 23716455
+CC Stats Cache Hit Rate: 0.966921
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo8993.87
+
+[experiment] process timeout after 1530s
+"
+20261127_235610,exact,new,rome3,grafo9004.85,data/benchmarks/rome3_350/grafo9004.85.txt,DXZ,DXZ,,1,timeout,,1510.997668,,,,,,,,70823,281,0,exit=0; tail=CC Stats Cache Hit Rate: 0.967016 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9004.85,2026-12-03T18:29:12,"启用DXZ算法求解: grafo9004.85
+rows: 70823
+cols: 281
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 7921288
+CC Stats Cache Queries: 8191477
+CC Stats Cache Hit Rate: 0.967016
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9004.85
+"
+20261127_235610,exact,new,rome3,grafo9042.98,data/benchmarks/rome3_350/grafo9042.98.txt,DXZ,DXZ,,1,timeout,,1507.082819,,,,,,,,89075,350,0,exit=0; tail=CC Stats Cache Hit Rate: 0.965293 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9042.98,2026-12-03T18:54:23,"启用DXZ算法求解: grafo9042.98
+rows: 89075
+cols: 350
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10073480
+CC Stats Cache Queries: 10435673
+CC Stats Cache Hit Rate: 0.965293
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9042.98
+"
+20261127_235610,exact,new,rome3,grafo9054.99,data/benchmarks/rome3_350/grafo9054.99.txt,DXZ,DXZ,,1,timeout,,1529.866740,,,,,,,,81779,317,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966145 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9054.99,2026-12-03T19:19:31,"启用DXZ算法求解: grafo9054.99
+rows: 81779
+cols: 317
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19996232
+CC Stats Cache Queries: 20696937
+CC Stats Cache Hit Rate: 0.966145
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9054.99
+"
+20261127_235610,exact,new,rome3,grafo9056.96,data/benchmarks/rome3_350/grafo9056.96.txt,DXZ,DXZ,,1,timeout,,1514.297661,,,,,,,,78124,308,0,exit=0; tail=CC Stats Cache Hit Rate: 0.964266 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9056.96,2026-12-03T19:45:00,"启用DXZ算法求解: grafo9056.96
+rows: 78124
+cols: 308
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 8295339
+CC Stats Cache Queries: 8602751
+CC Stats Cache Hit Rate: 0.964266
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9056.96
+"
+20261127_235610,exact,new,rome3,grafo9338.86,data/benchmarks/rome3_350/grafo9338.86.txt,DXZ,DXZ,,1,timeout,,1511.084532,,,,,,,,88949,346,0,exit=0; tail=CC Stats Cache Hit Rate: 0.966443 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9338.86,2026-12-03T20:10:15,"启用DXZ算法求解: grafo9338.86
+rows: 88949
+cols: 346
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 12659496
+CC Stats Cache Queries: 13099063
+CC Stats Cache Hit Rate: 0.966443
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9338.86
+"
+20261127_235610,exact,new,rome3,grafo9346.91,data/benchmarks/rome3_350/grafo9346.91.txt,DXZ,DXZ,,1,timeout,,1522.930718,,,,,22606842,21870367,0.967422,70810,280,0,exit=0; tail=[search-summary] label=dxz cache_reads=22606842 cache_hits=21870367 cache_hit_rate=0.967422 cache_writes=736469 cache_key_columns=182409325 state_hash_calls=22606842 choose_col_calls=736475 probe_calls=0 nodes_allocated=22354013 state_hash_sec=85.222484 choose_col_sec=1.115005 probe_sec=0.000000 cache_read_sec=14.706038 cache_write_sec=1.315508 node_lookup_sec=11.695000 node_insert_sec=6.974714 cover_sec=604.183307 uncover_sec=510.684713 cover_calls=44988421 uncover_calls=44988421 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9346.91,2026-12-03T20:35:26,"启用DXZ算法求解: grafo9346.91
+rows: 70810
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 21870367
+CC Stats Cache Queries: 22606842
+CC Stats Cache Hit Rate: 0.967422
+CC Stats Cache Query Time (s): 14.706038
+CC Stats Cache Write Time (s): 1.315508
+CC Stats State Hash Time (s): 85.222484
+CC Stats Column Selection Time (s): 1.115005
+CC Stats Cover Time (s): 604.183307
+CC Stats Uncover Time (s): 510.684713
+CC Stats State Hash Calls: 22606842
+CC Stats Column Selection Calls: 736475
+CC Stats Cover Calls: 44988421
+CC Stats Uncover Calls: 44988421
+dxz cache_reads :22606842
+dxz cache_hits :21870367
+dxz cache_hit_rate :0.967422
+[search-summary] label=dxz cache_reads=22606842 cache_hits=21870367 cache_hit_rate=0.967422 cache_writes=736469 cache_key_columns=182409325 state_hash_calls=22606842 choose_col_calls=736475 probe_calls=0 nodes_allocated=22354013 state_hash_sec=85.222484 choose_col_sec=1.115005 probe_sec=0.000000 cache_read_sec=14.706038 cache_write_sec=1.315508 node_lookup_sec=11.695000 node_insert_sec=6.974714 cover_sec=604.183307 uncover_sec=510.684713 cover_calls=44988421 uncover_calls=44988421
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9346.91
+"
+20261127_235610,exact,new,rome3,grafo9432.89,data/benchmarks/rome3_350/grafo9432.89.txt,DXZ,DXZ,,1,timeout,,1518.928749,,,,,20487843,19811372,0.966982,70819,280,0,exit=0; tail=[search-summary] label=dxz cache_reads=20487843 cache_hits=19811372 cache_hit_rate=0.966982 cache_writes=676465 cache_key_columns=166404803 state_hash_calls=20487843 choose_col_calls=676471 probe_calls=0 nodes_allocated=20246292 state_hash_sec=80.984731 choose_col_sec=0.974744 probe_sec=0.000000 cache_read_sec=16.283597 cache_write_sec=1.215839 node_lookup_sec=11.828221 node_insert_sec=8.187160 cover_sec=629.536813 uncover_sec=573.007561 cover_calls=41261329 uncover_calls=41261329 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9432.89,2026-12-03T21:00:49,"启用DXZ算法求解: grafo9432.89
+rows: 70819
+cols: 280
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 19811372
+CC Stats Cache Queries: 20487843
+CC Stats Cache Hit Rate: 0.966982
+CC Stats Cache Query Time (s): 16.283597
+CC Stats Cache Write Time (s): 1.215839
+CC Stats State Hash Time (s): 80.984731
+CC Stats Column Selection Time (s): 0.974744
+CC Stats Cover Time (s): 629.536813
+CC Stats Uncover Time (s): 573.007561
+CC Stats State Hash Calls: 20487843
+CC Stats Column Selection Calls: 676471
+CC Stats Cover Calls: 41261329
+CC Stats Uncover Calls: 41261329
+dxz cache_reads :20487843
+dxz cache_hits :19811372
+dxz cache_hit_rate :0.966982
+[search-summary] label=dxz cache_reads=20487843 cache_hits=19811372 cache_hit_rate=0.966982 cache_writes=676465 cache_key_columns=166404803 state_hash_calls=20487843 choose_col_calls=676471 probe_calls=0 nodes_allocated=20246292 state_hash_sec=80.984731 choose_col_sec=0.974744 probe_sec=0.000000 cache_read_sec=16.283597 cache_write_sec=1.215839 node_lookup_sec=11.828221 node_insert_sec=8.187160 cover_sec=629.536813 uncover_sec=573.007561 cover_calls=41261329 uncover_calls=41261329
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9432.89
+"
+20261127_235610,exact,new,rome3,grafo9497.85,data/benchmarks/rome3_350/grafo9497.85.txt,DXZ,DXZ,,1,timeout,,1517.140031,,,,,9601381,9293877,0.967973,81817,323,0,exit=0; tail=[search-summary] label=dxz cache_reads=9601381 cache_hits=9293877 cache_hit_rate=0.967973 cache_writes=307498 cache_key_columns=75237893 state_hash_calls=9601381 choose_col_calls=307504 probe_calls=0 nodes_allocated=9309686 state_hash_sec=54.241135 choose_col_sec=0.616080 probe_sec=0.000000 cache_read_sec=9.725224 cache_write_sec=1.080254 node_lookup_sec=6.736369 node_insert_sec=5.871224 cover_sec=535.735491 uncover_sec=492.948044 cover_calls=23533764 uncover_calls=23533764 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9497.85,2026-12-03T21:26:08,"启用DXZ算法求解: grafo9497.85
+rows: 81817
+cols: 323
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9293877
+CC Stats Cache Queries: 9601381
+CC Stats Cache Hit Rate: 0.967973
+CC Stats Cache Query Time (s): 9.725224
+CC Stats Cache Write Time (s): 1.080254
+CC Stats State Hash Time (s): 54.241135
+CC Stats Column Selection Time (s): 0.616080
+CC Stats Cover Time (s): 535.735491
+CC Stats Uncover Time (s): 492.948044
+CC Stats State Hash Calls: 9601381
+CC Stats Column Selection Calls: 307504
+CC Stats Cover Calls: 23533764
+CC Stats Uncover Calls: 23533764
+dxz cache_reads :9601381
+dxz cache_hits :9293877
+dxz cache_hit_rate :0.967973
+[search-summary] label=dxz cache_reads=9601381 cache_hits=9293877 cache_hit_rate=0.967973 cache_writes=307498 cache_key_columns=75237893 state_hash_calls=9601381 choose_col_calls=307504 probe_calls=0 nodes_allocated=9309686 state_hash_sec=54.241135 choose_col_sec=0.616080 probe_sec=0.000000 cache_read_sec=9.725224 cache_write_sec=1.080254 node_lookup_sec=6.736369 node_insert_sec=5.871224 cover_sec=535.735491 uncover_sec=492.948044 cover_calls=23533764 uncover_calls=23533764
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9497.85
+"
+20261127_235610,exact,new,rome3,grafo9581.91,data/benchmarks/rome3_350/grafo9581.91.txt,DXZ,DXZ,,1,timeout,,1524.742916,,,,,14239954,13743819,0.965159,74290,291,0,exit=0; tail=[search-summary] label=dxz cache_reads=14239954 cache_hits=13743819 cache_hit_rate=0.965159 cache_writes=496130 cache_key_columns=123831827 state_hash_calls=14239954 choose_col_calls=496135 probe_calls=0 nodes_allocated=13967444 state_hash_sec=50.252698 choose_col_sec=0.750332 probe_sec=0.000000 cache_read_sec=9.838688 cache_write_sec=0.841566 node_lookup_sec=7.711494 node_insert_sec=10.975646 cover_sec=524.996931 uncover_sec=473.522832 cover_calls=30255225 uncover_calls=30255225 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9581.91,2026-12-03T21:51:25,"启用DXZ算法求解: grafo9581.91
+rows: 74290
+cols: 291
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 13743819
+CC Stats Cache Queries: 14239954
+CC Stats Cache Hit Rate: 0.965159
+CC Stats Cache Query Time (s): 9.838688
+CC Stats Cache Write Time (s): 0.841566
+CC Stats State Hash Time (s): 50.252698
+CC Stats Column Selection Time (s): 0.750332
+CC Stats Cover Time (s): 524.996931
+CC Stats Uncover Time (s): 473.522832
+CC Stats State Hash Calls: 14239954
+CC Stats Column Selection Calls: 496135
+CC Stats Cover Calls: 30255225
+CC Stats Uncover Calls: 30255225
+dxz cache_reads :14239954
+dxz cache_hits :13743819
+dxz cache_hit_rate :0.965159
+[search-summary] label=dxz cache_reads=14239954 cache_hits=13743819 cache_hit_rate=0.965159 cache_writes=496130 cache_key_columns=123831827 state_hash_calls=14239954 choose_col_calls=496135 probe_calls=0 nodes_allocated=13967444 state_hash_sec=50.252698 choose_col_sec=0.750332 probe_sec=0.000000 cache_read_sec=9.838688 cache_write_sec=0.841566 node_lookup_sec=7.711494 node_insert_sec=10.975646 cover_sec=524.996931 uncover_sec=473.522832 cover_calls=30255225 uncover_calls=30255225
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9581.91
+"
+20261127_235610,exact,new,rome3,grafo9585.86,data/benchmarks/rome3_350/grafo9585.86.txt,DXZ,DXZ,,1,timeout,,1511.570507,,,,,9765668,9436009,0.966243,81667,320,0,exit=0; tail=[search-summary] label=dxz cache_reads=9765668 cache_hits=9436009 cache_hit_rate=0.966243 cache_writes=329652 cache_key_columns=83242659 state_hash_calls=9765668 choose_col_calls=329659 probe_calls=0 nodes_allocated=9483221 state_hash_sec=48.313933 choose_col_sec=0.628335 probe_sec=0.000000 cache_read_sec=9.429479 cache_write_sec=0.840289 node_lookup_sec=6.631046 node_insert_sec=5.398923 cover_sec=533.020407 uncover_sec=491.126280 cover_calls=23246039 uncover_calls=23246039 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9585.86,2026-12-03T22:16:50,"启用DXZ算法求解: grafo9585.86
+rows: 81667
+cols: 320
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 9436009
+CC Stats Cache Queries: 9765668
+CC Stats Cache Hit Rate: 0.966243
+CC Stats Cache Query Time (s): 9.429479
+CC Stats Cache Write Time (s): 0.840289
+CC Stats State Hash Time (s): 48.313933
+CC Stats Column Selection Time (s): 0.628335
+CC Stats Cover Time (s): 533.020407
+CC Stats Uncover Time (s): 491.126280
+CC Stats State Hash Calls: 9765668
+CC Stats Column Selection Calls: 329659
+CC Stats Cover Calls: 23246039
+CC Stats Uncover Calls: 23246039
+dxz cache_reads :9765668
+dxz cache_hits :9436009
+dxz cache_hit_rate :0.966243
+[search-summary] label=dxz cache_reads=9765668 cache_hits=9436009 cache_hit_rate=0.966243 cache_writes=329652 cache_key_columns=83242659 state_hash_calls=9765668 choose_col_calls=329659 probe_calls=0 nodes_allocated=9483221 state_hash_sec=48.313933 choose_col_sec=0.628335 probe_sec=0.000000 cache_read_sec=9.429479 cache_write_sec=0.840289 node_lookup_sec=6.631046 node_insert_sec=5.398923 cover_sec=533.020407 uncover_sec=491.126280 cover_calls=23246039 uncover_calls=23246039
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9585.86
+"
+20261127_235610,exact,new,rome3,grafo9597.96,data/benchmarks/rome3_350/grafo9597.96.txt,DXZ,DXZ,,1,timeout,,1506.907663,,,,,10882250,10479740,0.963012,81847,318,0,exit=0; tail=[search-summary] label=dxz cache_reads=10882250 cache_hits=10479740 cache_hit_rate=0.963012 cache_writes=402503 cache_key_columns=105998408 state_hash_calls=10882250 choose_col_calls=402510 probe_calls=0 nodes_allocated=10603250 state_hash_sec=40.945052 choose_col_sec=0.672150 probe_sec=0.000000 cache_read_sec=8.222224 cache_write_sec=0.854263 node_lookup_sec=6.391732 node_insert_sec=6.164934 cover_sec=585.775929 uncover_sec=537.726982 cover_calls=24588901 uncover_calls=24588901 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo9597.96,2026-12-03T22:42:01,"启用DXZ算法求解: grafo9597.96
+rows: 81847
+cols: 318
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 10479740
+CC Stats Cache Queries: 10882250
+CC Stats Cache Hit Rate: 0.963012
+CC Stats Cache Query Time (s): 8.222224
+CC Stats Cache Write Time (s): 0.854263
+CC Stats State Hash Time (s): 40.945052
+CC Stats Column Selection Time (s): 0.672150
+CC Stats Cover Time (s): 585.775929
+CC Stats Uncover Time (s): 537.726982
+CC Stats State Hash Calls: 10882250
+CC Stats Column Selection Calls: 402510
+CC Stats Cover Calls: 24588901
+CC Stats Uncover Calls: 24588901
+dxz cache_reads :10882250
+dxz cache_hits :10479740
+dxz cache_hit_rate :0.963012
+[search-summary] label=dxz cache_reads=10882250 cache_hits=10479740 cache_hit_rate=0.963012 cache_writes=402503 cache_key_columns=105998408 state_hash_calls=10882250 choose_col_calls=402510 probe_calls=0 nodes_allocated=10603250 state_hash_sec=40.945052 choose_col_sec=0.672150 probe_sec=0.000000 cache_read_sec=8.222224 cache_write_sec=0.854263 node_lookup_sec=6.391732 node_insert_sec=6.164934 cover_sec=585.775929 uncover_sec=537.726982 cover_calls=24588901 uncover_calls=24588901
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo9597.96
+"
