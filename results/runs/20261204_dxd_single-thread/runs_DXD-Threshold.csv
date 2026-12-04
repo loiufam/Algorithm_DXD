@@ -7731,3 +7731,11 @@ cols: 306
 开始DXD搜索...
 错误：std::bad_alloc
 "
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0080,data/benchmarks/exact_cover_set/kts21-ptpt-0080.ec,DXD-Threshold,DXD-Threshold,1,1,1,0,24,memout,,583.769646,,,,,,,,3329,306,1,exit=1; tail=设置并行线程数为: 1 开始DXD搜索... 错误：std::bad_alloc,2026-12-04T14:11:19,"Instance: kts21-ptpt-0080
+启用DXD算法求解: kts21-ptpt-0080
+rows: 3329
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+错误：std::bad_alloc
+"

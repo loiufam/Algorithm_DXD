@@ -44,6 +44,10 @@ data/benchmarks/manifests/*
 !data/benchmarks/manifests/*.txt
 !data/benchmarks/rome3
 !data/benchmarks/Final_Experiment_Report.xlsx
+!data/benchmarks/dominoes_set
+!data/benchmarks/exact_cover_set
+!data/benchmarks/graphs_set
+!data/benchmarks/set_partition_set
 
 !docs/
 docs/*
