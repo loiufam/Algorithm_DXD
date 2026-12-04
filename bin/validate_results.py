@@ -143,7 +143,7 @@ def main() -> int:
 
     thread = subparsers.add_parser("thread")
     thread.add_argument("--runs", type=Path, required=True)
-    thread.add_argument("--rounds", type=int, default=10)
+    thread.add_argument("--rounds", type=int, default=5)
 
     mc = subparsers.add_parser("mc")
     mc.add_argument("--best", type=Path, required=True)

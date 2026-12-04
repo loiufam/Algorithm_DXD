@@ -2400,3 +2400,31 @@ DLX开始搜索...
 DLX搜索超时: Time OUT
 DLX算法求解结束: grafo9706.88
 "
+20261127_235610,exact,new,rome3,grafo9784.85,data/benchmarks/rome3_350/grafo9784.85.txt,DLX,DLX,,1,timeout,,1500.929544,,,,,,,,88826,349,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo9784.85,2026-12-03T22:54:31,"启用DLX算法求解: grafo9784.85
+rows: 88826
+cols: 349
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo9784.85
+"
+20261127_235610,exact,new,rome3,grafo9824.85,data/benchmarks/rome3_350/grafo9824.85.txt,DLX,DLX,,1,timeout,,1500.484253,,,,,,,,74336,294,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo9824.85,2026-12-03T23:19:32,"启用DLX算法求解: grafo9824.85
+rows: 74336
+cols: 294
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo9824.85
+"
+20261127_235610,exact,new,rome3,grafo9908.91,data/benchmarks/rome3_350/grafo9908.91.txt,DLX,DLX,,1,timeout,,1500.798588,,,,,,,,70887,280,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo9908.91,2026-12-03T23:44:32,"启用DLX算法求解: grafo9908.91
+rows: 70887
+cols: 280
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo9908.91
+"
+20261127_235610,exact,new,rome3,grafo9936.90,data/benchmarks/rome3_350/grafo9936.90.txt,DLX,DLX,,1,timeout,,1500.426437,,,,,,,,85500,337,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo9936.90,2026-12-04T00:09:33,"启用DLX算法求解: grafo9936.90
+rows: 85500
+cols: 337
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo9936.90
+"

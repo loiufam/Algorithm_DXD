@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import atexit
+import contextlib
 import csv
 import json
 import os
@@ -13,9 +15,10 @@ import signal
 import statistics
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -43,6 +46,17 @@ DXZ_CACHE_HIT_RATE_RE = re.compile(
 )
 INTERNAL_TIMEOUT_MARKERS = ("搜索超时", "Time bound", "timeout")
 MEMORY_MARKERS = ("bad_alloc", "Memory", "out of memory", "内存")
+THREAD_COMPARE_ALGORITHMS = ("Hybrid", "DXD-Threshold", "DXD")
+THREAD_COMPARE_THREADS = (8, 4, 2, 1)
+DEFAULT_THREAD_COMPARE_ROUNDS = 5
+DEFAULT_DXZ_MEMORY_GB = 24
+DEFAULT_SINGLE_THREAD_MEMORY_GB = 24
+RESUME_RETRY_STATUSES = frozenset({"memout"})
+THRESHOLD_RATIO = "0.5"
+
+STOP_REQUESTED = threading.Event()
+ACTIVE_LOCK = threading.Lock()
+ACTIVE_PROCESSES: dict[int, subprocess.Popen] = {}
 
 FIELDS = (
     "run_id",
@@ -55,6 +69,9 @@ FIELDS = (
     "variant",
     "threads",
     "repeat",
+    "stats_mode",
+    "inherited_timeout",
+    "memory_gb",
     "status",
     "time_s",
     "wall_time_s",
@@ -89,6 +106,8 @@ class Variant:
     threads: int | None
     extra_args: tuple[str, ...] = ()
     performance_mode: bool = False
+    stats_mode: bool = False
+    memory_gb: int | None = None
 
 
 def read_manifest() -> list[Benchmark]:
@@ -148,7 +167,45 @@ def select_benchmarks(
     return sorted(selected, key=lambda entry: (entry.category, entry.instance))
 
 
-def variants_for(suite: str, dxd_group: str = "all") -> list[Variant]:
+def dxd_version_variants(
+    threads: int,
+    stats_mode: bool,
+) -> list[Variant]:
+    return [
+        Variant(
+            "DXD",
+            "DXD",
+            "dxd",
+            threads,
+            performance_mode=True,
+            stats_mode=stats_mode,
+        ),
+        Variant(
+            "DXD-Threshold",
+            "DXD-Threshold",
+            "dxd",
+            threads,
+            ("--dxd-threshold", "--threshold-ratio", THRESHOLD_RATIO),
+            True,
+            stats_mode,
+        ),
+        Variant(
+            "Hybrid",
+            "Hybrid",
+            "hybrid",
+            threads,
+            ("--hybrid-engine", "runtime"),
+            True,
+            stats_mode,
+        ),
+    ]
+
+
+def variants_for(
+    suite: str,
+    dxd_group: str = "all",
+    stats_mode: bool = True,
+) -> list[Variant]:
     if suite == "exact":
         return [
             Variant("DLX", "DLX", "dlx", None),
@@ -163,42 +220,41 @@ def variants_for(suite: str, dxd_group: str = "all") -> list[Variant]:
         variants = []
         for threads in thread_groups[dxd_group]:
             variants.extend(
-                [
-                    Variant("DXD", "DXD", "dxd", threads, performance_mode=True),
-                    Variant(
-                        "DynDXD",
-                        "pureDynDXD",
-                        "ddxd",
-                        threads,
-                        ("--pure-dyndxd", "--cc-ett-max-calls", "0",
-                         "--cc-bfs-max-calls", "0"),
-                        True,
-                    ),
-                    Variant(
-                        "HybridDXD",
-                        "HybridDXD",
-                        "hybrid",
-                        threads,
-                        performance_mode=True,
-                    ),
-                ]
+                dxd_version_variants(
+                    threads,
+                    stats_mode=stats_mode and threads == 1,
+                )
             )
         return variants
     if suite == "thread-compare":
-        return [
-            Variant(
-                solver,
-                solver,
-                algorithm,
-                threads,
-                performance_mode=True,
+        variants: list[Variant] = []
+        for solver in THREAD_COMPARE_ALGORITHMS:
+            if solver == "Hybrid":
+                algorithm = "hybrid"
+                extra_args = ("--hybrid-engine", "runtime")
+            elif solver == "DXD-Threshold":
+                algorithm = "dxd"
+                extra_args = (
+                    "--dxd-threshold",
+                    "--threshold-ratio",
+                    THRESHOLD_RATIO,
+                )
+            else:
+                algorithm = "dxd"
+                extra_args = ()
+            variants.extend(
+                Variant(
+                    solver,
+                    solver,
+                    algorithm,
+                    threads,
+                    extra_args,
+                    performance_mode=True,
+                    stats_mode=False,
+                )
+                for threads in THREAD_COMPARE_THREADS
             )
-            for solver, algorithm in (
-                ("DXD", "dxd"),
-                ("HybridDXD", "hybrid"),
-            )
-            for threads in (1, 2, 4, 8)
-        ]
+        return variants
     raise ValueError(f"unknown suite: {suite}")
 
 
@@ -239,12 +295,116 @@ def parse_output(output: str) -> dict[str, object]:
     return result
 
 
+def child_pids(pid: int) -> list[int]:
+    path = Path(f"/proc/{pid}/task/{pid}/children")
+    try:
+        return [int(token) for token in path.read_text().split()]
+    except (OSError, ValueError):
+        return []
+
+
+def descendant_pids(root_pid: int) -> list[int]:
+    descendants: list[int] = []
+    pending = [root_pid]
+    seen = {root_pid}
+    while pending:
+        parent = pending.pop()
+        for child in child_pids(parent):
+            if child in seen:
+                continue
+            seen.add(child)
+            descendants.append(child)
+            pending.append(child)
+    return descendants
+
+
+def pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def signal_process_tree(
+    process: subprocess.Popen,
+    signum: int,
+    descendants: list[int] | None = None,
+) -> None:
+    children = (
+        descendants
+        if descendants is not None
+        else descendant_pids(process.pid)
+    )
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(process.pid, signum)
+    for pid in reversed(children):
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.kill(pid, signum)
+    if process.poll() is None:
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.kill(process.pid, signum)
+
+
+def terminate_process_tree(
+    process: subprocess.Popen,
+    grace_s: float = 5.0,
+) -> None:
+    descendants = descendant_pids(process.pid)
+    signal_process_tree(process, signal.SIGTERM, descendants)
+    deadline = time.monotonic() + grace_s
+    while time.monotonic() < deadline:
+        if process.poll() is not None and not any(
+            pid_alive(pid) for pid in descendants
+        ):
+            return
+        time.sleep(0.1)
+    signal_process_tree(process, signal.SIGKILL, descendants)
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        process.wait(timeout=2)
+
+
+def register_process(process: subprocess.Popen) -> None:
+    with ACTIVE_LOCK:
+        ACTIVE_PROCESSES[process.pid] = process
+
+
+def unregister_process(process: subprocess.Popen) -> None:
+    with ACTIVE_LOCK:
+        ACTIVE_PROCESSES.pop(process.pid, None)
+
+
+def active_processes() -> list[subprocess.Popen]:
+    with ACTIVE_LOCK:
+        return list(ACTIVE_PROCESSES.values())
+
+
+def interrupt_active_processes(grace_s: float = 5.0) -> None:
+    for process in active_processes():
+        terminate_process_tree(process, grace_s)
+
+
+def handle_stop_signal(_signum: int, _frame) -> None:
+    STOP_REQUESTED.set()
+    for process in active_processes():
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            signal_process_tree(process, signal.SIGTERM)
+    raise KeyboardInterrupt
+
+
 def run_variant(
     benchmark: Benchmark,
     variant: Variant,
     timeout: int,
     memory_gb: int,
 ) -> tuple[dict[str, object], str]:
+    effective_memory_gb = (
+        variant.memory_gb
+        if variant.memory_gb is not None
+        else memory_gb
+    )
     command = [
         str(MAIN_EXECUTABLE),
         "-a",
@@ -257,14 +417,16 @@ def run_variant(
     command.extend(["--time-limit", str(timeout)])
     if variant.performance_mode:
         command.append("--skip-dnnf-size")
+    if variant.stats_mode:
+        command.append("--enable-cc-stats")
     command.extend(variant.extra_args)
-    if memory_gb > 0:
+    if effective_memory_gb > 0:
         prlimit = shutil.which("prlimit")
         if prlimit is None:
             raise RuntimeError("prlimit is required when --memory-gb is positive")
         command = [
             prlimit,
-            f"--as={memory_gb * 1024 * 1024 * 1024}",
+            f"--as={effective_memory_gb * 1024 * 1024 * 1024}",
             "--",
             *command,
         ]
@@ -281,14 +443,26 @@ def run_variant(
         errors="replace",
         start_new_session=True,
     )
+    register_process(process)
     try:
-        output, _ = process.communicate(timeout=timeout + 30)
-        exit_code: int | None = process.returncode
-    except subprocess.TimeoutExpired:
-        os.killpg(process.pid, signal.SIGKILL)
-        output, _ = process.communicate()
-        exit_code = None
-        output += f"\n[experiment] process timeout after {timeout + 30}s\n"
+        try:
+            output, _ = process.communicate(timeout=timeout + 30)
+            exit_code: int | None = process.returncode
+        except subprocess.TimeoutExpired:
+            terminate_process_tree(process, grace_s=2.0)
+            output, _ = process.communicate()
+            exit_code = None
+            output += (
+                f"\n[experiment] process timeout after {timeout + 30}s\n"
+            )
+        if STOP_REQUESTED.is_set():
+            terminate_process_tree(process, grace_s=2.0)
+            raise KeyboardInterrupt
+    except BaseException:
+        terminate_process_tree(process, grace_s=2.0)
+        raise
+    finally:
+        unregister_process(process)
 
     wall_time = time.perf_counter() - started_wall
     parsed = parse_output(output)
@@ -312,6 +486,9 @@ def run_variant(
         "solver": variant.solver,
         "variant": variant.variant,
         "threads": variant.threads if variant.threads is not None else "",
+        "stats_mode": int(variant.stats_mode),
+        "inherited_timeout": 0,
+        "memory_gb": effective_memory_gb,
         "status": status,
         "wall_time_s": f"{wall_time:.6f}",
         "exit_code": "" if exit_code is None else exit_code,
@@ -347,7 +524,7 @@ def run_variant_benchmarks(
 ) -> Path:
     jobs_per_variant = len(benchmarks) * rounds
     if resume and raw_path.is_file():
-        completed = read_existing_keys(raw_path)
+        completed = read_existing_keys(raw_path, RESUME_RETRY_STATUSES)
         file_mode = "a"
     elif truncate_file or not raw_path.is_file():
         completed = set()
@@ -370,6 +547,8 @@ def run_variant_benchmarks(
         job_index = 0
         for benchmark in benchmarks:
             for repeat in range(1, rounds + 1):
+                if STOP_REQUESTED.is_set():
+                    raise KeyboardInterrupt
                 job_index += 1
                 key = (
                     benchmark.instance,
@@ -410,11 +589,12 @@ def run_variant_benchmarks(
 
 
 def finalize_result_files(raw_paths: list[Path], summary_path: Path) -> None:
+    raw_paths = list(dict.fromkeys(raw_paths))
     rows_by_path: dict[Path, list[dict[str, object]]] = {}
     all_rows: list[dict[str, object]] = []
     for raw_path in raw_paths:
         with raw_path.open(encoding="utf-8", newline="") as stream:
-            rows = list(csv.DictReader(stream))
+            rows = deduplicate_rows(list(csv.DictReader(stream)))
         rows_by_path[raw_path] = rows
         all_rows.extend(rows)
 
@@ -433,6 +613,7 @@ def finalize_result_files(raw_paths: list[Path], summary_path: Path) -> None:
 
 
 def write_combined_results(raw_paths: list[Path], output_path: Path) -> None:
+    raw_paths = list(dict.fromkeys(raw_paths))
     fieldnames = (*FIELDS, "stdout_tail")
     with output_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(
@@ -463,7 +644,11 @@ def migrate_legacy_exact_results(
         if target_path.is_file():
             with target_path.open(encoding="utf-8", newline="") as stream:
                 existing_rows = list(csv.DictReader(stream))
-        existing_keys = {row_key(row) for row in existing_rows}
+        existing_keys = {
+            row_key(row)
+            for row in existing_rows
+            if row.get("status") not in RESUME_RETRY_STATUSES
+        }
         matching_rows: list[dict[str, str]] = []
         for row in legacy_rows:
             if (
@@ -528,6 +713,10 @@ def run_parallel_variants(
             try:
                 future.result()
             except BaseException as error:
+                if STOP_REQUESTED.is_set() or isinstance(
+                    error, KeyboardInterrupt
+                ):
+                    raise KeyboardInterrupt
                 failures.append(error)
                 print(
                     f"[error] {variant.variant} "
@@ -606,7 +795,11 @@ def run_dxd_versions(
             truncate_thread_8_files,
         )
 
-    return [variant_result_path(output_dir, variant) for variant in variants]
+    return list(
+        dict.fromkeys(
+            variant_result_path(output_dir, variant) for variant in variants
+        )
+    )
 
 
 def row_key(row: dict[str, object]) -> tuple[str, str, str, str]:
@@ -618,11 +811,253 @@ def row_key(row: dict[str, object]) -> tuple[str, str, str, str]:
     )
 
 
-def read_existing_keys(path: Path) -> set[tuple[str, str, str, str]]:
+def read_existing_keys(
+    path: Path,
+    retry_statuses: frozenset[str] = frozenset(),
+) -> set[tuple[str, str, str, str]]:
     if not path.is_file():
         return set()
     with path.open(encoding="utf-8", newline="") as stream:
-        return {row_key(row) for row in csv.DictReader(stream)}
+        return {
+            row_key(row)
+            for row in csv.DictReader(stream)
+            if row.get("status") not in retry_statuses
+        }
+
+
+def read_existing_row_map(
+    path: Path,
+    retry_statuses: frozenset[str] = frozenset(),
+) -> dict[tuple[str, str, str, str], dict[str, str]]:
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        return {
+            row_key(row): row
+            for row in csv.DictReader(stream)
+            if row.get("status") not in retry_statuses
+        }
+
+
+def deduplicate_rows(
+    rows: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    by_key: dict[tuple[str, str, str, str], dict[str, object]] = {}
+    for row in rows:
+        by_key[row_key(row)] = row
+    return list(by_key.values())
+
+
+def append_result_row(path: Path, row: dict[str, object]) -> None:
+    fieldnames = (*FIELDS, "stdout_tail")
+    needs_header = not path.is_file() or path.stat().st_size == 0
+    with path.open("a", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+        )
+        if needs_header:
+            writer.writeheader()
+        writer.writerow(row)
+        stream.flush()
+
+
+def initialize_result_file(path: Path, resume: bool) -> None:
+    if resume and path.is_file():
+        return
+    fieldnames = (*FIELDS, "stdout_tail")
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+        )
+        writer.writeheader()
+
+
+def inherited_timeout_row(
+    benchmark: Benchmark,
+    variant: Variant,
+    suite: str,
+    run_id: str,
+    repeat: int,
+    source_threads: int,
+    rounds: int,
+) -> dict[str, object]:
+    return {
+        "run_id": run_id,
+        "suite": suite,
+        "dataset": benchmark.dataset,
+        "category": benchmark.category,
+        "instance": benchmark.instance,
+        "input": str(benchmark.path.relative_to(ROOT)),
+        "solver": variant.solver,
+        "variant": variant.variant,
+        "threads": variant.threads if variant.threads is not None else "",
+        "repeat": repeat,
+        "stats_mode": 0,
+        "inherited_timeout": 1,
+        "memory_gb": variant.memory_gb if variant.memory_gb is not None else "",
+        "status": "timeout",
+        "time_s": "",
+        "wall_time_s": "",
+        "solutions": "",
+        "solutions_match": "",
+        "max_blocks": "",
+        "dnnf_size": "",
+        "cache_reads": "",
+        "cache_hits": "",
+        "cache_hit_rate": "",
+        "rows": "",
+        "cols": "",
+        "exit_code": "",
+        "error": (
+            f"inherited_timeout: all {rounds} runs for "
+            f"{variant.solver} T{source_threads} timed out"
+        ),
+        "started_at": "",
+        "stdout_tail": "",
+    }
+
+
+def run_thread_compare(
+    benchmarks: list[Benchmark],
+    variants: list[Variant],
+    output_dir: Path,
+    run_id: str,
+    args: argparse.Namespace,
+) -> list[Path]:
+    by_solver: dict[str, list[Variant]] = {}
+    for variant in variants:
+        by_solver.setdefault(variant.variant, []).append(variant)
+    for solver in by_solver:
+        by_solver[solver].sort(
+            key=lambda variant: (
+                THREAD_COMPARE_THREADS.index(variant.threads)
+                if variant.threads in THREAD_COMPARE_THREADS
+                else len(THREAD_COMPARE_THREADS)
+            )
+        )
+
+    paths = {
+        solver: variant_result_path(output_dir, solver_variants[0])
+        for solver, solver_variants in by_solver.items()
+    }
+    existing: dict[str, dict[tuple[str, str, str, str], dict[str, str]]] = {}
+    for solver, path in paths.items():
+        initialize_result_file(path, args.resume)
+        existing[solver] = (
+            read_existing_row_map(path, RESUME_RETRY_STATUSES)
+            if args.resume
+            else {}
+        )
+
+    for benchmark in benchmarks:
+        if STOP_REQUESTED.is_set():
+            raise KeyboardInterrupt
+        for solver in THREAD_COMPARE_ALGORITHMS:
+            if STOP_REQUESTED.is_set():
+                raise KeyboardInterrupt
+            solver_variants = by_solver.get(solver, [])
+            inherited_from: int | None = None
+            for variant in solver_variants:
+                path = paths[solver]
+                if inherited_from is not None:
+                    for repeat in range(1, args.rounds + 1):
+                        key = (
+                            benchmark.instance,
+                            variant.variant,
+                            str(variant.threads or ""),
+                            str(repeat),
+                        )
+                        if key in existing[solver]:
+                            continue
+                        row = inherited_timeout_row(
+                            benchmark,
+                            variant,
+                            args.suite,
+                            run_id,
+                            repeat,
+                            inherited_from,
+                            args.rounds,
+                        )
+                        append_result_row(path, row)
+                        existing[solver][key] = {
+                            str(field): str(row.get(field, ""))
+                            for field in FIELDS
+                        }
+                    continue
+
+                for repeat in range(1, args.rounds + 1):
+                    if STOP_REQUESTED.is_set():
+                        raise KeyboardInterrupt
+                    key = (
+                        benchmark.instance,
+                        variant.variant,
+                        str(variant.threads or ""),
+                        str(repeat),
+                    )
+                    if key in existing[solver]:
+                        continue
+                    print(
+                        f"[thread-compare {benchmark.instance} "
+                        f"{variant.variant} T{variant.threads} "
+                        f"repeat={repeat}/{args.rounds}]",
+                        flush=True,
+                    )
+                    row, output = run_variant(
+                        benchmark,
+                        variant,
+                        args.timeout,
+                        args.memory_gb,
+                    )
+                    row.update(
+                        {
+                            "run_id": run_id,
+                            "suite": args.suite,
+                            "repeat": repeat,
+                        }
+                    )
+                    if args.save_logs:
+                        log_path = output_dir / "logs" / (
+                            f"{benchmark.instance}.{variant.variant}."
+                            f"t{variant.threads}.r{repeat}.log"
+                        )
+                        log_path.write_text(output, encoding="utf-8")
+                    append_result_row(path, row)
+                    existing[solver][key] = {
+                        str(field): str(row.get(field, ""))
+                        for field in FIELDS
+                    }
+
+                current_rows = [
+                    existing[solver].get(
+                        (
+                            benchmark.instance,
+                            variant.variant,
+                            str(variant.threads or ""),
+                            str(repeat),
+                        )
+                    )
+                    for repeat in range(1, args.rounds + 1)
+                ]
+                if (
+                    len(current_rows) == args.rounds
+                    and all(
+                        row is not None and row.get("status") == "timeout"
+                        for row in current_rows
+                    )
+                ):
+                    inherited_from = int(variant.threads)
+                    print(
+                        f"[thread-compare {benchmark.instance} "
+                        f"{variant.variant} T{variant.threads}] "
+                        f"{args.rounds}/{args.rounds} timeout; "
+                        "smaller thread counts recorded as inherited timeout",
+                        flush=True,
+                    )
+    return list(paths.values())
 
 
 def apply_solution_checks(rows: list[dict[str, object]]) -> None:
@@ -679,6 +1114,7 @@ def write_summary(raw_paths: list[Path], summary_path: Path) -> None:
             "runs",
             "success",
             "timeout",
+            "inherited_timeouts",
             "errors",
             "min_time_s",
             "median_time_s",
@@ -700,6 +1136,10 @@ def write_summary(raw_paths: list[Path], summary_path: Path) -> None:
                     "runs": len(rows),
                     "success": sum(row["status"] == "success" for row in rows),
                     "timeout": sum(row["status"] == "timeout" for row in rows),
+                    "inherited_timeouts": sum(
+                        int(row.get("inherited_timeout") or 0)
+                        for row in rows
+                    ),
                     "errors": sum(
                         row["status"] not in ("success", "timeout") for row in rows
                     ),
@@ -739,20 +1179,49 @@ def main() -> int:
     parser.add_argument(
         "--rounds",
         type=int,
-        help="repeat count; defaults to 10 for thread-compare and 1 otherwise",
+        help="repeat count; defaults to 5 for thread-compare and 1 otherwise",
     )
     parser.add_argument("--memory-gb", type=int, default=12)
+    parser.add_argument(
+        "--dxz-memory-gb",
+        type=int,
+        default=DEFAULT_DXZ_MEMORY_GB,
+        help=(
+            "per-process memory limit for DXZ in the exact suite; "
+            "other variants use --memory-gb"
+        ),
+    )
+    parser.add_argument(
+        "--single-thread-memory-gb",
+        type=int,
+        default=DEFAULT_SINGLE_THREAD_MEMORY_GB,
+        help=(
+            "per-process memory limit for the three DXD variants at T1; "
+            "T8 and other variants use --memory-gb"
+        ),
+    )
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument(
         "--resume",
         action="store_true",
-        help="resume using --output-dir and skip completed run keys",
+        help=(
+            "resume using --output-dir; skip terminal rows except memout, "
+            "which is retried"
+        ),
     )
     parser.add_argument(
         "--save-logs",
         action="store_true",
         help="store every solver stdout under the run directory",
+    )
+    parser.add_argument(
+        "--no-stats",
+        action="store_true",
+        help=(
+            "disable --enable-cc-stats in the default single-thread "
+            "DXD-versions group"
+        ),
     )
     parser.add_argument(
         "--dxz-stats",
@@ -768,8 +1237,16 @@ def main() -> int:
         parser.error("--timeout must be >= 1")
     if args.memory_gb < 0:
         parser.error("--memory-gb must be >= 0")
+    if args.dxz_memory_gb < 0:
+        parser.error("--dxz-memory-gb must be >= 0")
+    if args.single_thread_memory_gb < 0:
+        parser.error("--single-thread-memory-gb must be >= 0")
     if args.rounds is None:
-        args.rounds = 10 if args.suite == "thread-compare" else 1
+        args.rounds = (
+            DEFAULT_THREAD_COMPARE_ROUNDS
+            if args.suite == "thread-compare"
+            else 1
+        )
     if args.rounds < 1:
         parser.error("--rounds must be >= 1")
     if args.suite == "exact" and args.benchmark_set == "old":
@@ -793,17 +1270,28 @@ def main() -> int:
             parser.error("the exact suite requires at least one new ROME instance")
     if args.limit:
         benchmarks = benchmarks[: args.limit]
-    variants = variants_for(args.suite, args.group)
+    variants = variants_for(
+        args.suite,
+        args.group,
+        stats_mode=not args.no_stats,
+    )
+    if args.suite == "exact":
+        variants = [
+            replace(variant, memory_gb=args.dxz_memory_gb)
+            if variant.algorithm == "dxz"
+            else variant
+            for variant in variants
+        ]
+    elif args.suite == "dxd-versions":
+        variants = [
+            replace(variant, memory_gb=args.single_thread_memory_gb)
+            if variant.threads == 1
+            else variant
+            for variant in variants
+        ]
     if args.dxz_stats:
         variants = [
-            Variant(
-                variant.solver,
-                variant.variant,
-                variant.algorithm,
-                variant.threads,
-                (*variant.extra_args, "--enable-cc-stats"),
-                variant.performance_mode,
-            )
+            replace(variant, stats_mode=True)
             if variant.algorithm == "dxz"
             else variant
             for variant in variants
@@ -824,6 +1312,16 @@ def main() -> int:
         f"suite={args.suite} benchmarks={len(benchmarks)} "
         f"variants={len(variants)} rounds={args.rounds} planned_runs={planned}"
     )
+    if args.suite == "exact":
+        print(
+            f"memory_gb=DLX:{args.memory_gb} "
+            f"DXZ:{args.dxz_memory_gb}"
+        )
+    elif args.suite == "dxd-versions":
+        print(
+            f"memory_gb=T1:{args.single_thread_memory_gb} "
+            f"T8:{args.memory_gb}"
+        )
     if args.suite == "dxd-versions":
         schedules = []
         if args.group in ("single-thread", "all"):
@@ -831,6 +1329,11 @@ def main() -> int:
         if args.group in ("multi-thread", "all"):
             schedules.append("threads_8_three_workers_serial")
         print(f"schedule={';'.join(schedules)}")
+    elif args.suite == "thread-compare":
+        print(
+            "schedule=per_case_algorithms_Hybrid,DXD-Threshold,DXD;"
+            "threads_8,4,2,1;timeout_cascade=same_algorithm"
+        )
     elif args.suite == "exact":
         print(
             "schedule=DLX_DXZ_two_workers_concurrent;"
@@ -845,7 +1348,10 @@ def main() -> int:
         for variant in variants:
             print(
                 f"variant={variant.variant} solver={variant.solver} "
-                f"threads={variant.threads or '-'}"
+                f"threads={variant.threads or '-'} "
+                f"stats_mode={int(variant.stats_mode)} "
+                f"memory_gb="
+                f"{variant.memory_gb if variant.memory_gb is not None else args.memory_gb}"
             )
         return 0
     if args.resume and not args.output_dir:
@@ -855,44 +1361,55 @@ def main() -> int:
     if args.save_logs:
         log_dir.mkdir(parents=True, exist_ok=True)
 
-    if args.suite == "exact":
-        raw_paths = run_exact(
-            benchmarks,
-            variants,
-            output_dir,
-            run_id,
-            args,
-        )
-    elif args.suite == "dxd-versions":
-        raw_paths = run_dxd_versions(
-            benchmarks,
-            variants,
-            output_dir,
-            run_id,
-            args,
-        )
-    else:
-        raw_path = output_dir / "runs.csv"
-        for index, variant in enumerate(variants):
-            run_variant_benchmarks(
+    STOP_REQUESTED.clear()
+    previous_handlers = {
+        signal.SIGINT: signal.getsignal(signal.SIGINT),
+        signal.SIGTERM: signal.getsignal(signal.SIGTERM),
+    }
+    signal.signal(signal.SIGINT, handle_stop_signal)
+    signal.signal(signal.SIGTERM, handle_stop_signal)
+    atexit.register(interrupt_active_processes, 2.0)
+    try:
+        if args.suite == "exact":
+            raw_paths = run_exact(
                 benchmarks,
-                variant,
+                variants,
                 output_dir,
                 run_id,
-                args.suite,
-                args.rounds,
-                args.timeout,
-                args.memory_gb,
-                args.resume,
-                args.save_logs,
-                raw_path,
-                index == 0,
+                args,
             )
-        raw_paths = [raw_path]
+        elif args.suite == "dxd-versions":
+            raw_paths = run_dxd_versions(
+                benchmarks,
+                variants,
+                output_dir,
+                run_id,
+                args,
+            )
+        else:
+            raw_paths = run_thread_compare(
+                benchmarks,
+                variants,
+                output_dir,
+                run_id,
+                args,
+            )
+    except KeyboardInterrupt:
+        STOP_REQUESTED.set()
+        interrupt_active_processes(5.0)
+        print(
+            "[experiment] interrupted; all active solver process trees stopped",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 130
+    finally:
+        atexit.unregister(interrupt_active_processes)
+        signal.signal(signal.SIGINT, previous_handlers[signal.SIGINT])
+        signal.signal(signal.SIGTERM, previous_handlers[signal.SIGTERM])
 
     finalize_result_files(raw_paths, summary_path)
-    if args.suite == "exact":
-        write_combined_results(raw_paths, output_dir / "runs.csv")
+    write_combined_results(raw_paths, output_dir / "runs.csv")
     config = {
         "run_id": run_id,
         "suite": args.suite,
@@ -903,7 +1420,16 @@ def main() -> int:
         "rounds": args.rounds,
         "timeout_s": args.timeout,
         "memory_gb": args.memory_gb,
+        "dxz_memory_gb": (
+            args.dxz_memory_gb if args.suite == "exact" else None
+        ),
+        "single_thread_memory_gb": (
+            args.single_thread_memory_gb
+            if args.suite == "dxd-versions"
+            else None
+        ),
         "dxz_stats": args.dxz_stats,
+        "stats_mode": any(variant.stats_mode for variant in variants),
         "solver": str(MAIN_EXECUTABLE),
         "result_files": [str(path) for path in raw_paths],
     }
@@ -916,14 +1442,31 @@ def main() -> int:
         config["schedule"] = {
             "selected_group": args.group,
             "threads_1": (
-                "three_algorithm_workers_concurrent"
+                "DXD,DXD-Threshold,Hybrid_workers_concurrent;"
+                "cc_stats="
+                + ("enabled" if not args.no_stats else "disabled")
                 if args.group in ("single-thread", "all")
                 else "not_selected"
             ),
             "threads_8": (
-                "three_algorithm_workers_serial"
+                "DXD,DXD-Threshold,Hybrid_workers_serial;"
+                "normal_mode"
                 if args.group in ("multi-thread", "all")
                 else "not_selected"
+            ),
+            "dxd_threshold_ratio": float(THRESHOLD_RATIO),
+            "hybrid_engine": "runtime",
+        }
+    elif args.suite == "thread-compare":
+        config["schedule"] = {
+            "execution": "per_case_algorithm_then_thread",
+            "algorithms": list(THREAD_COMPARE_ALGORITHMS),
+            "threads": list(THREAD_COMPARE_THREADS),
+            "rounds": args.rounds,
+            "timeout_cascade": (
+                "If all repeats for one algorithm and thread count time out, "
+                "all smaller thread counts for that algorithm and case are "
+                "recorded as inherited timeouts."
             ),
         }
     (output_dir / "config.json").write_text(

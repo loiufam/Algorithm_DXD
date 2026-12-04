@@ -1,0 +1,4523 @@
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,stats_mode,inherited_timeout,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+20261204_115307,dxd-versions,old,dominoes,dominoes_10x10,data/benchmarks/dominoes_set/dominoes_10x10.txt,Hybrid,Hybrid,1,1,1,0,success,1.917012,1.952147,258584046368,,1,,,,,180,100,0,,2026-12-04T11:53:07,"Instance: dominoes_10x10
+启用HybridDXD算法求解: dominoes_10x10
+Hybrid Engine: runtime
+rows: 180
+cols: 100
+设置并行线程数为: 1
+Time: 1.917012 s
+Solutions: 258584046368
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 3988
+CC Stats Cache Queries: 13827
+CC Stats Cache Hit Rate: 0.288421
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 4500
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 180
+Hybrid Initial Dynamic Cols: 100
+Hybrid Initial Dynamic Entries: 360
+Hybrid Initial Dynamic Tree Edges: 279
+Hybrid Initial Dynamic Non Tree Edges: 81
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 3776
+Hybrid Component Query Time: 0.151095 s
+Hybrid Component Query CPU: 0.151161 s
+Hybrid Dyn Decrement Calls: 5341
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 3775
+Hybrid ETT Calls: 3775
+Hybrid Dyn Time: 0.410030 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000194 s
+Hybrid BFS CPU: 0.000193 s
+Hybrid Dyn CPU: 0.410618 s
+Hybrid BFS+Dyn CPU: 0.410811 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000446 s
+Hybrid V Before Sum: 1000564
+Hybrid E Before Sum: 1266848
+Hybrid ET Before Sum: 995223
+Hybrid EN Before Sum: 271625
+Hybrid Vd Sum: 30396
+Hybrid Ed Sum: 39428
+Hybrid ETd Sum: 35940
+Hybrid ENd Sum: 3488
+Hybrid Er Sum: 18337
+Hybrid Tree Edge Cuts: 35940
+Hybrid Tree Edge Links: 12379
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 1781
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 5341
+Hybrid ETT Release Time: 0.054559 s
+HybridDXD算法求解结束: dominoes_10x10
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_10x12,data/benchmarks/dominoes_set/dominoes_10x12.txt,Hybrid,Hybrid,1,1,1,0,success,3.235293,3.281661,6.574e+13,,1,,,,,218,120,0,,2026-12-04T11:53:09,"Instance: dominoes_10x12
+启用HybridDXD算法求解: dominoes_10x12
+Hybrid Engine: runtime
+rows: 218
+cols: 120
+设置并行线程数为: 1
+Time: 3.235293 s
+Solutions (scientific): 6.574e+13
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 5248
+CC Stats Cache Queries: 17880
+CC Stats Cache Hit Rate: 0.293512
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 6540
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 218
+Hybrid Initial Dynamic Cols: 120
+Hybrid Initial Dynamic Entries: 436
+Hybrid Initial Dynamic Tree Edges: 337
+Hybrid Initial Dynamic Non Tree Edges: 99
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 5149
+Hybrid Component Query Time: 0.261006 s
+Hybrid Component Query CPU: 0.261087 s
+Hybrid Dyn Decrement Calls: 7337
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 5148
+Hybrid ETT Calls: 5148
+Hybrid Dyn Time: 0.643492 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000258 s
+Hybrid BFS CPU: 0.000258 s
+Hybrid Dyn CPU: 0.644093 s
+Hybrid BFS+Dyn CPU: 0.644351 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000603 s
+Hybrid V Before Sum: 1683669
+Hybrid E Before Sum: 2145282
+Hybrid ET Before Sum: 1676332
+Hybrid EN Before Sum: 468950
+Hybrid Vd Sum: 41735
+Hybrid Ed Sum: 54122
+Hybrid ETd Sum: 50938
+Hybrid ENd Sum: 3184
+Hybrid Er Sum: 26833
+Hybrid Tree Edge Cuts: 50938
+Hybrid Tree Edge Links: 18727
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 2408
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 7337
+Hybrid ETT Release Time: 0.094261 s
+HybridDXD算法求解结束: dominoes_10x12
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_12x12,data/benchmarks/dominoes_set/dominoes_12x12.txt,Hybrid,Hybrid,1,1,1,0,success,19.350313,19.426671,5.306e+16,,1,,,,,264,144,0,,2026-12-04T11:53:12,"Instance: dominoes_12x12
+启用HybridDXD算法求解: dominoes_12x12
+Hybrid Engine: runtime
+rows: 264
+cols: 144
+设置并行线程数为: 1
+Time: 19.350313 s
+Solutions (scientific): 5.306e+16
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 21917
+CC Stats Cache Queries: 75044
+CC Stats Cache Hit Rate: 0.292055
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 9504
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 264
+Hybrid Initial Dynamic Cols: 144
+Hybrid Initial Dynamic Entries: 528
+Hybrid Initial Dynamic Tree Edges: 407
+Hybrid Initial Dynamic Non Tree Edges: 121
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 20861
+Hybrid Component Query Time: 1.350332 s
+Hybrid Component Query CPU: 1.350983 s
+Hybrid Dyn Decrement Calls: 29677
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 20860
+Hybrid ETT Calls: 20860
+Hybrid Dyn Time: 3.242919 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000289 s
+Hybrid BFS CPU: 0.000288 s
+Hybrid Dyn CPU: 3.243329 s
+Hybrid BFS+Dyn CPU: 3.243617 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000644 s
+Hybrid V Before Sum: 8114752
+Hybrid E Before Sum: 10370380
+Hybrid ET Before Sum: 8085075
+Hybrid EN Before Sum: 2285305
+Hybrid Vd Sum: 169741
+Hybrid Ed Sum: 220774
+Hybrid ETd Sum: 204738
+Hybrid ENd Sum: 16036
+Hybrid Er Sum: 103594
+Hybrid Tree Edge Cuts: 204738
+Hybrid Tree Edge Links: 74232
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 9723
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 29677
+Hybrid ETT Release Time: 0.570214 s
+HybridDXD算法求解结束: dominoes_12x12
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_8x10,data/benchmarks/dominoes_set/dominoes_8x10.txt,Hybrid,Hybrid,1,1,1,0,success,0.348324,0.374234,1031151241,,1,,,,,142,80,0,,2026-12-04T11:53:32,"Instance: dominoes_8x10
+启用HybridDXD算法求解: dominoes_8x10
+Hybrid Engine: runtime
+rows: 142
+cols: 80
+设置并行线程数为: 1
+Time: 0.348324 s
+Solutions: 1031151241
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 949
+CC Stats Cache Queries: 3265
+CC Stats Cache Hit Rate: 0.290658
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 2840
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 142
+Hybrid Initial Dynamic Cols: 80
+Hybrid Initial Dynamic Entries: 284
+Hybrid Initial Dynamic Tree Edges: 221
+Hybrid Initial Dynamic Non Tree Edges: 63
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 939
+Hybrid Component Query Time: 0.029161 s
+Hybrid Component Query CPU: 0.029211 s
+Hybrid Dyn Decrement Calls: 1317
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 938
+Hybrid ETT Calls: 938
+Hybrid Dyn Time: 0.082082 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000169 s
+Hybrid BFS CPU: 0.000169 s
+Hybrid Dyn CPU: 0.082545 s
+Hybrid BFS+Dyn CPU: 0.082714 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000363 s
+Hybrid V Before Sum: 199817
+Hybrid E Before Sum: 251842
+Hybrid ET Before Sum: 198500
+Hybrid EN Before Sum: 53342
+Hybrid Vd Sum: 7460
+Hybrid Ed Sum: 9652
+Hybrid ETd Sum: 8848
+Hybrid ENd Sum: 804
+Hybrid Er Sum: 4696
+Hybrid Tree Edge Cuts: 8848
+Hybrid Tree Edge Links: 3073
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 452
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1317
+Hybrid ETT Release Time: 0.010231 s
+HybridDXD算法求解结束: dominoes_8x10
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_8x8,data/benchmarks/dominoes_set/dominoes_8x8.txt,Hybrid,Hybrid,1,1,1,0,success,0.193712,0.218206,12988816,,1,,,,,112,64,0,,2026-12-04T11:53:32,"Instance: dominoes_8x8
+启用HybridDXD算法求解: dominoes_8x8
+Hybrid Engine: runtime
+rows: 112
+cols: 64
+设置并行线程数为: 1
+Time: 0.193712 s
+Solutions: 12988816
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 669
+CC Stats Cache Queries: 2371
+CC Stats Cache Hit Rate: 0.282159
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 1792
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 112
+Hybrid Initial Dynamic Cols: 64
+Hybrid Initial Dynamic Entries: 224
+Hybrid Initial Dynamic Tree Edges: 175
+Hybrid Initial Dynamic Non Tree Edges: 49
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 642
+Hybrid Component Query Time: 0.015537 s
+Hybrid Component Query CPU: 0.015547 s
+Hybrid Dyn Decrement Calls: 882
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 641
+Hybrid ETT Calls: 641
+Hybrid Dyn Time: 0.049350 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000132 s
+Hybrid BFS CPU: 0.000131 s
+Hybrid Dyn CPU: 0.049687 s
+Hybrid BFS+Dyn CPU: 0.049818 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000297 s
+Hybrid V Before Sum: 104640
+Hybrid E Before Sum: 130620
+Hybrid ET Before Sum: 103758
+Hybrid EN Before Sum: 26862
+Hybrid Vd Sum: 5006
+Hybrid Ed Sum: 6484
+Hybrid ETd Sum: 5994
+Hybrid ENd Sum: 490
+Hybrid Er Sum: 3075
+Hybrid Tree Edge Cuts: 5994
+Hybrid Tree Edge Links: 2103
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 312
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 882
+Hybrid ETT Release Time: 0.005581 s
+HybridDXD算法求解结束: dominoes_8x8
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_4x5,data/benchmarks/dominoes_set/tetrominoes_4x5.txt,Hybrid,Hybrid,1,1,1,0,success,0.012212,0.035843,454,,1,,,,,161,20,0,,2026-12-04T11:53:32,"Instance: tetrominoes_4x5
+启用HybridDXD算法求解: tetrominoes_4x5
+Hybrid Engine: runtime
+rows: 161
+cols: 20
+设置并行线程数为: 1
+Time: 0.012212 s
+Solutions: 454
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 210
+CC Stats Cache Queries: 618
+CC Stats Cache Hit Rate: 0.339806
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 805
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 161
+Hybrid Initial Dynamic Cols: 20
+Hybrid Initial Dynamic Entries: 644
+Hybrid Initial Dynamic Tree Edges: 180
+Hybrid Initial Dynamic Non Tree Edges: 464
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 14
+Hybrid Component Query Time: 0.000576 s
+Hybrid Component Query CPU: 0.000576 s
+Hybrid Dyn Decrement Calls: 13
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 13
+Hybrid ETT Calls: 13
+Hybrid Dyn Time: 0.006078 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000227 s
+Hybrid BFS CPU: 0.000227 s
+Hybrid Dyn CPU: 0.006392 s
+Hybrid BFS+Dyn CPU: 0.006619 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000312 s
+Hybrid V Before Sum: 2353
+Hybrid E Before Sum: 8372
+Hybrid ET Before Sum: 2340
+Hybrid EN Before Sum: 6032
+Hybrid Vd Sum: 1003
+Hybrid Ed Sum: 3804
+Hybrid ETd Sum: 1538
+Hybrid ENd Sum: 2266
+Hybrid Er Sum: 1594
+Hybrid Tree Edge Cuts: 1538
+Hybrid Tree Edge Links: 1431
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 13
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 13
+Hybrid ETT Release Time: 0.000231 s
+HybridDXD算法求解结束: tetrominoes_4x5
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_4x7,data/benchmarks/dominoes_set/tetrominoes_4x7.txt,Hybrid,Hybrid,1,1,1,0,success,0.215407,0.239222,9157,,2,,,,,257,28,0,,2026-12-04T11:53:32,"Instance: tetrominoes_4x7
+启用HybridDXD算法求解: tetrominoes_4x7
+Hybrid Engine: runtime
+rows: 257
+cols: 28
+设置并行线程数为: 1
+[hybrid-task] group_depth=3 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000002
+[hybrid-task] group_depth=3 index=1 rows=148 cols=19 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=3 tasks=2 executed=1 cpu=0.000002 max=0.000002 timed_out=0 failed=1
+[hybrid-task] group_depth=3 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=3 index=1 rows=131 cols=19 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=3 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=3 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=3 index=1 rows=136 cols=19 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=3 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 0.215407 s
+Solutions: 9157
+Max Blocks: 2
+CC Stats Complete: 1
+CC Stats Cache Hits: 604
+CC Stats Cache Queries: 1452
+CC Stats Cache Hit Rate: 0.415978
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 257
+Hybrid Initial Dynamic Cols: 28
+Hybrid Initial Dynamic Entries: 1028
+Hybrid Initial Dynamic Tree Edges: 284
+Hybrid Initial Dynamic Non Tree Edges: 744
+Hybrid Block Task Calls: 3
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 3
+Hybrid Ordinary Block Task Time: 0.000003 s
+Hybrid Component Query Calls: 156
+Hybrid Component Query Time: 0.005049 s
+Hybrid Component Query CPU: 0.005051 s
+Hybrid Dyn Decrement Calls: 322
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 155
+Hybrid ETT Calls: 155
+Hybrid Dyn Time: 0.120723 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000359 s
+Hybrid BFS CPU: 0.000358 s
+Hybrid Dyn CPU: 0.121247 s
+Hybrid BFS+Dyn CPU: 0.121605 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000489 s
+Hybrid V Before Sum: 46165
+Hybrid E Before Sum: 160852
+Hybrid ET Before Sum: 44850
+Hybrid EN Before Sum: 115670
+Hybrid Vd Sum: 15317
+Hybrid Ed Sum: 56116
+Hybrid ETd Sum: 23084
+Hybrid ENd Sum: 33032
+Hybrid Er Sum: 46971
+Hybrid Tree Edge Cuts: 23084
+Hybrid Tree Edge Links: 22599
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 3
+Hybrid ETT Releases: 233
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 322
+Hybrid ETT Release Time: 0.005449 s
+HybridDXD算法求解结束: tetrominoes_4x7
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_6x6,data/benchmarks/dominoes_set/tetrominoes_6x6.txt,Hybrid,Hybrid,1,1,1,0,success,22.993482,23.051648,178939,,2,,,,,381,36,0,,2026-12-04T11:53:33,"id-task] group_depth=6 index=1 rows=70 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=6 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=6 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=6 index=1 rows=63 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=6 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=6 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=6 index=1 rows=68 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=6 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=6 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=6 index=1 rows=59 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=6 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 22.993482 s
+Solutions: 178939
+Max Blocks: 2
+CC Stats Complete: 1
+CC Stats Cache Hits: 16942
+CC Stats Cache Queries: 35902
+CC Stats Cache Hit Rate: 0.471896
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 381
+Hybrid Initial Dynamic Cols: 36
+Hybrid Initial Dynamic Entries: 1524
+Hybrid Initial Dynamic Tree Edges: 416
+Hybrid Initial Dynamic Non Tree Edges: 1108
+Hybrid Block Task Calls: 896
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 896
+Hybrid Ordinary Block Task Time: 0.000814 s
+Hybrid Component Query Calls: 15680
+Hybrid Component Query Time: 0.289077 s
+Hybrid Component Query CPU: 0.289131 s
+Hybrid Dyn Decrement Calls: 32392
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 15679
+Hybrid ETT Calls: 15679
+Hybrid Dyn Time: 13.119887 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000558 s
+Hybrid BFS CPU: 0.000557 s
+Hybrid Dyn CPU: 13.122393 s
+Hybrid BFS+Dyn CPU: 13.122950 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000689 s
+Hybrid V Before Sum: 2940402
+Hybrid E Before Sum: 9885576
+Hybrid ET Before Sum: 2820117
+Hybrid EN Before Sum: 7065459
+Hybrid Vd Sum: 1342101
+Hybrid Ed Sum: 4850132
+Hybrid ETd Sum: 2084144
+Hybrid ENd Sum: 2765988
+Hybrid Er Sum: 3910473
+Hybrid Tree Edge Cuts: 2084144
+Hybrid Tree Edge Links: 2061071
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 896
+Hybrid ETT Releases: 23033
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 32392
+Hybrid ETT Release Time: 0.686184 s
+HybridDXD算法求解结束: tetrominoes_6x6
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_6x8,data/benchmarks/dominoes_set/tetrominoes_6x8.txt,Hybrid,Hybrid,1,1,1,0,success,303.090852,303.584346,22483347,,3,,,,,553,48,0,,2026-12-04T11:53:56,"17 cols=11 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=22 cols=11 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=9 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000002
+[hybrid-task] group_depth=9 index=1 rows=43 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=9 tasks=2 executed=1 cpu=0.000002 max=0.000002 timed_out=0 failed=1
+[hybrid-task] group_depth=9 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=9 index=1 rows=44 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=9 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 303.090852 s
+Solutions: 22483347
+Max Blocks: 3
+CC Stats Complete: 1
+CC Stats Cache Hits: 159441
+CC Stats Cache Queries: 333595
+CC Stats Cache Hit Rate: 0.477948
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 3
+Hybrid Initial Dynamic Rows: 553
+Hybrid Initial Dynamic Cols: 48
+Hybrid Initial Dynamic Entries: 2212
+Hybrid Initial Dynamic Tree Edges: 600
+Hybrid Initial Dynamic Non Tree Edges: 1612
+Hybrid Block Task Calls: 9344
+Hybrid Seed Block Task Calls: 3
+Hybrid Seed Block Task Time: 0.000001 s
+Hybrid Ordinary Block Task Calls: 9341
+Hybrid Ordinary Block Task Time: 0.079712 s
+Hybrid Component Query Calls: 154263
+Hybrid Component Query Time: 4.541809 s
+Hybrid Component Query CPU: 4.543786 s
+Hybrid Dyn Decrement Calls: 301894
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 154217
+Hybrid ETT Calls: 154217
+Hybrid Dyn Time: 149.640389 s
+Hybrid BFS Calls: 46
+Hybrid BFS Time: 0.002768 s
+Hybrid BFS CPU: 0.002773 s
+Hybrid Dyn CPU: 149.652266 s
+Hybrid BFS+Dyn CPU: 149.655039 s
+Hybrid ETT Build Calls: 29
+Hybrid ETT Build Time: 0.003638 s
+Hybrid V Before Sum: 38135790
+Hybrid E Before Sum: 130783920
+Hybrid ET Before Sum: 36752126
+Hybrid EN Before Sum: 94014368
+Hybrid Vd Sum: 13405979
+Hybrid Ed Sum: 48793612
+Hybrid ETd Sum: 20587468
+Hybrid ENd Sum: 28206144
+Hybrid Er Sum: 37630458
+Hybrid Tree Edge Cuts: 20587468
+Hybrid Tree Edge Links: 20379741
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 3
+Hybrid Inner Parallel Launches: 9319
+Hybrid ETT Releases: 216571
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 301894
+Hybrid ETT Release Time: 10.770865 s
+HybridDXD算法求解结束: tetrominoes_6x8
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_8x8,data/benchmarks/dominoes_set/tetrominoes_8x8.txt,Hybrid,Hybrid,1,1,1,0,timeout,1500.360413,1502.328254,,,3,,,,,801,64,0,exit=0; tail=Hybrid Dyn Strategy Selections: 1055932 Hybrid ETT Release Time: 59.676640 s HybridDXD算法求解结束: tetrominoes_8x8,2026-12-04T11:58:59,"n=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=13 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=13 index=1 rows=56 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=13 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=13 index=1 rows=56 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=13 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=13 index=1 rows=74 cols=15 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 1500.360413 s
+Max Blocks: 3
+HybridDXD搜索超时: Time bound broken
+CC Stats Complete: 0
+CC Stats Cache Hits: 774695
+CC Stats Cache Queries: 1567645
+CC Stats Cache Hit Rate: 0.494178
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 7
+Hybrid Initial Dynamic Rows: 801
+Hybrid Initial Dynamic Cols: 64
+Hybrid Initial Dynamic Entries: 3204
+Hybrid Initial Dynamic Tree Edges: 864
+Hybrid Initial Dynamic Non Tree Edges: 2340
+Hybrid Block Task Calls: 36560
+Hybrid Seed Block Task Calls: 7
+Hybrid Seed Block Task Time: 0.000006 s
+Hybrid Ordinary Block Task Calls: 36553
+Hybrid Ordinary Block Task Time: 0.118821 s
+Hybrid Component Query Calls: 527562
+Hybrid Component Query Time: 21.123168 s
+Hybrid Component Query CPU: 21.130087 s
+Hybrid Dyn Decrement Calls: 1055932
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 527464
+Hybrid ETT Calls: 527464
+Hybrid Dyn Time: 704.468207 s
+Hybrid BFS Calls: 98
+Hybrid BFS Time: 0.004327 s
+Hybrid BFS CPU: 0.004332 s
+Hybrid Dyn CPU: 704.514648 s
+Hybrid BFS+Dyn CPU: 704.518980 s
+Hybrid ETT Build Calls: 50
+Hybrid ETT Build Time: 0.004553 s
+Hybrid V Before Sum: 156626263
+Hybrid E Before Sum: 541724440
+Hybrid ET Before Sum: 152879534
+Hybrid EN Before Sum: 388821826
+Hybrid Vd Sum: 48442567
+Hybrid Ed Sum: 176875356
+Hybrid ETd Sum: 76155547
+Hybrid ENd Sum: 100719809
+Hybrid Er Sum: 141560423
+Hybrid Tree Edge Cuts: 76155547
+Hybrid Tree Edge Links: 75592807
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 7
+Hybrid Inner Parallel Launches: 36486
+Hybrid ETT Releases: 758113
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1055932
+Hybrid ETT Release Time: 59.676640 s
+HybridDXD算法求解结束: tetrominoes_8x8
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-06,data/benchmarks/exact_cover_set/bell-06.ec,Hybrid,Hybrid,1,1,1,0,success,0.000642,0.024366,203,,1,,,,,63,6,0,,2026-12-04T12:24:02,"Instance: bell-06
+启用HybridDXD算法求解: bell-06
+Hybrid Engine: runtime
+rows: 63
+cols: 6
+设置并行线程数为: 1
+Time: 0.000642 s
+Solutions: 203
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 90
+CC Stats Cache Queries: 145
+CC Stats Cache Hit Rate: 0.620690
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 94
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 63
+Hybrid Initial Dynamic Cols: 6
+Hybrid Initial Dynamic Entries: 192
+Hybrid Initial Dynamic Tree Edges: 68
+Hybrid Initial Dynamic Non Tree Edges: 124
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.000108 s
+Hybrid Component Query CPU: 0.000107 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.000108 s
+Hybrid BFS CPU: 0.000107 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.000107 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-06
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-07,data/benchmarks/exact_cover_set/bell-07.ec,Hybrid,Hybrid,1,1,1,0,success,0.001944,0.025025,877,,1,,,,,127,7,0,,2026-12-04T12:24:03,"Instance: bell-07
+启用HybridDXD算法求解: bell-07
+Hybrid Engine: runtime
+rows: 127
+cols: 7
+设置并行线程数为: 1
+Time: 0.001944 s
+Solutions: 877
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 301
+CC Stats Cache Queries: 412
+CC Stats Cache Hit Rate: 0.730583
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 222
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 127
+Hybrid Initial Dynamic Cols: 7
+Hybrid Initial Dynamic Entries: 448
+Hybrid Initial Dynamic Tree Edges: 133
+Hybrid Initial Dynamic Non Tree Edges: 315
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.000215 s
+Hybrid Component Query CPU: 0.000215 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.000215 s
+Hybrid BFS CPU: 0.000215 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.000215 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-07
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-08,data/benchmarks/exact_cover_set/bell-08.ec,Hybrid,Hybrid,1,1,1,0,success,0.006948,0.030192,4140,,1,,,,,255,8,0,,2026-12-04T12:24:03,"Instance: bell-08
+启用HybridDXD算法求解: bell-08
+Hybrid Engine: runtime
+rows: 255
+cols: 8
+设置并行线程数为: 1
+Time: 0.006948 s
+Solutions: 4140
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 966
+CC Stats Cache Queries: 1189
+CC Stats Cache Hit Rate: 0.812447
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 510
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 255
+Hybrid Initial Dynamic Cols: 8
+Hybrid Initial Dynamic Entries: 1024
+Hybrid Initial Dynamic Tree Edges: 262
+Hybrid Initial Dynamic Non Tree Edges: 762
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.000440 s
+Hybrid Component Query CPU: 0.000440 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.000440 s
+Hybrid BFS CPU: 0.000440 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.000440 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-08
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-09,data/benchmarks/exact_cover_set/bell-09.ec,Hybrid,Hybrid,1,1,1,0,success,0.028347,0.052605,21147,,1,,,,,511,9,0,,2026-12-04T12:24:03,"Instance: bell-09
+启用HybridDXD算法求解: bell-09
+Hybrid Engine: runtime
+rows: 511
+cols: 9
+设置并行线程数为: 1
+Time: 0.028347 s
+Solutions: 21147
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 3025
+CC Stats Cache Queries: 3472
+CC Stats Cache Hit Rate: 0.871256
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 1149
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 511
+Hybrid Initial Dynamic Cols: 9
+Hybrid Initial Dynamic Entries: 2304
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1785
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.001000 s
+Hybrid Component Query CPU: 0.000992 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.001000 s
+Hybrid BFS CPU: 0.000992 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.000992 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-09
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-10,data/benchmarks/exact_cover_set/bell-10.ec,Hybrid,Hybrid,1,1,1,0,success,0.118343,0.145025,115975,,1,,,,,1023,10,0,,2026-12-04T12:24:03,"Instance: bell-10
+启用HybridDXD算法求解: bell-10
+Hybrid Engine: runtime
+rows: 1023
+cols: 10
+设置并行线程数为: 1
+Time: 0.118343 s
+Solutions: 115975
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 9330
+CC Stats Cache Queries: 10225
+CC Stats Cache Hit Rate: 0.912469
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 2557
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 1023
+Hybrid Initial Dynamic Cols: 10
+Hybrid Initial Dynamic Entries: 5120
+Hybrid Initial Dynamic Tree Edges: 1032
+Hybrid Initial Dynamic Non Tree Edges: 4088
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.002112 s
+Hybrid Component Query CPU: 0.002111 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.002112 s
+Hybrid BFS CPU: 0.002111 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.002111 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-10
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-11,data/benchmarks/exact_cover_set/bell-11.ec,Hybrid,Hybrid,1,1,1,0,success,0.520378,0.551346,678570,,1,,,,,2047,11,0,,2026-12-04T12:24:03,"Instance: bell-11
+启用HybridDXD算法求解: bell-11
+Hybrid Engine: runtime
+rows: 2047
+cols: 11
+设置并行线程数为: 1
+Time: 0.520378 s
+Solutions: 678570
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 28501
+CC Stats Cache Queries: 30292
+CC Stats Cache Hit Rate: 0.940875
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 5629
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 2047
+Hybrid Initial Dynamic Cols: 11
+Hybrid Initial Dynamic Entries: 11264
+Hybrid Initial Dynamic Tree Edges: 2057
+Hybrid Initial Dynamic Non Tree Edges: 9207
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.004943 s
+Hybrid Component Query CPU: 0.004941 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.004943 s
+Hybrid BFS CPU: 0.004941 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.004941 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-11
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-12,data/benchmarks/exact_cover_set/bell-12.ec,Hybrid,Hybrid,1,1,1,0,success,2.425433,2.471625,4213597,,1,,,,,4095,12,0,,2026-12-04T12:24:03,"Instance: bell-12
+启用HybridDXD算法求解: bell-12
+Hybrid Engine: runtime
+rows: 4095
+cols: 12
+设置并行线程数为: 1
+Time: 2.425433 s
+Solutions: 4213597
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 86526
+CC Stats Cache Queries: 90109
+CC Stats Cache Hit Rate: 0.960237
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12285
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 4095
+Hybrid Initial Dynamic Cols: 12
+Hybrid Initial Dynamic Entries: 24576
+Hybrid Initial Dynamic Tree Edges: 4106
+Hybrid Initial Dynamic Non Tree Edges: 20470
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 2
+Hybrid Component Query Time: 0.011844 s
+Hybrid Component Query CPU: 0.011844 s
+Hybrid Dyn Decrement Calls: 0
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 0
+Hybrid ETT Calls: 0
+Hybrid Dyn Time: 0.000000 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.011844 s
+Hybrid BFS CPU: 0.011844 s
+Hybrid Dyn CPU: 0.000000 s
+Hybrid BFS+Dyn CPU: 0.011844 s
+Hybrid ETT Build Calls: 0
+Hybrid ETT Build Time: 0.000000 s
+Hybrid V Before Sum: 0
+Hybrid E Before Sum: 0
+Hybrid ET Before Sum: 0
+Hybrid EN Before Sum: 0
+Hybrid Vd Sum: 0
+Hybrid Ed Sum: 0
+Hybrid ETd Sum: 0
+Hybrid ENd Sum: 0
+Hybrid Er Sum: 0
+Hybrid Tree Edge Cuts: 0
+Hybrid Tree Edge Links: 0
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 0
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 0
+Hybrid ETT Release Time: 0.000000 s
+HybridDXD算法求解结束: bell-12
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-09,data/benchmarks/exact_cover_set/doublefact-09.ec,Hybrid,Hybrid,1,1,1,0,success,0.002225,0.025300,945,,1,,,,,45,10,0,,2026-12-04T12:24:06,"Instance: doublefact-09
+启用HybridDXD算法求解: doublefact-09
+Hybrid Engine: runtime
+rows: 45
+cols: 10
+设置并行线程数为: 1
+Time: 0.002225 s
+Solutions: 945
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 230
+CC Stats Cache Queries: 346
+CC Stats Cache Hit Rate: 0.664740
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 112
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 45
+Hybrid Initial Dynamic Cols: 10
+Hybrid Initial Dynamic Entries: 90
+Hybrid Initial Dynamic Tree Edges: 54
+Hybrid Initial Dynamic Non Tree Edges: 36
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 10
+Hybrid Component Query Time: 0.000108 s
+Hybrid Component Query CPU: 0.000109 s
+Hybrid Dyn Decrement Calls: 9
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 9
+Hybrid ETT Calls: 9
+Hybrid Dyn Time: 0.000896 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000048 s
+Hybrid BFS CPU: 0.000047 s
+Hybrid Dyn CPU: 0.000995 s
+Hybrid BFS+Dyn CPU: 0.001042 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000098 s
+Hybrid V Before Sum: 495
+Hybrid E Before Sum: 810
+Hybrid ET Before Sum: 486
+Hybrid EN Before Sum: 324
+Hybrid Vd Sum: 171
+Hybrid Ed Sum: 306
+Hybrid ETd Sum: 264
+Hybrid ENd Sum: 42
+Hybrid Er Sum: 261
+Hybrid Tree Edge Cuts: 264
+Hybrid Tree Edge Links: 157
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 9
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 9
+Hybrid ETT Release Time: 0.000052 s
+HybridDXD算法求解结束: doublefact-09
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-11,data/benchmarks/exact_cover_set/doublefact-11.ec,Hybrid,Hybrid,1,1,1,0,success,0.019954,0.043209,10395,,1,,,,,66,12,0,,2026-12-04T12:24:06,"Instance: doublefact-11
+启用HybridDXD算法求解: doublefact-11
+Hybrid Engine: runtime
+rows: 66
+cols: 12
+设置并行线程数为: 1
+Time: 0.019954 s
+Solutions: 10395
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 824
+CC Stats Cache Queries: 1140
+CC Stats Cache Hit Rate: 0.722807
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 198
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 66
+Hybrid Initial Dynamic Cols: 12
+Hybrid Initial Dynamic Entries: 132
+Hybrid Initial Dynamic Tree Edges: 77
+Hybrid Initial Dynamic Non Tree Edges: 55
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 57
+Hybrid Component Query Time: 0.000494 s
+Hybrid Component Query CPU: 0.000489 s
+Hybrid Dyn Decrement Calls: 110
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 56
+Hybrid ETT Calls: 56
+Hybrid Dyn Time: 0.010140 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000072 s
+Hybrid BFS CPU: 0.000071 s
+Hybrid Dyn CPU: 0.010278 s
+Hybrid BFS+Dyn CPU: 0.010349 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000132 s
+Hybrid V Before Sum: 6303
+Hybrid E Before Sum: 10362
+Hybrid ET Before Sum: 6193
+Hybrid EN Before Sum: 4169
+Hybrid Vd Sum: 2134
+Hybrid Ed Sum: 3828
+Hybrid ETd Sum: 3024
+Hybrid ENd Sum: 804
+Hybrid Er Sum: 3727
+Hybrid Tree Edge Cuts: 3024
+Hybrid Tree Edge Links: 2418
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 99
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 110
+Hybrid ETT Release Time: 0.000654 s
+HybridDXD算法求解结束: doublefact-11
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-13,data/benchmarks/exact_cover_set/doublefact-13.ec,Hybrid,Hybrid,1,1,1,0,success,0.039456,0.063518,135135,,1,,,,,91,14,0,,2026-12-04T12:24:06,"Instance: doublefact-13
+启用HybridDXD算法求解: doublefact-13
+Hybrid Engine: runtime
+rows: 91
+cols: 14
+设置并行线程数为: 1
+Time: 0.039456 s
+Solutions: 135135
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 2725
+CC Stats Cache Queries: 3499
+CC Stats Cache Hit Rate: 0.778794
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 318
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 91
+Hybrid Initial Dynamic Cols: 14
+Hybrid Initial Dynamic Entries: 182
+Hybrid Initial Dynamic Tree Edges: 104
+Hybrid Initial Dynamic Non Tree Edges: 78
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 80
+Hybrid Component Query Time: 0.001023 s
+Hybrid Component Query CPU: 0.001022 s
+Hybrid Dyn Decrement Calls: 156
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 79
+Hybrid ETT Calls: 79
+Hybrid Dyn Time: 0.017508 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000089 s
+Hybrid BFS CPU: 0.000088 s
+Hybrid Dyn CPU: 0.017699 s
+Hybrid BFS+Dyn CPU: 0.017787 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000176 s
+Hybrid V Before Sum: 12519
+Hybrid E Before Sum: 21242
+Hybrid ET Before Sum: 12363
+Hybrid EN Before Sum: 8879
+Hybrid Vd Sum: 3640
+Hybrid Ed Sum: 6656
+Hybrid ETd Sum: 5014
+Hybrid ENd Sum: 1642
+Hybrid Er Sum: 6898
+Hybrid Tree Edge Cuts: 5014
+Hybrid Tree Edge Links: 4146
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 143
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 156
+Hybrid ETT Release Time: 0.001418 s
+HybridDXD算法求解结束: doublefact-13
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-15,data/benchmarks/exact_cover_set/doublefact-15.ec,Hybrid,Hybrid,1,1,1,0,success,0.079314,0.104564,2027025,,1,,,,,120,16,0,,2026-12-04T12:24:06,"Instance: doublefact-15
+启用HybridDXD算法求解: doublefact-15
+Hybrid Engine: runtime
+rows: 120
+cols: 16
+设置并行线程数为: 1
+Time: 0.079314 s
+Solutions: 2027025
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 8595
+CC Stats Cache Queries: 10477
+CC Stats Cache Hit Rate: 0.820368
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 480
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 120
+Hybrid Initial Dynamic Cols: 16
+Hybrid Initial Dynamic Entries: 240
+Hybrid Initial Dynamic Tree Edges: 135
+Hybrid Initial Dynamic Non Tree Edges: 105
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 107
+Hybrid Component Query Time: 0.001820 s
+Hybrid Component Query CPU: 0.001819 s
+Hybrid Dyn Decrement Calls: 210
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 106
+Hybrid ETT Calls: 106
+Hybrid Dyn Time: 0.030798 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000110 s
+Hybrid BFS CPU: 0.000109 s
+Hybrid Dyn CPU: 0.031041 s
+Hybrid BFS+Dyn CPU: 0.031150 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000237 s
+Hybrid V Before Sum: 22515
+Hybrid E Before Sum: 39090
+Hybrid ET Before Sum: 22305
+Hybrid EN Before Sum: 16785
+Hybrid Vd Sum: 5730
+Hybrid Ed Sum: 10620
+Hybrid ETd Sum: 8413
+Hybrid ENd Sum: 2207
+Hybrid Er Sum: 12647
+Hybrid Tree Edge Cuts: 8413
+Hybrid Tree Edge Links: 7216
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 195
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 210
+Hybrid ETT Release Time: 0.002687 s
+HybridDXD算法求解结束: doublefact-15
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-17,data/benchmarks/exact_cover_set/doublefact-17.ec,Hybrid,Hybrid,1,1,1,0,success,0.636817,0.665394,34459425,,1,,,,,153,18,0,,2026-12-04T12:24:06,"Instance: doublefact-17
+启用HybridDXD算法求解: doublefact-17
+Hybrid Engine: runtime
+rows: 153
+cols: 18
+设置并行线程数为: 1
+Time: 0.636817 s
+Solutions: 34459425
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 26286
+CC Stats Cache Queries: 31467
+CC Stats Cache Hit Rate: 0.835351
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 688
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 153
+Hybrid Initial Dynamic Cols: 18
+Hybrid Initial Dynamic Entries: 306
+Hybrid Initial Dynamic Tree Edges: 170
+Hybrid Initial Dynamic Non Tree Edges: 136
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 593
+Hybrid Component Query Time: 0.010136 s
+Hybrid Component Query CPU: 0.010152 s
+Hybrid Dyn Decrement Calls: 1832
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 592
+Hybrid ETT Calls: 592
+Hybrid Dyn Time: 0.275894 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000144 s
+Hybrid BFS CPU: 0.000144 s
+Hybrid Dyn CPU: 0.276255 s
+Hybrid BFS+Dyn CPU: 0.276399 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000284 s
+Hybrid V Before Sum: 201387
+Hybrid E Before Sum: 350322
+Hybrid ET Before Sum: 199555
+Hybrid EN Before Sum: 150767
+Hybrid Vd Sum: 50620
+Hybrid Ed Sum: 93912
+Hybrid ETd Sum: 71533
+Hybrid ENd Sum: 22379
+Hybrid Er Sum: 111348
+Hybrid Tree Edge Cuts: 71533
+Hybrid Tree Edge Links: 62436
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 1695
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1832
+Hybrid ETT Release Time: 0.026450 s
+HybridDXD算法求解结束: doublefact-17
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-19,data/benchmarks/exact_cover_set/doublefact-19.ec,Hybrid,Hybrid,1,1,1,0,success,1.220176,1.275300,654729075,,1,,,,,190,20,0,,2026-12-04T12:24:07,"Instance: doublefact-19
+启用HybridDXD算法求解: doublefact-19
+Hybrid Engine: runtime
+rows: 190
+cols: 20
+设置并行线程数为: 1
+Time: 1.220176 s
+Solutions: 654729075
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 78666
+CC Stats Cache Queries: 91431
+CC Stats Cache Hit Rate: 0.860387
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 950
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 190
+Hybrid Initial Dynamic Cols: 20
+Hybrid Initial Dynamic Entries: 380
+Hybrid Initial Dynamic Tree Edges: 209
+Hybrid Initial Dynamic Non Tree Edges: 171
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 853
+Hybrid Component Query Time: 0.019114 s
+Hybrid Component Query CPU: 0.019134 s
+Hybrid Dyn Decrement Calls: 2637
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 852
+Hybrid ETT Calls: 852
+Hybrid Dyn Time: 0.462681 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000172 s
+Hybrid BFS CPU: 0.000171 s
+Hybrid Dyn CPU: 0.463196 s
+Hybrid BFS+Dyn CPU: 0.463367 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000340 s
+Hybrid V Before Sum: 371343
+Hybrid E Before Sum: 656858
+Hybrid ET Before Sum: 368706
+Hybrid EN Before Sum: 288152
+Hybrid Vd Sum: 83191
+Hybrid Ed Sum: 155834
+Hybrid ETd Sum: 120088
+Hybrid ENd Sum: 35746
+Hybrid Er Sum: 174909
+Hybrid Tree Edge Cuts: 120088
+Hybrid Tree Edge Links: 106995
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 2465
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 2637
+Hybrid ETT Release Time: 0.051138 s
+HybridDXD算法求解结束: doublefact-19
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-21,data/benchmarks/exact_cover_set/doublefact-21.ec,Hybrid,Hybrid,1,1,1,0,success,8.862465,8.991982,13749310575,,1,,,,,231,22,0,,2026-12-04T12:24:08,"Instance: doublefact-21
+启用HybridDXD算法求解: doublefact-21
+Hybrid Engine: runtime
+rows: 231
+cols: 22
+设置并行线程数为: 1
+Time: 8.862465 s
+Solutions: 13749310575
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 231655
+CC Stats Cache Queries: 266499
+CC Stats Cache Hit Rate: 0.869253
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 1270
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 231
+Hybrid Initial Dynamic Cols: 22
+Hybrid Initial Dynamic Entries: 462
+Hybrid Initial Dynamic Tree Edges: 252
+Hybrid Initial Dynamic Non Tree Edges: 210
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 4241
+Hybrid Component Query Time: 0.095627 s
+Hybrid Component Query CPU: 0.095732 s
+Hybrid Dyn Decrement Calls: 18185
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 4240
+Hybrid ETT Calls: 4240
+Hybrid Dyn Time: 3.532689 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000203 s
+Hybrid BFS CPU: 0.000202 s
+Hybrid Dyn CPU: 3.533589 s
+Hybrid BFS+Dyn CPU: 3.533791 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000398 s
+Hybrid V Before Sum: 2618193
+Hybrid E Before Sum: 4638102
+Hybrid ET Before Sum: 2600008
+Hybrid EN Before Sum: 2038094
+Hybrid Vd Sum: 580099
+Hybrid Ed Sum: 1087458
+Hybrid ETd Sum: 859856
+Hybrid ENd Sum: 227602
+Hybrid Er Sum: 1295638
+Hybrid Tree Edge Cuts: 859856
+Hybrid Tree Edge Links: 771316
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 17005
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 18185
+Hybrid ETT Release Time: 0.417810 s
+HybridDXD算法求解结束: doublefact-21
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-23,data/benchmarks/exact_cover_set/doublefact-23.ec,Hybrid,Hybrid,1,1,1,0,success,17.020278,17.364474,316234143225,,1,,,,,276,24,0,,2026-12-04T12:24:17,"Instance: doublefact-23
+启用HybridDXD算法求解: doublefact-23
+Hybrid Engine: runtime
+rows: 276
+cols: 24
+设置并行线程数为: 1
+Time: 17.020278 s
+Solutions: 316234143225
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 673675
+CC Stats Cache Queries: 760327
+CC Stats Cache Hit Rate: 0.886033
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 1656
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 276
+Hybrid Initial Dynamic Cols: 24
+Hybrid Initial Dynamic Entries: 552
+Hybrid Initial Dynamic Tree Edges: 299
+Hybrid Initial Dynamic Non Tree Edges: 253
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 6430
+Hybrid Component Query Time: 0.187008 s
+Hybrid Component Query CPU: 0.187240 s
+Hybrid Dyn Decrement Calls: 27505
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 6429
+Hybrid ETT Calls: 6429
+Hybrid Dyn Time: 6.122352 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000241 s
+Hybrid BFS CPU: 0.000240 s
+Hybrid Dyn CPU: 6.124104 s
+Hybrid BFS+Dyn CPU: 6.124344 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000496 s
+Hybrid V Before Sum: 4917099
+Hybrid E Before Sum: 8822322
+Hybrid ET Before Sum: 4889594
+Hybrid EN Before Sum: 3932728
+Hybrid Vd Sum: 984371
+Hybrid Ed Sum: 1858722
+Hybrid ETd Sum: 1544963
+Hybrid ENd Sum: 313759
+Hybrid Er Sum: 2164280
+Hybrid Tree Edge Cuts: 1544963
+Hybrid Tree Edge Links: 1410585
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 25921
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 27505
+Hybrid ETT Release Time: 0.827877 s
+HybridDXD算法求解结束: doublefact-23
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-25,data/benchmarks/exact_cover_set/doublefact-25.ec,Hybrid,Hybrid,1,1,1,0,success,32.677272,33.756524,7.905e+12,,1,,,,,325,26,0,,2026-12-04T12:24:34,"Instance: doublefact-25
+启用HybridDXD算法求解: doublefact-25
+Hybrid Engine: runtime
+rows: 325
+cols: 26
+设置并行线程数为: 1
+Time: 32.677272 s
+Solutions (scientific): 7.905e+12
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 1939494
+CC Stats Cache Queries: 2156260
+CC Stats Cache Hit Rate: 0.899471
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 2112
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 325
+Hybrid Initial Dynamic Cols: 26
+Hybrid Initial Dynamic Entries: 650
+Hybrid Initial Dynamic Tree Edges: 350
+Hybrid Initial Dynamic Non Tree Edges: 300
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 9388
+Hybrid Component Query Time: 0.345532 s
+Hybrid Component Query CPU: 0.345924 s
+Hybrid Dyn Decrement Calls: 40045
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 9387
+Hybrid ETT Calls: 9387
+Hybrid Dyn Time: 10.483368 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000282 s
+Hybrid BFS CPU: 0.000281 s
+Hybrid Dyn CPU: 10.485494 s
+Hybrid BFS+Dyn CPU: 10.485775 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000604 s
+Hybrid V Before Sum: 8713953
+Hybrid E Before Sum: 15798022
+Hybrid ET Before Sum: 8673908
+Hybrid EN Before Sum: 7124114
+Hybrid Vd Sum: 1589839
+Hybrid Ed Sum: 3019498
+Hybrid ETd Sum: 2476291
+Hybrid ENd Sum: 543207
+Hybrid Er Sum: 3776367
+Hybrid Tree Edge Cuts: 2476291
+Hybrid Tree Edge Links: 2280192
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 37973
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 40045
+Hybrid ETT Release Time: 1.604621 s
+HybridDXD算法求解结束: doublefact-25
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-27,data/benchmarks/exact_cover_set/doublefact-27.ec,Hybrid,Hybrid,1,1,1,0,success,248.955826,252.545028,2.134e+14,,1,,,,,378,28,0,,2026-12-04T12:25:08,"Instance: doublefact-27
+启用HybridDXD算法求解: doublefact-27
+Hybrid Engine: runtime
+rows: 378
+cols: 28
+设置并行线程数为: 1
+Time: 248.955826 s
+Solutions (scientific): 2.134e+14
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 5537730
+CC Stats Cache Queries: 6126571
+CC Stats Cache Hit Rate: 0.903887
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 2646
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 378
+Hybrid Initial Dynamic Cols: 28
+Hybrid Initial Dynamic Entries: 756
+Hybrid Initial Dynamic Tree Edges: 405
+Hybrid Initial Dynamic Non Tree Edges: 351
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 46928
+Hybrid Component Query Time: 1.998444 s
+Hybrid Component Query CPU: 1.999855 s
+Hybrid Dyn Decrement Calls: 258371
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 46927
+Hybrid ETT Calls: 46927
+Hybrid Dyn Time: 76.511223 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000324 s
+Hybrid BFS CPU: 0.000323 s
+Hybrid Dyn CPU: 76.518912 s
+Hybrid BFS+Dyn CPU: 76.519235 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000755 s
+Hybrid V Before Sum: 57108027
+Hybrid E Before Sum: 103619682
+Hybrid ET Before Sum: 56849656
+Hybrid EN Before Sum: 46770026
+Hybrid Vd Sum: 10338001
+Hybrid Ed Sum: 19642518
+Hybrid ETd Sum: 16212598
+Hybrid ENd Sum: 3429920
+Hybrid Er Sum: 25041591
+Hybrid Tree Edge Cuts: 16212598
+Hybrid Tree Edge Links: 14948128
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 245093
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 258371
+Hybrid ETT Release Time: 15.210185 s
+HybridDXD算法求解结束: doublefact-27
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-29,data/benchmarks/exact_cover_set/doublefact-29.ec,Hybrid,Hybrid,1,1,1,0,success,502.932256,513.272827,6.190e+15,,1,,,,,435,30,0,,2026-12-04T12:29:21,"Instance: doublefact-29
+启用HybridDXD算法求解: doublefact-29
+Hybrid Engine: runtime
+rows: 435
+cols: 30
+设置并行线程数为: 1
+Time: 502.932256 s
+Solutions (scientific): 6.190e+15
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 15702255
+CC Stats Cache Queries: 17183119
+CC Stats Cache Hit Rate: 0.913819
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 3262
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 435
+Hybrid Initial Dynamic Cols: 30
+Hybrid Initial Dynamic Entries: 870
+Hybrid Initial Dynamic Tree Edges: 464
+Hybrid Initial Dynamic Non Tree Edges: 406
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 71413
+Hybrid Component Query Time: 3.861960 s
+Hybrid Component Query CPU: 3.865293 s
+Hybrid Dyn Decrement Calls: 391487
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 71412
+Hybrid ETT Calls: 71412
+Hybrid Dyn Time: 134.200199 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000391 s
+Hybrid BFS CPU: 0.000390 s
+Hybrid Dyn CPU: 134.218591 s
+Hybrid BFS+Dyn CPU: 134.218981 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000759 s
+Hybrid V Before Sum: 103260183
+Hybrid E Before Sum: 188940378
+Hybrid ET Before Sum: 102868696
+Hybrid EN Before Sum: 86071682
+Hybrid Vd Sum: 17188501
+Hybrid Ed Sum: 32811054
+Hybrid ETd Sum: 26887650
+Hybrid ENd Sum: 5923404
+Hybrid Er Sum: 44213578
+Hybrid Tree Edge Cuts: 26887650
+Hybrid Tree Edge Links: 24971357
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 373205
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 391487
+Hybrid ETT Release Time: 32.383772 s
+HybridDXD算法求解结束: doublefact-29
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0003,data/benchmarks/exact_cover_set/kts15-ptpt-0003.ec,Hybrid,Hybrid,1,1,1,0,success,1.071350,1.098302,8,,3,,,,,390,132,0,,2026-12-04T12:37:54,"n=1 seconds=0.000001
+[hybrid-task] group_depth=13 index=1 rows=26 cols=59 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=58 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=52 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=11 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=51 cols=71 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 1.071350 s
+Solutions: 8
+Max Blocks: 3
+CC Stats Complete: 1
+CC Stats Cache Hits: 4
+CC Stats Cache Queries: 1438
+CC Stats Cache Hit Rate: 0.002782
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 4
+Hybrid Initial Dynamic Rows: 390
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2340
+Hybrid Initial Dynamic Tree Edges: 521
+Hybrid Initial Dynamic Non Tree Edges: 1819
+Hybrid Block Task Calls: 44
+Hybrid Seed Block Task Calls: 8
+Hybrid Seed Block Task Time: 0.000036 s
+Hybrid Ordinary Block Task Calls: 36
+Hybrid Ordinary Block Task Time: 0.001306 s
+Hybrid Component Query Calls: 1069
+Hybrid Component Query Time: 0.069032 s
+Hybrid Component Query CPU: 0.069066 s
+Hybrid Dyn Decrement Calls: 1052
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1052
+Hybrid ETT Calls: 1052
+Hybrid Dyn Time: 0.517564 s
+Hybrid BFS Calls: 17
+Hybrid BFS Time: 0.001070 s
+Hybrid BFS CPU: 0.001067 s
+Hybrid Dyn CPU: 0.518628 s
+Hybrid BFS+Dyn CPU: 0.519695 s
+Hybrid ETT Build Calls: 3
+Hybrid ETT Build Time: 0.000969 s
+Hybrid V Before Sum: 259303
+Hybrid E Before Sum: 945510
+Hybrid ET Before Sum: 249985
+Hybrid EN Before Sum: 695262
+Hybrid Vd Sum: 36484
+Hybrid Ed Sum: 181032
+Hybrid ETd Sum: 65930
+Hybrid ENd Sum: 115102
+Hybrid Er Sum: 239943
+Hybrid Tree Edge Cuts: 65930
+Hybrid Tree Edge Links: 65136
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 4
+Hybrid Inner Parallel Launches: 28
+Hybrid ETT Releases: 317
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1052
+Hybrid ETT Release Time: 0.018203 s
+HybridDXD算法求解结束: kts15-ptpt-0003
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0004,data/benchmarks/exact_cover_set/kts15-ptpt-0004.ec,Hybrid,Hybrid,1,1,1,0,success,2.110024,2.137067,1,,3,,,,,392,132,0,,2026-12-04T12:37:55,"=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=59 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=8 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=8 index=1 rows=93 cols=89 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=8 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=64 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=11 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=38 cols=71 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 2.110024 s
+Solutions: 1
+Max Blocks: 3
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1981
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 392
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2352
+Hybrid Initial Dynamic Tree Edges: 523
+Hybrid Initial Dynamic Non Tree Edges: 1829
+Hybrid Block Task Calls: 66
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 66
+Hybrid Ordinary Block Task Time: 0.000074 s
+Hybrid Component Query Calls: 1969
+Hybrid Component Query Time: 0.136705 s
+Hybrid Component Query CPU: 0.136801 s
+Hybrid Dyn Decrement Calls: 1967
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1967
+Hybrid ETT Calls: 1967
+Hybrid Dyn Time: 1.030290 s
+Hybrid BFS Calls: 2
+Hybrid BFS Time: 0.000823 s
+Hybrid BFS CPU: 0.000822 s
+Hybrid Dyn CPU: 1.031332 s
+Hybrid BFS+Dyn CPU: 1.032154 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000857 s
+Hybrid V Before Sum: 491891
+Hybrid E Before Sum: 1782570
+Hybrid ET Before Sum: 465538
+Hybrid EN Before Sum: 1317032
+Hybrid Vd Sum: 69019
+Hybrid Ed Sum: 343302
+Hybrid ETd Sum: 125611
+Hybrid ENd Sum: 217691
+Hybrid Er Sum: 380250
+Hybrid Tree Edge Cuts: 125611
+Hybrid Tree Edge Links: 124307
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 66
+Hybrid ETT Releases: 547
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1967
+Hybrid ETT Release Time: 0.032026 s
+HybridDXD算法求解结束: kts15-ptpt-0004
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0006,data/benchmarks/exact_cover_set/kts15-ptpt-0006.ec,Hybrid,Hybrid,1,1,1,0,success,1.165262,1.194321,8,,4,,,,,388,132,0,,2026-12-04T12:37:57,"ran=1 seconds=0.000006
+[hybrid-task] group_depth=16 index=3 rows=1 cols=6 mode=BfsProbe seed=1 ran=1 seconds=0.000004
+[hybrid-task-group] depth=16 tasks=4 executed=4 cpu=0.000259 max=0.000247 timed_out=0 failed=0
+[hybrid-task] group_depth=15 index=0 rows=8 cols=42 mode=BfsProbe seed=0 ran=1 seconds=0.000342
+[hybrid-task] group_depth=15 index=1 rows=1 cols=6 mode=BfsProbe seed=0 ran=1 seconds=0.000019
+[hybrid-task-group] depth=15 tasks=2 executed=2 cpu=0.000361 max=0.000342 timed_out=0 failed=0
+[hybrid-task] group_depth=14 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=14 index=1 rows=22 cols=53 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=14 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=12 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=12 index=1 rows=39 cols=65 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=12 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 1.165262 s
+Solutions: 8
+Max Blocks: 4
+CC Stats Complete: 1
+CC Stats Cache Hits: 2
+CC Stats Cache Queries: 1986
+CC Stats Cache Hit Rate: 0.001007
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 2
+Hybrid Initial Dynamic Rows: 388
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2328
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1809
+Hybrid Block Task Calls: 30
+Hybrid Seed Block Task Calls: 7
+Hybrid Seed Block Task Time: 0.000268 s
+Hybrid Ordinary Block Task Calls: 23
+Hybrid Ordinary Block Task Time: 0.000532 s
+Hybrid Component Query Calls: 1098
+Hybrid Component Query Time: 0.078410 s
+Hybrid Component Query CPU: 0.078458 s
+Hybrid Dyn Decrement Calls: 1088
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1088
+Hybrid ETT Calls: 1088
+Hybrid Dyn Time: 0.563316 s
+Hybrid BFS Calls: 10
+Hybrid BFS Time: 0.000937 s
+Hybrid BFS CPU: 0.000934 s
+Hybrid Dyn CPU: 0.564368 s
+Hybrid BFS+Dyn CPU: 0.565302 s
+Hybrid ETT Build Calls: 2
+Hybrid ETT Build Time: 0.001015 s
+Hybrid V Before Sum: 288087
+Hybrid E Before Sum: 1072170
+Hybrid ET Before Sum: 276898
+Hybrid EN Before Sum: 793981
+Hybrid Vd Sum: 39528
+Hybrid Ed Sum: 198000
+Hybrid ETd Sum: 70585
+Hybrid ENd Sum: 127415
+Hybrid Er Sum: 241580
+Hybrid Tree Edge Cuts: 70585
+Hybrid Tree Edge Links: 69867
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 2
+Hybrid Inner Parallel Launches: 19
+Hybrid ETT Releases: 330
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1088
+Hybrid ETT Release Time: 0.018919 s
+HybridDXD算法求解结束: kts15-ptpt-0006
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0007,data/benchmarks/exact_cover_set/kts15-ptpt-0007.ec,Hybrid,Hybrid,1,1,1,0,success,1.531839,1.558633,12,,3,,,,,390,132,0,,2026-12-04T12:37:58,"an=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=65 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=11 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=51 cols=71 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=8 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=8 index=1 rows=93 cols=89 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=8 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=14 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000002
+[hybrid-task] group_depth=14 index=1 rows=22 cols=53 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=14 tasks=2 executed=1 cpu=0.000002 max=0.000002 timed_out=0 failed=1
+Time: 1.531839 s
+Solutions: 12
+Max Blocks: 3
+CC Stats Complete: 1
+CC Stats Cache Hits: 5
+CC Stats Cache Queries: 1912
+CC Stats Cache Hit Rate: 0.002615
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 2
+Hybrid Initial Dynamic Rows: 390
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2340
+Hybrid Initial Dynamic Tree Edges: 521
+Hybrid Initial Dynamic Non Tree Edges: 1819
+Hybrid Block Task Calls: 54
+Hybrid Seed Block Task Calls: 5
+Hybrid Seed Block Task Time: 0.000254 s
+Hybrid Ordinary Block Task Calls: 49
+Hybrid Ordinary Block Task Time: 0.000562 s
+Hybrid Component Query Calls: 1485
+Hybrid Component Query Time: 0.096486 s
+Hybrid Component Query CPU: 0.096571 s
+Hybrid Dyn Decrement Calls: 1477
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1473
+Hybrid ETT Calls: 1473
+Hybrid Dyn Time: 0.749781 s
+Hybrid BFS Calls: 12
+Hybrid BFS Time: 0.001081 s
+Hybrid BFS CPU: 0.001080 s
+Hybrid Dyn CPU: 0.750812 s
+Hybrid BFS+Dyn CPU: 0.751892 s
+Hybrid ETT Build Calls: 2
+Hybrid ETT Build Time: 0.000892 s
+Hybrid V Before Sum: 356665
+Hybrid E Before Sum: 1287402
+Hybrid ET Before Sum: 338545
+Hybrid EN Before Sum: 948078
+Hybrid Vd Sum: 50629
+Hybrid Ed Sum: 250602
+Hybrid ETd Sum: 91484
+Hybrid ENd Sum: 159118
+Hybrid Er Sum: 298579
+Hybrid Tree Edge Cuts: 91484
+Hybrid Tree Edge Links: 90527
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 2
+Hybrid Inner Parallel Launches: 45
+Hybrid ETT Releases: 431
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1477
+Hybrid ETT Release Time: 0.023809 s
+HybridDXD算法求解结束: kts15-ptpt-0007
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0009,data/benchmarks/exact_cover_set/kts15-ptpt-0009.ec,Hybrid,Hybrid,1,1,1,0,success,0.749287,0.775991,6,,1,,,,,389,132,0,,2026-12-04T12:38:00,"Instance: kts15-ptpt-0009
+启用HybridDXD算法求解: kts15-ptpt-0009
+Hybrid Engine: runtime
+rows: 389
+cols: 132
+设置并行线程数为: 1
+Time: 0.749287 s
+Solutions: 6
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2567
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12837
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 389
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2334
+Hybrid Initial Dynamic Tree Edges: 520
+Hybrid Initial Dynamic Non Tree Edges: 1814
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 607
+Hybrid Component Query Time: 0.057466 s
+Hybrid Component Query CPU: 0.057462 s
+Hybrid Dyn Decrement Calls: 606
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 606
+Hybrid ETT Calls: 606
+Hybrid Dyn Time: 0.339892 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000764 s
+Hybrid BFS CPU: 0.000763 s
+Hybrid Dyn CPU: 0.340742 s
+Hybrid BFS+Dyn CPU: 0.341505 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000817 s
+Hybrid V Before Sum: 199698
+Hybrid E Before Sum: 792612
+Hybrid ET Before Sum: 191923
+Hybrid EN Before Sum: 597319
+Hybrid Vd Sum: 26111
+Hybrid Ed Sum: 134850
+Hybrid ETd Sum: 44357
+Hybrid ENd Sum: 90493
+Hybrid Er Sum: 106279
+Hybrid Tree Edge Cuts: 44357
+Hybrid Tree Edge Links: 44066
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 291
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 606
+Hybrid ETT Release Time: 0.018788 s
+HybridDXD算法求解结束: kts15-ptpt-0009
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0011,data/benchmarks/exact_cover_set/kts15-ptpt-0011.ec,Hybrid,Hybrid,1,1,1,0,success,0.780538,0.808871,4,,1,,,,,390,132,0,,2026-12-04T12:38:01,"Instance: kts15-ptpt-0011
+启用HybridDXD算法求解: kts15-ptpt-0011
+Hybrid Engine: runtime
+rows: 390
+cols: 132
+设置并行线程数为: 1
+Time: 0.780538 s
+Solutions: 4
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2823
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12870
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 390
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2340
+Hybrid Initial Dynamic Tree Edges: 521
+Hybrid Initial Dynamic Non Tree Edges: 1819
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 654
+Hybrid Component Query Time: 0.059468 s
+Hybrid Component Query CPU: 0.059500 s
+Hybrid Dyn Decrement Calls: 653
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 653
+Hybrid ETT Calls: 653
+Hybrid Dyn Time: 0.350403 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000761 s
+Hybrid BFS CPU: 0.000760 s
+Hybrid Dyn CPU: 0.351262 s
+Hybrid BFS+Dyn CPU: 0.352022 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000825 s
+Hybrid V Before Sum: 214198
+Hybrid E Before Sum: 849408
+Hybrid ET Before Sum: 206417
+Hybrid EN Before Sum: 639326
+Hybrid Vd Sum: 28000
+Hybrid Ed Sum: 144492
+Hybrid ETd Sum: 47479
+Hybrid ENd Sum: 97013
+Hybrid Er Sum: 117941
+Hybrid Tree Edge Cuts: 47479
+Hybrid Tree Edge Links: 47172
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 313
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 653
+Hybrid ETT Release Time: 0.019746 s
+HybridDXD算法求解结束: kts15-ptpt-0011
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0012,data/benchmarks/exact_cover_set/kts15-ptpt-0012.ec,Hybrid,Hybrid,1,1,1,0,success,0.380044,0.406090,4,,1,,,,,390,132,0,,2026-12-04T12:38:01,"Instance: kts15-ptpt-0012
+启用HybridDXD算法求解: kts15-ptpt-0012
+Hybrid Engine: runtime
+rows: 390
+cols: 132
+设置并行线程数为: 1
+Time: 0.380044 s
+Solutions: 4
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1206
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12870
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 390
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2340
+Hybrid Initial Dynamic Tree Edges: 521
+Hybrid Initial Dynamic Non Tree Edges: 1819
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 307
+Hybrid Component Query Time: 0.029557 s
+Hybrid Component Query CPU: 0.029557 s
+Hybrid Dyn Decrement Calls: 306
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 306
+Hybrid ETT Calls: 306
+Hybrid Dyn Time: 0.181258 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000809 s
+Hybrid BFS CPU: 0.000808 s
+Hybrid Dyn CPU: 0.182164 s
+Hybrid BFS+Dyn CPU: 0.182972 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000885 s
+Hybrid V Before Sum: 102621
+Hybrid E Before Sum: 409482
+Hybrid ET Before Sum: 98909
+Hybrid EN Before Sum: 310322
+Hybrid Vd Sum: 13413
+Hybrid Ed Sum: 69462
+Hybrid ETd Sum: 23681
+Hybrid ENd Sum: 45781
+Hybrid Er Sum: 50176
+Hybrid Tree Edge Cuts: 23681
+Hybrid Tree Edge Links: 23460
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 146
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 306
+Hybrid ETT Release Time: 0.008878 s
+HybridDXD算法求解结束: kts15-ptpt-0012
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0013,data/benchmarks/exact_cover_set/kts15-ptpt-0013.ec,Hybrid,Hybrid,1,1,1,0,success,0.895230,0.922273,24,,1,,,,,388,132,0,,2026-12-04T12:38:02,"Instance: kts15-ptpt-0013
+启用HybridDXD算法求解: kts15-ptpt-0013
+Hybrid Engine: runtime
+rows: 388
+cols: 132
+设置并行线程数为: 1
+Time: 0.895230 s
+Solutions: 24
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 11
+CC Stats Cache Queries: 3367
+CC Stats Cache Hit Rate: 0.003267
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12804
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 388
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2328
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1809
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 765
+Hybrid Component Query Time: 0.066243 s
+Hybrid Component Query CPU: 0.066283 s
+Hybrid Dyn Decrement Calls: 764
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 764
+Hybrid ETT Calls: 764
+Hybrid Dyn Time: 0.399912 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000758 s
+Hybrid BFS CPU: 0.000758 s
+Hybrid Dyn CPU: 0.400881 s
+Hybrid BFS+Dyn CPU: 0.401639 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000841 s
+Hybrid V Before Sum: 246608
+Hybrid E Before Sum: 971652
+Hybrid ET Before Sum: 234737
+Hybrid EN Before Sum: 729930
+Hybrid Vd Sum: 32899
+Hybrid Ed Sum: 169890
+Hybrid ETd Sum: 56140
+Hybrid ENd Sum: 113750
+Hybrid Er Sum: 118881
+Hybrid Tree Edge Cuts: 56140
+Hybrid Tree Edge Links: 55813
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 398
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 764
+Hybrid ETT Release Time: 0.025181 s
+HybridDXD算法求解结束: kts15-ptpt-0013
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0014,data/benchmarks/exact_cover_set/kts15-ptpt-0014.ec,Hybrid,Hybrid,1,1,1,0,success,2.886788,2.917847,8,,5,,,,,388,132,0,,2026-12-04T12:38:03,"econds=0.000005
+[hybrid-task] group_depth=18 index=4 rows=1 cols=6 mode=BfsProbe seed=1 ran=1 seconds=0.000005
+[hybrid-task-group] depth=18 tasks=5 executed=5 cpu=0.000028 max=0.000008 timed_out=0 failed=0
+[hybrid-task] group_depth=17 index=0 rows=1 cols=6 mode=BfsProbe seed=0 ran=1 seconds=0.000028
+[hybrid-task] group_depth=17 index=1 rows=5 cols=30 mode=BfsProbe seed=0 ran=1 seconds=0.000124
+[hybrid-task-group] depth=17 tasks=2 executed=2 cpu=0.000152 max=0.000124 timed_out=0 failed=0
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000002
+[hybrid-task] group_depth=10 index=1 rows=62 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000002 max=0.000002 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=60 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 2.886788 s
+Solutions: 8
+Max Blocks: 5
+CC Stats Complete: 1
+CC Stats Cache Hits: 2
+CC Stats Cache Queries: 2823
+CC Stats Cache Hit Rate: 0.000708
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 2
+Hybrid Initial Dynamic Rows: 388
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2328
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1809
+Hybrid Block Task Calls: 121
+Hybrid Seed Block Task Calls: 7
+Hybrid Seed Block Task Time: 0.000281 s
+Hybrid Ordinary Block Task Calls: 114
+Hybrid Ordinary Block Task Time: 0.000703 s
+Hybrid Component Query Calls: 2752
+Hybrid Component Query Time: 0.184756 s
+Hybrid Component Query CPU: 0.184812 s
+Hybrid Dyn Decrement Calls: 2740
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 2740
+Hybrid ETT Calls: 2740
+Hybrid Dyn Time: 1.382453 s
+Hybrid BFS Calls: 12
+Hybrid BFS Time: 0.001082 s
+Hybrid BFS CPU: 0.001082 s
+Hybrid Dyn CPU: 1.383522 s
+Hybrid BFS+Dyn CPU: 1.384604 s
+Hybrid ETT Build Calls: 2
+Hybrid ETT Build Time: 0.000900 s
+Hybrid V Before Sum: 661326
+Hybrid E Before Sum: 2358972
+Hybrid ET Before Sum: 626094
+Hybrid EN Before Sum: 1732878
+Hybrid Vd Sum: 89371
+Hybrid Ed Sum: 437586
+Hybrid ETd Sum: 162316
+Hybrid ENd Sum: 275270
+Hybrid Er Sum: 536471
+Hybrid Tree Edge Cuts: 162316
+Hybrid Tree Edge Links: 160276
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 2
+Hybrid Inner Parallel Launches: 110
+Hybrid ETT Releases: 681
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 2740
+Hybrid ETT Release Time: 0.039661 s
+HybridDXD算法求解结束: kts15-ptpt-0014
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0015,data/benchmarks/exact_cover_set/kts15-ptpt-0015.ec,Hybrid,Hybrid,1,1,1,0,success,2.528037,2.557444,14,,4,,,,,390,132,0,,2026-12-04T12:38:06,"0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=9 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000002
+[hybrid-task] group_depth=9 index=1 rows=84 cols=83 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=9 tasks=2 executed=1 cpu=0.000002 max=0.000002 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=62 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=7 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=7 index=1 rows=0 cols=1 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task] group_depth=7 index=2 rows=120 cols=94 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=7 tasks=3 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 2.528037 s
+Solutions: 14
+Max Blocks: 4
+CC Stats Complete: 1
+CC Stats Cache Hits: 2
+CC Stats Cache Queries: 2567
+CC Stats Cache Hit Rate: 0.000779
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 6
+Hybrid Initial Dynamic Rows: 390
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2340
+Hybrid Initial Dynamic Tree Edges: 521
+Hybrid Initial Dynamic Non Tree Edges: 1819
+Hybrid Block Task Calls: 151
+Hybrid Seed Block Task Calls: 14
+Hybrid Seed Block Task Time: 0.000423 s
+Hybrid Ordinary Block Task Calls: 137
+Hybrid Ordinary Block Task Time: 0.001118 s
+Hybrid Component Query Calls: 2483
+Hybrid Component Query Time: 0.156870 s
+Hybrid Component Query CPU: 0.156893 s
+Hybrid Dyn Decrement Calls: 2464
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 2464
+Hybrid ETT Calls: 2464
+Hybrid Dyn Time: 1.224898 s
+Hybrid BFS Calls: 19
+Hybrid BFS Time: 0.001292 s
+Hybrid BFS CPU: 0.001291 s
+Hybrid Dyn CPU: 1.225877 s
+Hybrid BFS+Dyn CPU: 1.227168 s
+Hybrid ETT Build Calls: 2
+Hybrid ETT Build Time: 0.000891 s
+Hybrid V Before Sum: 575661
+Hybrid E Before Sum: 2043630
+Hybrid ET Before Sum: 542615
+Hybrid EN Before Sum: 1501015
+Hybrid Vd Sum: 79706
+Hybrid Ed Sum: 389532
+Hybrid ETd Sum: 146231
+Hybrid ENd Sum: 243301
+Hybrid Er Sum: 493097
+Hybrid Tree Edge Cuts: 146231
+Hybrid Tree Edge Links: 144176
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 6
+Hybrid Inner Parallel Launches: 131
+Hybrid ETT Releases: 634
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 2464
+Hybrid ETT Release Time: 0.035750 s
+HybridDXD算法求解结束: kts15-ptpt-0015
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0016,data/benchmarks/exact_cover_set/kts15-ptpt-0016.ec,Hybrid,Hybrid,1,1,1,0,success,2.099783,2.128609,6,,4,,,,,391,132,0,,2026-12-04T12:38:08,"=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=42 cols=71 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=12 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=12 index=1 rows=30 cols=65 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=12 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=8 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=8 index=1 rows=93 cols=89 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=8 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=63 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 2.099783 s
+Solutions: 6
+Max Blocks: 4
+CC Stats Complete: 1
+CC Stats Cache Hits: 2
+CC Stats Cache Queries: 2136
+CC Stats Cache Hit Rate: 0.000936
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 3
+Hybrid Initial Dynamic Rows: 391
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2346
+Hybrid Initial Dynamic Tree Edges: 522
+Hybrid Initial Dynamic Non Tree Edges: 1824
+Hybrid Block Task Calls: 72
+Hybrid Seed Block Task Calls: 9
+Hybrid Seed Block Task Time: 0.000038 s
+Hybrid Ordinary Block Task Calls: 63
+Hybrid Ordinary Block Task Time: 0.000365 s
+Hybrid Component Query Calls: 2075
+Hybrid Component Query Time: 0.128527 s
+Hybrid Component Query CPU: 0.128615 s
+Hybrid Dyn Decrement Calls: 2068
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 2067
+Hybrid ETT Calls: 2067
+Hybrid Dyn Time: 1.017315 s
+Hybrid BFS Calls: 8
+Hybrid BFS Time: 0.000951 s
+Hybrid BFS CPU: 0.000950 s
+Hybrid Dyn CPU: 1.018227 s
+Hybrid BFS+Dyn CPU: 1.019177 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000856 s
+Hybrid V Before Sum: 475634
+Hybrid E Before Sum: 1677792
+Hybrid ET Before Sum: 453158
+Hybrid EN Before Sum: 1224634
+Hybrid Vd Sum: 67567
+Hybrid Ed Sum: 330954
+Hybrid ETd Sum: 124431
+Hybrid ENd Sum: 206523
+Hybrid Er Sum: 424096
+Hybrid Tree Edge Cuts: 124431
+Hybrid Tree Edge Links: 122919
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 3
+Hybrid Inner Parallel Launches: 61
+Hybrid ETT Releases: 560
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 2068
+Hybrid ETT Release Time: 0.030951 s
+HybridDXD算法求解结束: kts15-ptpt-0016
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0017,data/benchmarks/exact_cover_set/kts15-ptpt-0017.ec,Hybrid,Hybrid,1,1,1,0,success,1.770380,1.799703,24,,5,,,,,388,132,0,,2026-12-04T12:38:10,"0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=11 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=0 cols=1 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task] group_depth=11 index=2 rows=60 cols=70 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=3 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=9 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=9 index=1 rows=91 cols=83 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=9 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=7 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=7 index=1 rows=127 cols=95 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=7 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 1.770380 s
+Solutions: 24
+Max Blocks: 5
+CC Stats Complete: 1
+CC Stats Cache Hits: 14
+CC Stats Cache Queries: 1943
+CC Stats Cache Hit Rate: 0.007205
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 10
+Hybrid Initial Dynamic Rows: 388
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2328
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1809
+Hybrid Block Task Calls: 89
+Hybrid Seed Block Task Calls: 25
+Hybrid Seed Block Task Time: 0.000304 s
+Hybrid Ordinary Block Task Calls: 64
+Hybrid Ordinary Block Task Time: 0.001590 s
+Hybrid Component Query Calls: 1782
+Hybrid Component Query Time: 0.108322 s
+Hybrid Component Query CPU: 0.108414 s
+Hybrid Dyn Decrement Calls: 1749
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1749
+Hybrid ETT Calls: 1749
+Hybrid Dyn Time: 0.853243 s
+Hybrid BFS Calls: 33
+Hybrid BFS Time: 0.001395 s
+Hybrid BFS CPU: 0.001392 s
+Hybrid Dyn CPU: 0.854503 s
+Hybrid BFS+Dyn CPU: 0.855895 s
+Hybrid ETT Build Calls: 3
+Hybrid ETT Build Time: 0.001091 s
+Hybrid V Before Sum: 393198
+Hybrid E Before Sum: 1390212
+Hybrid ET Before Sum: 374979
+Hybrid EN Before Sum: 1015233
+Hybrid Vd Sum: 55196
+Hybrid Ed Sum: 268212
+Hybrid ETd Sum: 100733
+Hybrid ENd Sum: 167479
+Hybrid Er Sum: 442743
+Hybrid Tree Edge Cuts: 100733
+Hybrid Tree Edge Links: 99393
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 10
+Hybrid Inner Parallel Launches: 49
+Hybrid ETT Releases: 443
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1749
+Hybrid ETT Release Time: 0.026062 s
+HybridDXD算法求解结束: kts15-ptpt-0017
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0018,data/benchmarks/exact_cover_set/kts15-ptpt-0018.ec,Hybrid,Hybrid,1,1,1,0,success,1.951807,1.980735,8,,3,,,,,394,132,0,,2026-12-04T12:38:12,"seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=56 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=10 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=10 index=1 rows=56 cols=77 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=10 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=13 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=13 index=1 rows=28 cols=59 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=13 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+[hybrid-task] group_depth=11 index=0 rows=0 cols=1 mode=BfsProbe seed=0 ran=1 seconds=0.000001
+[hybrid-task] group_depth=11 index=1 rows=40 cols=71 mode=BfsProbe seed=0 ran=0 seconds=0.000000
+[hybrid-task-group] depth=11 tasks=2 executed=1 cpu=0.000001 max=0.000001 timed_out=0 failed=1
+Time: 1.951807 s
+Solutions: 8
+Max Blocks: 3
+CC Stats Complete: 1
+CC Stats Cache Hits: 1
+CC Stats Cache Queries: 2109
+CC Stats Cache Hit Rate: 0.000474
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 0
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 2
+Hybrid Initial Dynamic Rows: 394
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2364
+Hybrid Initial Dynamic Tree Edges: 525
+Hybrid Initial Dynamic Non Tree Edges: 1839
+Hybrid Block Task Calls: 56
+Hybrid Seed Block Task Calls: 5
+Hybrid Seed Block Task Time: 0.000015 s
+Hybrid Ordinary Block Task Calls: 51
+Hybrid Ordinary Block Task Time: 0.000257 s
+Hybrid Component Query Calls: 1834
+Hybrid Component Query Time: 0.123424 s
+Hybrid Component Query CPU: 0.123496 s
+Hybrid Dyn Decrement Calls: 1825
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 1825
+Hybrid ETT Calls: 1825
+Hybrid Dyn Time: 0.942963 s
+Hybrid BFS Calls: 9
+Hybrid BFS Time: 0.000959 s
+Hybrid BFS CPU: 0.000960 s
+Hybrid Dyn CPU: 0.943879 s
+Hybrid BFS+Dyn CPU: 0.944839 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000844 s
+Hybrid V Before Sum: 446768
+Hybrid E Before Sum: 1614684
+Hybrid ET Before Sum: 425599
+Hybrid EN Before Sum: 1188827
+Hybrid Vd Sum: 62649
+Hybrid Ed Sum: 310194
+Hybrid ETd Sum: 113674
+Hybrid ENd Sum: 196520
+Hybrid Er Sum: 380048
+Hybrid Tree Edge Cuts: 113674
+Hybrid Tree Edge Links: 112350
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 2
+Hybrid Inner Parallel Launches: 49
+Hybrid ETT Releases: 499
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 1825
+Hybrid ETT Release Time: 0.029596 s
+HybridDXD算法求解结束: kts15-ptpt-0018
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0020,data/benchmarks/exact_cover_set/kts15-ptpt-0020.ec,Hybrid,Hybrid,1,1,1,0,success,1.037006,1.064071,8,,1,,,,,391,132,0,,2026-12-04T12:38:14,"Instance: kts15-ptpt-0020
+启用HybridDXD算法求解: kts15-ptpt-0020
+Hybrid Engine: runtime
+rows: 391
+cols: 132
+设置并行线程数为: 1
+Time: 1.037006 s
+Solutions: 8
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 1
+CC Stats Cache Queries: 3707
+CC Stats Cache Hit Rate: 0.000270
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12903
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 391
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2346
+Hybrid Initial Dynamic Tree Edges: 522
+Hybrid Initial Dynamic Non Tree Edges: 1824
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 851
+Hybrid Component Query Time: 0.075544 s
+Hybrid Component Query CPU: 0.075536 s
+Hybrid Dyn Decrement Calls: 850
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 850
+Hybrid ETT Calls: 850
+Hybrid Dyn Time: 0.475286 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000772 s
+Hybrid BFS CPU: 0.000771 s
+Hybrid Dyn CPU: 0.476153 s
+Hybrid BFS+Dyn CPU: 0.476924 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000835 s
+Hybrid V Before Sum: 276058
+Hybrid E Before Sum: 1086792
+Hybrid ET Before Sum: 264539
+Hybrid EN Before Sum: 817901
+Hybrid Vd Sum: 37651
+Hybrid Ed Sum: 195306
+Hybrid ETd Sum: 66211
+Hybrid ENd Sum: 129095
+Hybrid Er Sum: 133038
+Hybrid Tree Edge Cuts: 66211
+Hybrid Tree Edge Links: 65729
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 457
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 850
+Hybrid ETT Release Time: 0.028929 s
+HybridDXD算法求解结束: kts15-ptpt-0020
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0021,data/benchmarks/exact_cover_set/kts15-ptpt-0021.ec,Hybrid,Hybrid,1,1,1,0,success,0.989281,1.017116,72,,1,,,,,388,132,0,,2026-12-04T12:38:15,"Instance: kts15-ptpt-0021
+启用HybridDXD算法求解: kts15-ptpt-0021
+Hybrid Engine: runtime
+rows: 388
+cols: 132
+设置并行线程数为: 1
+Time: 0.989281 s
+Solutions: 72
+Max Blocks: 1
+CC Stats Complete: 1
+CC Stats Cache Hits: 46
+CC Stats Cache Queries: 4071
+CC Stats Cache Hit Rate: 0.011299
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 12804
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 388
+Hybrid Initial Dynamic Cols: 132
+Hybrid Initial Dynamic Entries: 2328
+Hybrid Initial Dynamic Tree Edges: 519
+Hybrid Initial Dynamic Non Tree Edges: 1809
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 779
+Hybrid Component Query Time: 0.069784 s
+Hybrid Component Query CPU: 0.069813 s
+Hybrid Dyn Decrement Calls: 778
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 778
+Hybrid ETT Calls: 778
+Hybrid Dyn Time: 0.453694 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.000765 s
+Hybrid BFS CPU: 0.000764 s
+Hybrid Dyn CPU: 0.454612 s
+Hybrid BFS+Dyn CPU: 0.455376 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.000847 s
+Hybrid V Before Sum: 251997
+Hybrid E Before Sum: 990990
+Hybrid ET Before Sum: 245464
+Hybrid EN Before Sum: 744487
+Hybrid Vd Sum: 35426
+Hybrid Ed Sum: 184548
+Hybrid ETd Sum: 63402
+Hybrid ENd Sum: 121146
+Hybrid Er Sum: 131280
+Hybrid Tree Edge Cuts: 63402
+Hybrid Tree Edge Links: 62920
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 438
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 778
+Hybrid ETT Release Time: 0.028525 s
+HybridDXD算法求解结束: kts15-ptpt-0021
+"
+20261204_115307,dxd-versions,old,exact_cover,kts21-ptpt-0021,data/benchmarks/exact_cover_set/kts21-ptpt-0021.ec,Hybrid,Hybrid,1,1,1,0,timeout,1501.232694,1506.706576,,,1,,,,,3330,306,0,exit=0; tail=Hybrid Dyn Strategy Selections: 12 Hybrid ETT Release Time: 0.000828 s HybridDXD算法求解结束: kts21-ptpt-0021,2026-12-04T12:38:16,"Instance: kts21-ptpt-0021
+启用HybridDXD算法求解: kts21-ptpt-0021
+Hybrid Engine: runtime
+rows: 3330
+cols: 306
+设置并行线程数为: 1
+Time: 1501.232694 s
+Max Blocks: 1
+HybridDXD搜索超时: Time bound broken
+CC Stats Complete: 0
+CC Stats Cache Hits: 3
+CC Stats Cache Queries: 4197752
+CC Stats Cache Hit Rate: 0.000001
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 254745
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 3330
+Hybrid Initial Dynamic Cols: 306
+Hybrid Initial Dynamic Entries: 19980
+Hybrid Initial Dynamic Tree Edges: 3635
+Hybrid Initial Dynamic Non Tree Edges: 16345
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 13
+Hybrid Component Query Time: 0.018360 s
+Hybrid Component Query CPU: 0.018359 s
+Hybrid Dyn Decrement Calls: 12
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 12
+Hybrid ETT Calls: 12
+Hybrid Dyn Time: 0.051357 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.007110 s
+Hybrid BFS CPU: 0.007109 s
+Hybrid Dyn CPU: 0.058091 s
+Hybrid BFS+Dyn CPU: 0.065200 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.006739 s
+Hybrid V Before Sum: 29249
+Hybrid E Before Sum: 155838
+Hybrid ET Before Sum: 29081
+Hybrid EN Before Sum: 126757
+Hybrid Vd Sum: 2256
+Hybrid Ed Sum: 13104
+Hybrid ETd Sum: 3490
+Hybrid ENd Sum: 9614
+Hybrid Er Sum: 12150
+Hybrid Tree Edge Cuts: 3490
+Hybrid Tree Edge Links: 3134
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 1
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 12
+Hybrid ETT Release Time: 0.000828 s
+HybridDXD算法求解结束: kts21-ptpt-0021
+"

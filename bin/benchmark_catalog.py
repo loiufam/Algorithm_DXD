@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_ROOT = ROOT / "data" / "benchmarks"
 REPORT_PATH = BENCHMARK_ROOT / "Final_Experiment_Report.xlsx"
 MANIFEST_ROOT = BENCHMARK_ROOT / "manifests"
-NEW_ROME_ROOT = BENCHMARK_ROOT / "rome3_350"
+NEW_ROME_ROOT = BENCHMARK_ROOT / "rome3"
 
 NS = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 EXPECTED_COUNTS = {

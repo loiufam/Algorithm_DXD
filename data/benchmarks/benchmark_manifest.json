@@ -8,7 +8,7 @@
     "old_set_partition": 52,
     "old_topology": 87
   },
-  "new_rome_root": "data/benchmarks/rome3_350",
+  "new_rome_root": "data/benchmarks/rome3",
   "report": "data/benchmarks/Final_Experiment_Report.xlsx",
   "rules": {
     "new_rome3": "grafo*.txt files in rome3_350",

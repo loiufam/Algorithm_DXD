@@ -42,6 +42,7 @@ data/benchmarks/*
 !data/benchmarks/manifests/
 data/benchmarks/manifests/*
 !data/benchmarks/manifests/*.txt
+!data/benchmarks/rome3
 
 !docs/
 docs/*

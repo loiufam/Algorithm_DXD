@@ -1,0 +1,1564 @@
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,stats_mode,inherited_timeout,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+20261204_115307,dxd-versions,old,dominoes,dominoes_10x10,data/benchmarks/dominoes_set/dominoes_10x10.txt,DXD,DXD,1,1,1,0,success,0.901128,0.908338,258584046368,,2,,,,,180,100,0,,2026-12-04T11:53:07,"Instance: dominoes_10x10
+启用DXD算法求解: dominoes_10x10
+rows: 180
+cols: 100
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.901128 s
+dxd cache_reads :13794
+dxd cache_hits :3961
+dxd cache_hit_rate :0.287154
+[search-summary] label=dxd cache_reads=13794 cache_hits=3961 cache_hit_rate=0.287154 cache_writes=9833 cache_key_columns=431511 state_hash_calls=13794 choose_col_calls=9833 probe_calls=0 nodes_allocated=13906 state_hash_sec=0.007534 choose_col_sec=0.003212 probe_sec=0.000000 cache_read_sec=0.003628 cache_write_sec=0.003584 node_lookup_sec=0.003249 node_insert_sec=0.004148 cover_sec=0.009789 uncover_sec=0.006071 cover_calls=23681 uncover_calls=23681
+CC Stats Complete: 1
+CC Stats Cache Hits: 3961
+CC Stats Cache Queries: 13794
+CC Stats Cache Hit Rate: 0.287154
+CC Stats Cache Query Time (s): 0.003628
+CC Stats Cache Write Time (s): 0.003584
+CC Stats State Hash Time (s): 0.007534
+CC Stats Column Selection Time (s): 0.003212
+CC Stats Cover Time (s): 0.009789
+CC Stats Uncover Time (s): 0.006071
+CC Stats State Hash Calls: 13794
+CC Stats Column Selection Calls: 9833
+CC Stats Cover Calls: 23681
+CC Stats Uncover Calls: 23681
+CC Stats DXD Vertex Sum: 1139818
+CC Stats DXD Edge Sum: 1416620
+CC Stats DXD BFS CPU: 0.834969
+Solutions: 258584046368
+Max Blocks: 2
+DXD BFS Calls: 9830
+DXD Multi Splits: 38
+DXD Threshold Stops: 0
+DXD算法求解结束: dominoes_10x10
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_10x12,data/benchmarks/dominoes_set/dominoes_10x12.txt,DXD,DXD,1,1,1,0,success,1.678192,1.689491,6.574e+13,,2,,,,,218,120,0,,2026-12-04T11:53:08,"Instance: dominoes_10x12
+启用DXD算法求解: dominoes_10x12
+rows: 218
+cols: 120
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 1.678192 s
+dxd cache_reads :17843
+dxd cache_hits :5221
+dxd cache_hit_rate :0.292608
+[search-summary] label=dxd cache_reads=17843 cache_hits=5221 cache_hit_rate=0.292608 cache_writes=12622 cache_key_columns=678715 state_hash_calls=17843 choose_col_calls=12622 probe_calls=0 nodes_allocated=17955 state_hash_sec=0.015025 choose_col_sec=0.005892 probe_sec=0.000000 cache_read_sec=0.005346 cache_write_sec=0.006686 node_lookup_sec=0.004519 node_insert_sec=0.009088 cover_sec=0.016215 uncover_sec=0.009190 cover_calls=30519 uncover_calls=30519
+CC Stats Complete: 1
+CC Stats Cache Hits: 5221
+CC Stats Cache Queries: 17843
+CC Stats Cache Hit Rate: 0.292608
+CC Stats Cache Query Time (s): 0.005346
+CC Stats Cache Write Time (s): 0.006686
+CC Stats State Hash Time (s): 0.015025
+CC Stats Column Selection Time (s): 0.005892
+CC Stats Cover Time (s): 0.016215
+CC Stats Uncover Time (s): 0.009190
+CC Stats State Hash Calls: 17843
+CC Stats Column Selection Calls: 12622
+CC Stats Cover Calls: 30519
+CC Stats Uncover Calls: 30519
+CC Stats DXD Vertex Sum: 1822609
+CC Stats DXD Edge Sum: 2287794
+CC Stats DXD BFS CPU: 1.557043
+Solutions (scientific): 6.574e+13
+Max Blocks: 2
+DXD BFS Calls: 12619
+DXD Multi Splits: 38
+DXD Threshold Stops: 0
+DXD算法求解结束: dominoes_10x12
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_12x12,data/benchmarks/dominoes_set/dominoes_12x12.txt,DXD,DXD,1,1,1,0,success,8.236007,8.267126,5.306e+16,,2,,,,,264,144,0,,2026-12-04T11:53:10,"Instance: dominoes_12x12
+启用DXD算法求解: dominoes_12x12
+rows: 264
+cols: 144
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 8.236007 s
+dxd cache_reads :76324
+dxd cache_hits :21887
+dxd cache_hit_rate :0.286764
+[search-summary] label=dxd cache_reads=76324 cache_hits=21887 cache_hit_rate=0.286764 cache_writes=54437 cache_key_columns=3417323 state_hash_calls=76324 choose_col_calls=54437 probe_calls=0 nodes_allocated=76513 state_hash_sec=0.082268 choose_col_sec=0.026605 probe_sec=0.000000 cache_read_sec=0.024805 cache_write_sec=0.033499 node_lookup_sec=0.021273 node_insert_sec=0.065146 cover_sec=0.067423 uncover_sec=0.036142 cover_calls=130926 uncover_calls=130926
+CC Stats Complete: 1
+CC Stats Cache Hits: 21887
+CC Stats Cache Queries: 76324
+CC Stats Cache Hit Rate: 0.286764
+CC Stats Cache Query Time (s): 0.024805
+CC Stats Cache Write Time (s): 0.033499
+CC Stats State Hash Time (s): 0.082268
+CC Stats Column Selection Time (s): 0.026605
+CC Stats Cover Time (s): 0.067423
+CC Stats Uncover Time (s): 0.036142
+CC Stats State Hash Calls: 76324
+CC Stats Column Selection Calls: 54437
+CC Stats Cover Calls: 130926
+CC Stats Uncover Calls: 130926
+CC Stats DXD Vertex Sum: 9221402
+CC Stats DXD Edge Sum: 11608352
+CC Stats DXD BFS CPU: 7.655183
+Solutions (scientific): 5.306e+16
+Max Blocks: 2
+DXD BFS Calls: 54387
+DXD Multi Splits: 223
+DXD Threshold Stops: 0
+DXD算法求解结束: dominoes_12x12
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_8x10,data/benchmarks/dominoes_set/dominoes_8x10.txt,DXD,DXD,1,1,1,0,success,0.169321,0.172665,1031151241,,2,,,,,142,80,0,,2026-12-04T11:53:18,"Instance: dominoes_8x10
+启用DXD算法求解: dominoes_8x10
+rows: 142
+cols: 80
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.169321 s
+dxd cache_reads :3213
+dxd cache_hits :944
+dxd cache_hit_rate :0.293806
+[search-summary] label=dxd cache_reads=3213 cache_hits=944 cache_hit_rate=0.293806 cache_writes=2269 cache_key_columns=81950 state_hash_calls=3213 choose_col_calls=2269 probe_calls=0 nodes_allocated=3245 state_hash_sec=0.001286 choose_col_sec=0.000609 probe_sec=0.000000 cache_read_sec=0.000615 cache_write_sec=0.000589 node_lookup_sec=0.000550 node_insert_sec=0.000520 cover_sec=0.002069 uncover_sec=0.001313 cover_calls=5504 uncover_calls=5504
+CC Stats Complete: 1
+CC Stats Cache Hits: 944
+CC Stats Cache Queries: 3213
+CC Stats Cache Hit Rate: 0.293806
+CC Stats Cache Query Time (s): 0.000615
+CC Stats Cache Write Time (s): 0.000589
+CC Stats State Hash Time (s): 0.001286
+CC Stats Column Selection Time (s): 0.000609
+CC Stats Cover Time (s): 0.002069
+CC Stats Uncover Time (s): 0.001313
+CC Stats State Hash Calls: 3213
+CC Stats Column Selection Calls: 2269
+CC Stats Cover Calls: 5504
+CC Stats Uncover Calls: 5504
+CC Stats DXD Vertex Sum: 214786
+CC Stats DXD Edge Sum: 265672
+CC Stats DXD BFS CPU: 0.157096
+Solutions: 1031151241
+Max Blocks: 2
+DXD BFS Calls: 2269
+DXD Multi Splits: 5
+DXD Threshold Stops: 0
+DXD算法求解结束: dominoes_8x10
+"
+20261204_115307,dxd-versions,old,dominoes,dominoes_8x8,data/benchmarks/dominoes_set/dominoes_8x8.txt,DXD,DXD,1,1,1,0,success,0.092341,0.095335,12988816,,2,,,,,112,64,0,,2026-12-04T11:53:18,"Instance: dominoes_8x8
+启用DXD算法求解: dominoes_8x8
+rows: 112
+cols: 64
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.092341 s
+dxd cache_reads :2320
+dxd cache_hits :664
+dxd cache_hit_rate :0.286207
+[search-summary] label=dxd cache_reads=2320 cache_hits=664 cache_hit_rate=0.286207 cache_writes=1656 cache_key_columns=46852 state_hash_calls=2320 choose_col_calls=1656 probe_calls=0 nodes_allocated=2352 state_hash_sec=0.000670 choose_col_sec=0.000347 probe_sec=0.000000 cache_read_sec=0.000380 cache_write_sec=0.000395 node_lookup_sec=0.000368 node_insert_sec=0.000287 cover_sec=0.001335 uncover_sec=0.000884 cover_calls=3998 uncover_calls=3998
+CC Stats Complete: 1
+CC Stats Cache Hits: 664
+CC Stats Cache Queries: 2320
+CC Stats Cache Hit Rate: 0.286207
+CC Stats Cache Query Time (s): 0.000380
+CC Stats Cache Write Time (s): 0.000395
+CC Stats State Hash Time (s): 0.000670
+CC Stats Column Selection Time (s): 0.000347
+CC Stats Cover Time (s): 0.001335
+CC Stats Uncover Time (s): 0.000884
+CC Stats State Hash Calls: 2320
+CC Stats Column Selection Calls: 1656
+CC Stats Cover Calls: 3998
+CC Stats Uncover Calls: 3998
+CC Stats DXD Vertex Sum: 119871
+CC Stats DXD Edge Sum: 146038
+CC Stats DXD BFS CPU: 0.084918
+Solutions: 12988816
+Max Blocks: 2
+DXD BFS Calls: 1656
+DXD Multi Splits: 5
+DXD Threshold Stops: 0
+DXD算法求解结束: dominoes_8x8
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_4x5,data/benchmarks/dominoes_set/tetrominoes_4x5.txt,DXD,DXD,1,1,1,0,success,0.011129,0.013862,454,,1,,,,,161,20,0,,2026-12-04T11:53:18,"Instance: tetrominoes_4x5
+启用DXD算法求解: tetrominoes_4x5
+rows: 161
+cols: 20
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.011129 s
+dxd cache_reads :563
+dxd cache_hits :210
+dxd cache_hit_rate :0.373002
+[search-summary] label=dxd cache_reads=563 cache_hits=210 cache_hit_rate=0.373002 cache_writes=353 cache_key_columns=2520 state_hash_calls=563 choose_col_calls=353 probe_calls=0 nodes_allocated=462 state_hash_sec=0.000057 choose_col_sec=0.000032 probe_sec=0.000000 cache_read_sec=0.000053 cache_write_sec=0.000068 node_lookup_sec=0.000034 node_insert_sec=0.000059 cover_sec=0.001809 uncover_sec=0.001060 cover_calls=2120 uncover_calls=2120
+CC Stats Complete: 1
+CC Stats Cache Hits: 210
+CC Stats Cache Queries: 563
+CC Stats Cache Hit Rate: 0.373002
+CC Stats Cache Query Time (s): 0.000053
+CC Stats Cache Write Time (s): 0.000068
+CC Stats State Hash Time (s): 0.000057
+CC Stats Column Selection Time (s): 0.000032
+CC Stats Cover Time (s): 0.001809
+CC Stats Uncover Time (s): 0.001060
+CC Stats State Hash Calls: 563
+CC Stats Column Selection Calls: 353
+CC Stats Cover Calls: 2120
+CC Stats Uncover Calls: 2120
+CC Stats DXD Vertex Sum: 6536
+CC Stats DXD Edge Sum: 19168
+CC Stats DXD BFS CPU: 0.008812
+Solutions: 454
+Max Blocks: 1
+DXD BFS Calls: 218
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: tetrominoes_4x5
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_4x7,data/benchmarks/dominoes_set/tetrominoes_4x7.txt,DXD,DXD,1,1,1,0,success,0.041498,0.044437,9157,,1,,,,,257,28,0,,2026-12-04T11:53:18,"Instance: tetrominoes_4x7
+启用DXD算法求解: tetrominoes_4x7
+rows: 257
+cols: 28
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.041498 s
+dxd cache_reads :1376
+dxd cache_hits :606
+dxd cache_hit_rate :0.440407
+[search-summary] label=dxd cache_reads=1376 cache_hits=606 cache_hit_rate=0.440407 cache_writes=770 cache_key_columns=7716 state_hash_calls=1376 choose_col_calls=770 probe_calls=0 nodes_allocated=1118 state_hash_sec=0.000192 choose_col_sec=0.000086 probe_sec=0.000000 cache_read_sec=0.000178 cache_write_sec=0.000166 node_lookup_sec=0.000128 node_insert_sec=0.000180 cover_sec=0.005288 uncover_sec=0.003270 cover_calls=4914 uncover_calls=4914
+CC Stats Complete: 1
+CC Stats Cache Hits: 606
+CC Stats Cache Queries: 1376
+CC Stats Cache Hit Rate: 0.440407
+CC Stats Cache Query Time (s): 0.000178
+CC Stats Cache Write Time (s): 0.000166
+CC Stats State Hash Time (s): 0.000192
+CC Stats Column Selection Time (s): 0.000086
+CC Stats Cover Time (s): 0.005288
+CC Stats Uncover Time (s): 0.003270
+CC Stats State Hash Calls: 1376
+CC Stats Column Selection Calls: 770
+CC Stats Cover Calls: 4914
+CC Stats Uncover Calls: 4914
+CC Stats DXD Vertex Sum: 27463
+CC Stats DXD Edge Sum: 88796
+CC Stats DXD BFS CPU: 0.034814
+Solutions: 9157
+Max Blocks: 1
+DXD BFS Calls: 483
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: tetrominoes_4x7
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_6x6,data/benchmarks/dominoes_set/tetrominoes_6x6.txt,DXD,DXD,1,1,1,0,success,1.268473,1.282597,178939,,2,,,,,381,36,0,,2026-12-04T11:53:18,"Instance: tetrominoes_6x6
+启用DXD算法求解: tetrominoes_6x6
+rows: 381
+cols: 36
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 1.268473 s
+dxd cache_reads :38720
+dxd cache_hits :17972
+dxd cache_hit_rate :0.464153
+[search-summary] label=dxd cache_reads=38720 cache_hits=17972 cache_hit_rate=0.464153 cache_writes=20748 cache_key_columns=232543 state_hash_calls=38720 choose_col_calls=20748 probe_calls=0 nodes_allocated=26412 state_hash_sec=0.006551 choose_col_sec=0.002891 probe_sec=0.000000 cache_read_sec=0.010971 cache_write_sec=0.006606 node_lookup_sec=0.006712 node_insert_sec=0.006078 cover_sec=0.169453 uncover_sec=0.100749 cover_calls=129009 uncover_calls=129009
+CC Stats Complete: 1
+CC Stats Cache Hits: 17972
+CC Stats Cache Queries: 38720
+CC Stats Cache Hit Rate: 0.464153
+CC Stats Cache Query Time (s): 0.010971
+CC Stats Cache Write Time (s): 0.006606
+CC Stats State Hash Time (s): 0.006551
+CC Stats Column Selection Time (s): 0.002891
+CC Stats Cover Time (s): 0.169453
+CC Stats Uncover Time (s): 0.100749
+CC Stats State Hash Calls: 38720
+CC Stats Column Selection Calls: 20748
+CC Stats Cover Calls: 129009
+CC Stats Uncover Calls: 129009
+CC Stats DXD Vertex Sum: 783823
+CC Stats DXD Edge Sum: 2542852
+CC Stats DXD BFS CPU: 1.052512
+Solutions: 178939
+Max Blocks: 2
+DXD BFS Calls: 11849
+DXD Multi Splits: 194
+DXD Threshold Stops: 0
+DXD算法求解结束: tetrominoes_6x6
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_6x8,data/benchmarks/dominoes_set/tetrominoes_6x8.txt,DXD,DXD,1,1,1,0,success,16.672101,16.859969,22483347,,2,,,,,553,48,0,,2026-12-04T11:53:20,"Instance: tetrominoes_6x8
+启用DXD算法求解: tetrominoes_6x8
+rows: 553
+cols: 48
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 16.672101 s
+dxd cache_reads :380049
+dxd cache_hits :167345
+dxd cache_hit_rate :0.440325
+[search-summary] label=dxd cache_reads=380049 cache_hits=167345 cache_hit_rate=0.440325 cache_writes=212704 cache_key_columns=2806375 state_hash_calls=380049 choose_col_calls=212704 probe_calls=0 nodes_allocated=238473 state_hash_sec=0.140502 choose_col_sec=0.033795 probe_sec=0.000000 cache_read_sec=0.133954 cache_write_sec=0.098125 node_lookup_sec=0.080080 node_insert_sec=0.089241 cover_sec=1.776042 uncover_sec=1.062735 cover_calls=1263550 uncover_calls=1263550
+CC Stats Complete: 1
+CC Stats Cache Hits: 167345
+CC Stats Cache Queries: 380049
+CC Stats Cache Hit Rate: 0.440325
+CC Stats Cache Query Time (s): 0.133954
+CC Stats Cache Write Time (s): 0.098125
+CC Stats State Hash Time (s): 0.140502
+CC Stats Column Selection Time (s): 0.033795
+CC Stats Cover Time (s): 1.776042
+CC Stats Uncover Time (s): 1.062735
+CC Stats State Hash Calls: 380049
+CC Stats Column Selection Calls: 212704
+CC Stats Cover Calls: 1263550
+CC Stats Uncover Calls: 1263550
+CC Stats DXD Vertex Sum: 10258381
+CC Stats DXD Edge Sum: 34253040
+CC Stats DXD BFS CPU: 14.172622
+Solutions: 22483347
+Max Blocks: 2
+DXD BFS Calls: 114754
+DXD Multi Splits: 2808
+DXD Threshold Stops: 0
+DXD算法求解结束: tetrominoes_6x8
+"
+20261204_115307,dxd-versions,old,dominoes,tetrominoes_8x8,data/benchmarks/dominoes_set/tetrominoes_8x8.txt,DXD,DXD,1,1,1,0,timeout,,1509.397434,,,,,,,,801,64,0,exit=0; tail=DXD BFS CC Time: 1357.873252 s DXD搜索超时: Time bound broken DXD算法求解结束: tetrominoes_8x8,2026-12-04T11:53:36,"Instance: tetrominoes_8x8
+启用DXD算法求解: tetrominoes_8x8
+rows: 801
+cols: 64
+设置并行线程数为: 1
+开始DXD搜索...
+CC Stats Complete: 0
+CC Stats Cache Hits: 7208637
+CC Stats Cache Queries: 18190376
+CC Stats Cache Hit Rate: 0.396289
+CC Stats Cache Query Time (s): 6.473315
+CC Stats Cache Write Time (s): 7.626633
+CC Stats State Hash Time (s): 11.098995
+CC Stats Column Selection Time (s): 1.709166
+CC Stats Cover Time (s): 79.733025
+CC Stats Uncover Time (s): 48.506289
+CC Stats State Hash Calls: 18190376
+CC Stats Column Selection Calls: 10981739
+CC Stats Cover Calls: 61197424
+CC Stats Uncover Calls: 61197424
+CC Stats DXD Vertex Sum: 584665809
+CC Stats DXD Edge Sum: 1980671332
+CC Stats DXD BFS CPU: 1357.873252
+dxd cache_reads :18190376
+dxd cache_hits :7208637
+dxd cache_hit_rate :0.396289
+[search-summary] label=dxd cache_reads=18190376 cache_hits=7208637 cache_hit_rate=0.396289 cache_writes=10981725 cache_key_columns=151815526 state_hash_calls=18190376 choose_col_calls=10981739 probe_calls=0 nodes_allocated=9987459 state_hash_sec=11.098995 choose_col_sec=1.709166 probe_sec=0.000000 cache_read_sec=6.473315 cache_write_sec=7.626633 node_lookup_sec=3.588392 node_insert_sec=8.311847 cover_sec=79.733025 uncover_sec=48.506289 cover_calls=61197424 uncover_calls=61197424
+DXD BFS CC Time: 1357.873252 s
+DXD搜索超时: Time bound broken
+DXD算法求解结束: tetrominoes_8x8
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-06,data/benchmarks/exact_cover_set/bell-06.ec,DXD,DXD,1,1,1,0,success,0.000728,0.003173,203,,1,,,,,63,6,0,,2026-12-04T12:18:46,"Instance: bell-06
+启用DXD算法求解: bell-06
+rows: 63
+cols: 6
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.000728 s
+dxd cache_reads :122
+dxd cache_hits :90
+dxd cache_hit_rate :0.737705
+[search-summary] label=dxd cache_reads=122 cache_hits=90 cache_hit_rate=0.737705 cache_writes=32 cache_key_columns=86 state_hash_calls=122 choose_col_calls=32 probe_calls=0 nodes_allocated=153 state_hash_sec=0.000006 choose_col_sec=0.000002 probe_sec=0.000000 cache_read_sec=0.000012 cache_write_sec=0.000005 node_lookup_sec=0.000008 node_insert_sec=0.000022 cover_sec=0.000133 uncover_sec=0.000074 cover_calls=254 uncover_calls=254
+CC Stats Complete: 1
+CC Stats Cache Hits: 90
+CC Stats Cache Queries: 122
+CC Stats Cache Hit Rate: 0.737705
+CC Stats Cache Query Time (s): 0.000012
+CC Stats Cache Write Time (s): 0.000005
+CC Stats State Hash Time (s): 0.000006
+CC Stats Column Selection Time (s): 0.000002
+CC Stats Cover Time (s): 0.000133
+CC Stats Uncover Time (s): 0.000074
+CC Stats State Hash Calls: 122
+CC Stats Column Selection Calls: 32
+CC Stats Cover Calls: 254
+CC Stats Uncover Calls: 254
+CC Stats DXD Vertex Sum: 360
+CC Stats DXD Edge Sum: 597
+CC Stats DXD BFS CPU: 0.000445
+Solutions: 203
+Max Blocks: 1
+DXD BFS Calls: 32
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-06
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-07,data/benchmarks/exact_cover_set/bell-07.ec,DXD,DXD,1,1,1,0,success,0.002573,0.004985,877,,1,,,,,127,7,0,,2026-12-04T12:18:46,"Instance: bell-07
+启用DXD算法求解: bell-07
+rows: 127
+cols: 7
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.002573 s
+dxd cache_reads :365
+dxd cache_hits :301
+dxd cache_hit_rate :0.824658
+[search-summary] label=dxd cache_reads=365 cache_hits=301 cache_hit_rate=0.824658 cache_writes=64 cache_key_columns=199 state_hash_calls=365 choose_col_calls=64 probe_calls=0 nodes_allocated=428 state_hash_sec=0.000017 choose_col_sec=0.000004 probe_sec=0.000000 cache_read_sec=0.000035 cache_write_sec=0.000012 node_lookup_sec=0.000026 node_insert_sec=0.000054 cover_sec=0.000635 uncover_sec=0.000359 cover_calls=803 uncover_calls=803
+CC Stats Complete: 1
+CC Stats Cache Hits: 301
+CC Stats Cache Queries: 365
+CC Stats Cache Hit Rate: 0.824658
+CC Stats Cache Query Time (s): 0.000035
+CC Stats Cache Write Time (s): 0.000012
+CC Stats State Hash Time (s): 0.000017
+CC Stats Column Selection Time (s): 0.000004
+CC Stats Cover Time (s): 0.000635
+CC Stats Uncover Time (s): 0.000359
+CC Stats State Hash Calls: 365
+CC Stats Column Selection Calls: 64
+CC Stats Cover Calls: 803
+CC Stats Uncover Calls: 803
+CC Stats DXD Vertex Sum: 991
+CC Stats DXD Edge Sum: 1906
+CC Stats DXD BFS CPU: 0.001649
+Solutions: 877
+Max Blocks: 1
+DXD BFS Calls: 64
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-07
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-08,data/benchmarks/exact_cover_set/bell-08.ec,DXD,DXD,1,1,1,0,success,0.009963,0.012681,4140,,1,,,,,255,8,0,,2026-12-04T12:18:46,"Instance: bell-08
+启用DXD算法求解: bell-08
+rows: 255
+cols: 8
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.009963 s
+dxd cache_reads :1094
+dxd cache_hits :966
+dxd cache_hit_rate :0.882998
+[search-summary] label=dxd cache_reads=1094 cache_hits=966 cache_hit_rate=0.882998 cache_writes=128 cache_key_columns=456 state_hash_calls=1094 choose_col_calls=128 probe_calls=0 nodes_allocated=1221 state_hash_sec=0.000055 choose_col_sec=0.000009 probe_sec=0.000000 cache_read_sec=0.000102 cache_write_sec=0.000025 node_lookup_sec=0.000092 node_insert_sec=0.000183 cover_sec=0.003192 uncover_sec=0.001863 cover_calls=2581 uncover_calls=2581
+CC Stats Complete: 1
+CC Stats Cache Hits: 966
+CC Stats Cache Queries: 1094
+CC Stats Cache Hit Rate: 0.882998
+CC Stats Cache Query Time (s): 0.000102
+CC Stats Cache Write Time (s): 0.000025
+CC Stats State Hash Time (s): 0.000055
+CC Stats Column Selection Time (s): 0.000009
+CC Stats Cover Time (s): 0.003192
+CC Stats Uncover Time (s): 0.001863
+CC Stats State Hash Calls: 1094
+CC Stats Column Selection Calls: 128
+CC Stats Cover Calls: 2581
+CC Stats Uncover Calls: 2581
+CC Stats DXD Vertex Sum: 2770
+CC Stats DXD Edge Sum: 6127
+CC Stats DXD BFS CPU: 0.006222
+Solutions: 4140
+Max Blocks: 1
+DXD BFS Calls: 128
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-08
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-09,data/benchmarks/exact_cover_set/bell-09.ec,DXD,DXD,1,1,1,0,success,0.041008,0.044520,21147,,1,,,,,511,9,0,,2026-12-04T12:18:46,"Instance: bell-09
+启用DXD算法求解: bell-09
+rows: 511
+cols: 9
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.041008 s
+dxd cache_reads :3281
+dxd cache_hits :3025
+dxd cache_hit_rate :0.921975
+[search-summary] label=dxd cache_reads=3281 cache_hits=3025 cache_hit_rate=0.921975 cache_writes=256 cache_key_columns=1033 state_hash_calls=3281 choose_col_calls=256 probe_calls=0 nodes_allocated=3536 state_hash_sec=0.000170 choose_col_sec=0.000018 probe_sec=0.000000 cache_read_sec=0.000341 cache_write_sec=0.000052 node_lookup_sec=0.000403 node_insert_sec=0.000534 cover_sec=0.015868 uncover_sec=0.009331 cover_calls=8388 uncover_calls=8388
+CC Stats Complete: 1
+CC Stats Cache Hits: 3025
+CC Stats Cache Queries: 3281
+CC Stats Cache Hit Rate: 0.921975
+CC Stats Cache Query Time (s): 0.000341
+CC Stats Cache Write Time (s): 0.000052
+CC Stats State Hash Time (s): 0.000170
+CC Stats Column Selection Time (s): 0.000018
+CC Stats Cover Time (s): 0.015868
+CC Stats Uncover Time (s): 0.009331
+CC Stats State Hash Calls: 3281
+CC Stats Column Selection Calls: 256
+CC Stats Cover Calls: 8388
+CC Stats Uncover Calls: 8388
+CC Stats DXD Vertex Sum: 7849
+CC Stats DXD Edge Sum: 19800
+CC Stats DXD BFS CPU: 0.025229
+Solutions: 21147
+Max Blocks: 1
+DXD BFS Calls: 256
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-09
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-10,data/benchmarks/exact_cover_set/bell-10.ec,DXD,DXD,1,1,1,0,success,0.183765,0.189265,115975,,1,,,,,1023,10,0,,2026-12-04T12:18:46,"Instance: bell-10
+启用DXD算法求解: bell-10
+rows: 1023
+cols: 10
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.183765 s
+dxd cache_reads :9842
+dxd cache_hits :9330
+dxd cache_hit_rate :0.947978
+[search-summary] label=dxd cache_reads=9842 cache_hits=9330 cache_hit_rate=0.947978 cache_writes=512 cache_key_columns=2314 state_hash_calls=9842 choose_col_calls=512 probe_calls=0 nodes_allocated=10353 state_hash_sec=0.000562 choose_col_sec=0.000045 probe_sec=0.000000 cache_read_sec=0.001316 cache_write_sec=0.000148 node_lookup_sec=0.002019 node_insert_sec=0.002124 cover_sec=0.080056 uncover_sec=0.048126 cover_calls=27420 uncover_calls=27420
+CC Stats Complete: 1
+CC Stats Cache Hits: 9330
+CC Stats Cache Queries: 9842
+CC Stats Cache Hit Rate: 0.947978
+CC Stats Cache Query Time (s): 0.001316
+CC Stats Cache Write Time (s): 0.000148
+CC Stats State Hash Time (s): 0.000562
+CC Stats Column Selection Time (s): 0.000045
+CC Stats Cover Time (s): 0.080056
+CC Stats Uncover Time (s): 0.048126
+CC Stats State Hash Calls: 9842
+CC Stats Column Selection Calls: 512
+CC Stats Cover Calls: 27420
+CC Stats Uncover Calls: 27420
+CC Stats DXD Vertex Sum: 22508
+CC Stats DXD Edge Sum: 64169
+CC Stats DXD BFS CPU: 0.110470
+Solutions: 115975
+Max Blocks: 1
+DXD BFS Calls: 512
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-10
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-11,data/benchmarks/exact_cover_set/bell-11.ec,DXD,DXD,1,1,1,0,success,0.868682,0.879125,678570,,1,,,,,2047,11,0,,2026-12-04T12:18:46,"Instance: bell-11
+启用DXD算法求解: bell-11
+rows: 2047
+cols: 11
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.868682 s
+dxd cache_reads :29525
+dxd cache_hits :28501
+dxd cache_hit_rate :0.965318
+[search-summary] label=dxd cache_reads=29525 cache_hits=28501 cache_hit_rate=0.965318 cache_writes=1024 cache_key_columns=5131 state_hash_calls=29525 choose_col_calls=1024 probe_calls=0 nodes_allocated=30548 state_hash_sec=0.001981 choose_col_sec=0.000106 probe_sec=0.000000 cache_read_sec=0.005568 cache_write_sec=0.000352 node_lookup_sec=0.007206 node_insert_sec=0.006041 cover_sec=0.411441 uncover_sec=0.250428 cover_calls=89797 uncover_calls=89797
+CC Stats Complete: 1
+CC Stats Cache Hits: 28501
+CC Stats Cache Queries: 29525
+CC Stats Cache Hit Rate: 0.965318
+CC Stats Cache Query Time (s): 0.005568
+CC Stats Cache Write Time (s): 0.000352
+CC Stats State Hash Time (s): 0.001981
+CC Stats Column Selection Time (s): 0.000106
+CC Stats Cover Time (s): 0.411441
+CC Stats Uncover Time (s): 0.250428
+CC Stats State Hash Calls: 29525
+CC Stats Column Selection Calls: 1024
+CC Stats Cover Calls: 89797
+CC Stats Uncover Calls: 89797
+CC Stats DXD Vertex Sum: 65203
+CC Stats DXD Edge Sum: 208094
+CC Stats DXD BFS CPU: 0.516437
+Solutions: 678570
+Max Blocks: 1
+DXD BFS Calls: 1024
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-11
+"
+20261204_115307,dxd-versions,old,exact_cover,bell-12,data/benchmarks/exact_cover_set/bell-12.ec,DXD,DXD,1,1,1,0,success,4.400587,4.425750,4213597,,1,,,,,4095,12,0,,2026-12-04T12:18:47,"Instance: bell-12
+启用DXD算法求解: bell-12
+rows: 4095
+cols: 12
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 4.400587 s
+dxd cache_reads :88574
+dxd cache_hits :86526
+dxd cache_hit_rate :0.976878
+[search-summary] label=dxd cache_reads=88574 cache_hits=86526 cache_hit_rate=0.976878 cache_writes=2048 cache_key_columns=11276 state_hash_calls=88574 choose_col_calls=2048 probe_calls=0 nodes_allocated=90621 state_hash_sec=0.006300 choose_col_sec=0.000257 probe_sec=0.000000 cache_read_sec=0.024913 cache_write_sec=0.000863 node_lookup_sec=0.025511 node_insert_sec=0.025246 cover_sec=2.139258 uncover_sec=1.407472 cover_calls=293795 uncover_calls=293795
+CC Stats Complete: 1
+CC Stats Cache Hits: 86526
+CC Stats Cache Queries: 88574
+CC Stats Cache Hit Rate: 0.976878
+CC Stats Cache Query Time (s): 0.024913
+CC Stats Cache Write Time (s): 0.000863
+CC Stats State Hash Time (s): 0.006300
+CC Stats Column Selection Time (s): 0.000257
+CC Stats Cover Time (s): 2.139258
+CC Stats Uncover Time (s): 1.407472
+CC Stats State Hash Calls: 88574
+CC Stats Column Selection Calls: 2048
+CC Stats Cover Calls: 293795
+CC Stats Uncover Calls: 293795
+CC Stats DXD Vertex Sum: 190470
+CC Stats DXD Edge Sum: 674115
+CC Stats DXD BFS CPU: 2.528237
+Solutions: 4213597
+Max Blocks: 1
+DXD BFS Calls: 2048
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: bell-12
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-09,data/benchmarks/exact_cover_set/doublefact-09.ec,DXD,DXD,1,1,1,0,success,0.001551,0.003984,945,,1,,,,,45,10,0,,2026-12-04T12:18:51,"Instance: doublefact-09
+启用DXD算法求解: doublefact-09
+rows: 45
+cols: 10
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.001551 s
+dxd cache_reads :318
+dxd cache_hits :230
+dxd cache_hit_rate :0.723270
+[search-summary] label=dxd cache_reads=318 cache_hits=230 cache_hit_rate=0.723270 cache_writes=88 cache_key_columns=420 state_hash_calls=318 choose_col_calls=88 probe_calls=0 nodes_allocated=332 state_hash_sec=0.000018 choose_col_sec=0.000005 probe_sec=0.000000 cache_read_sec=0.000025 cache_write_sec=0.000018 node_lookup_sec=0.000019 node_insert_sec=0.000048 cover_sec=0.000142 uncover_sec=0.000089 cover_calls=420 uncover_calls=420
+CC Stats Complete: 1
+CC Stats Cache Hits: 230
+CC Stats Cache Queries: 318
+CC Stats Cache Hit Rate: 0.723270
+CC Stats Cache Query Time (s): 0.000025
+CC Stats Cache Write Time (s): 0.000018
+CC Stats State Hash Time (s): 0.000018
+CC Stats Column Selection Time (s): 0.000005
+CC Stats Cover Time (s): 0.000142
+CC Stats Uncover Time (s): 0.000089
+CC Stats State Hash Calls: 318
+CC Stats Column Selection Calls: 88
+CC Stats Cover Calls: 420
+CC Stats Uncover Calls: 420
+CC Stats DXD Vertex Sum: 1362
+CC Stats DXD Edge Sum: 1884
+CC Stats DXD BFS CPU: 0.001030
+Solutions: 945
+Max Blocks: 1
+DXD BFS Calls: 88
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-09
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-11,data/benchmarks/exact_cover_set/doublefact-11.ec,DXD,DXD,1,1,1,0,success,0.005235,0.007686,10395,,1,,,,,66,12,0,,2026-12-04T12:18:51,"Instance: doublefact-11
+启用DXD算法求解: doublefact-11
+rows: 66
+cols: 12
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.005235 s
+dxd cache_reads :1056
+dxd cache_hits :824
+dxd cache_hit_rate :0.780303
+[search-summary] label=dxd cache_reads=1056 cache_hits=824 cache_hit_rate=0.780303 cache_writes=232 cache_key_columns=1308 state_hash_calls=1056 choose_col_calls=232 probe_calls=0 nodes_allocated=1076 state_hash_sec=0.000061 choose_col_sec=0.000015 probe_sec=0.000000 cache_read_sec=0.000092 cache_write_sec=0.000040 node_lookup_sec=0.000071 node_insert_sec=0.000137 cover_sec=0.000537 uncover_sec=0.000317 cover_calls=1308 uncover_calls=1308
+CC Stats Complete: 1
+CC Stats Cache Hits: 824
+CC Stats Cache Queries: 1056
+CC Stats Cache Hit Rate: 0.780303
+CC Stats Cache Query Time (s): 0.000092
+CC Stats Cache Write Time (s): 0.000040
+CC Stats State Hash Time (s): 0.000061
+CC Stats Column Selection Time (s): 0.000015
+CC Stats Cover Time (s): 0.000537
+CC Stats Uncover Time (s): 0.000317
+CC Stats State Hash Calls: 1056
+CC Stats Column Selection Calls: 232
+CC Stats Cover Calls: 1308
+CC Stats Uncover Calls: 1308
+CC Stats DXD Vertex Sum: 4830
+CC Stats DXD Edge Sum: 7044
+CC Stats DXD BFS CPU: 0.003614
+Solutions: 10395
+Max Blocks: 1
+DXD BFS Calls: 232
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-11
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-13,data/benchmarks/exact_cover_set/doublefact-13.ec,DXD,DXD,1,1,1,0,success,0.018267,0.021035,135135,,1,,,,,91,14,0,,2026-12-04T12:18:51,"Instance: doublefact-13
+启用DXD算法求解: doublefact-13
+rows: 91
+cols: 14
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.018267 s
+dxd cache_reads :3334
+dxd cache_hits :2725
+dxd cache_hit_rate :0.817337
+[search-summary] label=dxd cache_reads=3334 cache_hits=2725 cache_hit_rate=0.817337 cache_writes=609 cache_key_columns=3970 state_hash_calls=3334 choose_col_calls=609 probe_calls=0 nodes_allocated=3361 state_hash_sec=0.000212 choose_col_sec=0.000039 probe_sec=0.000000 cache_read_sec=0.000317 cache_write_sec=0.000144 node_lookup_sec=0.000314 node_insert_sec=0.000483 cover_sec=0.002034 uncover_sec=0.001195 cover_calls=3970 uncover_calls=3970
+CC Stats Complete: 1
+CC Stats Cache Hits: 2725
+CC Stats Cache Queries: 3334
+CC Stats Cache Hit Rate: 0.817337
+CC Stats Cache Query Time (s): 0.000317
+CC Stats Cache Write Time (s): 0.000144
+CC Stats State Hash Time (s): 0.000212
+CC Stats Column Selection Time (s): 0.000039
+CC Stats Cover Time (s): 0.002034
+CC Stats Uncover Time (s): 0.001195
+CC Stats State Hash Calls: 3334
+CC Stats Column Selection Calls: 609
+CC Stats Cover Calls: 3970
+CC Stats Uncover Calls: 3970
+CC Stats DXD Vertex Sum: 16443
+CC Stats DXD Edge Sum: 24946
+CC Stats DXD BFS CPU: 0.012644
+Solutions: 135135
+Max Blocks: 1
+DXD BFS Calls: 609
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-13
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-15,data/benchmarks/exact_cover_set/doublefact-15.ec,DXD,DXD,1,1,1,0,success,0.068003,0.071681,2027025,,1,,,,,120,16,0,,2026-12-04T12:18:51,"Instance: doublefact-15
+启用DXD算法求解: doublefact-15
+rows: 120
+cols: 16
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.068003 s
+dxd cache_reads :10191
+dxd cache_hits :8595
+dxd cache_hit_rate :0.843391
+[search-summary] label=dxd cache_reads=10191 cache_hits=8595 cache_hit_rate=0.843391 cache_writes=1596 cache_key_columns=11822 state_hash_calls=10191 choose_col_calls=1596 probe_calls=0 nodes_allocated=10226 state_hash_sec=0.000774 choose_col_sec=0.000123 probe_sec=0.000000 cache_read_sec=0.001273 cache_write_sec=0.000347 node_lookup_sec=0.001659 node_insert_sec=0.001365 cover_sec=0.007556 uncover_sec=0.004484 cover_calls=11822 uncover_calls=11822
+CC Stats Complete: 1
+CC Stats Cache Hits: 8595
+CC Stats Cache Queries: 10191
+CC Stats Cache Hit Rate: 0.843391
+CC Stats Cache Query Time (s): 0.001273
+CC Stats Cache Write Time (s): 0.000347
+CC Stats State Hash Time (s): 0.000774
+CC Stats Column Selection Time (s): 0.000123
+CC Stats Cover Time (s): 0.007556
+CC Stats Uncover Time (s): 0.004484
+CC Stats State Hash Calls: 10191
+CC Stats Column Selection Calls: 1596
+CC Stats Cover Calls: 11822
+CC Stats Uncover Calls: 11822
+CC Stats DXD Vertex Sum: 54269
+CC Stats DXD Edge Sum: 84894
+CC Stats DXD BFS CPU: 0.048972
+Solutions: 2027025
+Max Blocks: 1
+DXD BFS Calls: 1596
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-15
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-17,data/benchmarks/exact_cover_set/doublefact-17.ec,DXD,DXD,1,1,1,0,success,0.223029,0.230086,34459425,,1,,,,,153,18,0,,2026-12-04T12:18:51,"Instance: doublefact-17
+启用DXD算法求解: doublefact-17
+rows: 153
+cols: 18
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.223029 s
+dxd cache_reads :30466
+dxd cache_hits :26286
+dxd cache_hit_rate :0.862798
+[search-summary] label=dxd cache_reads=30466 cache_hits=26286 cache_hit_rate=0.862798 cache_writes=4180 cache_key_columns=34690 state_hash_calls=30466 choose_col_calls=4180 probe_calls=0 nodes_allocated=30510 state_hash_sec=0.002519 choose_col_sec=0.000357 probe_sec=0.000000 cache_read_sec=0.005075 cache_write_sec=0.000950 node_lookup_sec=0.006428 node_insert_sec=0.005330 cover_sec=0.025353 uncover_sec=0.014973 cover_calls=34690 uncover_calls=34690
+CC Stats Complete: 1
+CC Stats Cache Hits: 26286
+CC Stats Cache Queries: 30466
+CC Stats Cache Hit Rate: 0.862798
+CC Stats Cache Query Time (s): 0.005075
+CC Stats Cache Write Time (s): 0.000950
+CC Stats State Hash Time (s): 0.002519
+CC Stats Column Selection Time (s): 0.000357
+CC Stats Cover Time (s): 0.025353
+CC Stats Uncover Time (s): 0.014973
+CC Stats State Hash Calls: 30466
+CC Stats Column Selection Calls: 4180
+CC Stats Cover Calls: 34690
+CC Stats Uncover Calls: 34690
+CC Stats DXD Vertex Sum: 174799
+CC Stats DXD Edge Sum: 280218
+CC Stats DXD BFS CPU: 0.160238
+Solutions: 34459425
+Max Blocks: 1
+DXD BFS Calls: 4180
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-17
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-19,data/benchmarks/exact_cover_set/doublefact-19.ec,DXD,DXD,1,1,1,0,success,0.719432,0.748162,654729075,,1,,,,,190,20,0,,2026-12-04T12:18:52,"Instance: doublefact-19
+启用DXD算法求解: doublefact-19
+rows: 190
+cols: 20
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.719432 s
+dxd cache_reads :89611
+dxd cache_hits :78666
+dxd cache_hit_rate :0.877861
+[search-summary] label=dxd cache_reads=89611 cache_hits=78666 cache_hit_rate=0.877861 cache_writes=10945 cache_key_columns=100610 state_hash_calls=89611 choose_col_calls=10945 probe_calls=0 nodes_allocated=89665 state_hash_sec=0.008416 choose_col_sec=0.001040 probe_sec=0.000000 cache_read_sec=0.019202 cache_write_sec=0.003784 node_lookup_sec=0.023154 node_insert_sec=0.022329 cover_sec=0.083764 uncover_sec=0.049272 cover_calls=100610 uncover_calls=100610
+CC Stats Complete: 1
+CC Stats Cache Hits: 78666
+CC Stats Cache Queries: 89611
+CC Stats Cache Hit Rate: 0.877861
+CC Stats Cache Query Time (s): 0.019202
+CC Stats Cache Write Time (s): 0.003784
+CC Stats State Hash Time (s): 0.008416
+CC Stats Column Selection Time (s): 0.001040
+CC Stats Cover Time (s): 0.083764
+CC Stats Uncover Time (s): 0.049272
+CC Stats State Hash Calls: 89611
+CC Stats Column Selection Calls: 10945
+CC Stats Cover Calls: 100610
+CC Stats Uncover Calls: 100610
+CC Stats DXD Vertex Sum: 552051
+CC Stats DXD Edge Sum: 902882
+CC Stats DXD BFS CPU: 0.510810
+Solutions: 654729075
+Max Blocks: 1
+DXD BFS Calls: 10945
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-19
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-21,data/benchmarks/exact_cover_set/doublefact-21.ec,DXD,DXD,1,1,1,0,success,2.272681,2.357548,13749310575,,1,,,,,231,22,0,,2026-12-04T12:18:52,"Instance: doublefact-21
+启用DXD算法求解: doublefact-21
+rows: 231
+cols: 22
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 2.272681 s
+dxd cache_reads :260311
+dxd cache_hits :231655
+dxd cache_hit_rate :0.889916
+[search-summary] label=dxd cache_reads=260311 cache_hits=231655 cache_hit_rate=0.889916 cache_writes=28656 cache_key_columns=289032 state_hash_calls=260311 choose_col_calls=28656 probe_calls=0 nodes_allocated=260376 state_hash_sec=0.028358 choose_col_sec=0.002966 probe_sec=0.000000 cache_read_sec=0.068182 cache_write_sec=0.009992 node_lookup_sec=0.076081 node_insert_sec=0.057233 cover_sec=0.274317 uncover_sec=0.159910 cover_calls=289032 uncover_calls=289032
+CC Stats Complete: 1
+CC Stats Cache Hits: 231655
+CC Stats Cache Queries: 260311
+CC Stats Cache Hit Rate: 0.889916
+CC Stats Cache Query Time (s): 0.068182
+CC Stats Cache Write Time (s): 0.009992
+CC Stats State Hash Time (s): 0.028358
+CC Stats Column Selection Time (s): 0.002966
+CC Stats Cover Time (s): 0.274317
+CC Stats Uncover Time (s): 0.159910
+CC Stats State Hash Calls: 260311
+CC Stats Column Selection Calls: 28656
+CC Stats Cover Calls: 289032
+CC Stats Uncover Calls: 289032
+CC Stats DXD Vertex Sum: 1715412
+CC Stats DXD Edge Sum: 2852760
+CC Stats DXD BFS CPU: 1.624847
+Solutions: 13749310575
+Max Blocks: 1
+DXD BFS Calls: 28656
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-21
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-23,data/benchmarks/exact_cover_set/doublefact-23.ec,DXD,DXD,1,1,1,0,success,7.114266,7.372127,316234143225,,1,,,,,276,24,0,,2026-12-04T12:18:55,"Instance: doublefact-23
+启用DXD算法求解: doublefact-23
+rows: 276
+cols: 24
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 7.114266 s
+dxd cache_reads :748699
+dxd cache_hits :673675
+dxd cache_hit_rate :0.899794
+[search-summary] label=dxd cache_reads=748699 cache_hits=673675 cache_hit_rate=0.899794 cache_writes=75024 cache_key_columns=823800 state_hash_calls=748699 choose_col_calls=75024 probe_calls=0 nodes_allocated=748776 state_hash_sec=0.096589 choose_col_sec=0.008514 probe_sec=0.000000 cache_read_sec=0.226882 cache_write_sec=0.027376 node_lookup_sec=0.256966 node_insert_sec=0.227954 cover_sec=0.871087 uncover_sec=0.508582 cover_calls=823800 uncover_calls=823800
+CC Stats Complete: 1
+CC Stats Cache Hits: 673675
+CC Stats Cache Queries: 748699
+CC Stats Cache Hit Rate: 0.899794
+CC Stats Cache Query Time (s): 0.226882
+CC Stats Cache Write Time (s): 0.027376
+CC Stats State Hash Time (s): 0.096589
+CC Stats Column Selection Time (s): 0.008514
+CC Stats Cover Time (s): 0.871087
+CC Stats Uncover Time (s): 0.508582
+CC Stats State Hash Calls: 748699
+CC Stats Column Selection Calls: 75024
+CC Stats Cover Calls: 823800
+CC Stats Uncover Calls: 823800
+CC Stats DXD Vertex Sum: 5258220
+CC Stats DXD Edge Sum: 8868840
+CC Stats DXD BFS CPU: 5.039172
+Solutions: 316234143225
+Max Blocks: 1
+DXD BFS Calls: 75024
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-23
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-25,data/benchmarks/exact_cover_set/doublefact-25.ec,DXD,DXD,1,1,1,0,success,22.068781,22.982823,7.905e+12,,1,,,,,325,26,0,,2026-12-04T12:19:02,"Instance: doublefact-25
+启用DXD算法求解: doublefact-25
+rows: 325
+cols: 26
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 22.068781 s
+dxd cache_reads :2135911
+dxd cache_hits :1939494
+dxd cache_hit_rate :0.908041
+[search-summary] label=dxd cache_reads=2135911 cache_hits=1939494 cache_hit_rate=0.908041 cache_writes=196417 cache_key_columns=2332418 state_hash_calls=2135911 choose_col_calls=196417 probe_calls=0 nodes_allocated=2136001 state_hash_sec=0.330053 choose_col_sec=0.024133 probe_sec=0.000000 cache_read_sec=0.729284 cache_write_sec=0.095102 node_lookup_sec=0.817926 node_insert_sec=0.555641 cover_sec=2.755339 uncover_sec=1.599257 cover_calls=2332418 uncover_calls=2332418
+CC Stats Complete: 1
+CC Stats Cache Hits: 1939494
+CC Stats Cache Queries: 2135911
+CC Stats Cache Hit Rate: 0.908041
+CC Stats Cache Query Time (s): 0.729284
+CC Stats Cache Write Time (s): 0.095102
+CC Stats State Hash Time (s): 0.330053
+CC Stats Column Selection Time (s): 0.024133
+CC Stats Cover Time (s): 2.755339
+CC Stats Uncover Time (s): 1.599257
+CC Stats State Hash Calls: 2135911
+CC Stats Column Selection Calls: 196417
+CC Stats Cover Calls: 2332418
+CC Stats Uncover Calls: 2332418
+CC Stats DXD Vertex Sum: 15931923
+CC Stats DXD Edge Sum: 27199010
+CC Stats DXD BFS CPU: 15.792227
+Solutions (scientific): 7.905e+12
+Max Blocks: 1
+DXD BFS Calls: 196417
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-25
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-27,data/benchmarks/exact_cover_set/doublefact-27.ec,DXD,DXD,1,1,1,0,success,72.039306,75.140636,2.134e+14,,1,,,,,378,28,0,,2026-12-04T12:19:25,"Instance: doublefact-27
+启用DXD算法求解: doublefact-27
+rows: 378
+cols: 28
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 72.039306 s
+dxd cache_reads :6051958
+dxd cache_hits :5537730
+dxd cache_hit_rate :0.915031
+[search-summary] label=dxd cache_reads=6051958 cache_hits=5537730 cache_hit_rate=0.915031 cache_writes=514228 cache_key_columns=6566290 state_hash_calls=6051958 choose_col_calls=514228 probe_calls=0 nodes_allocated=6052062 state_hash_sec=1.082392 choose_col_sec=0.066150 probe_sec=0.000000 cache_read_sec=2.272510 cache_write_sec=0.254326 node_lookup_sec=2.637815 node_insert_sec=2.326959 cover_sec=8.543948 uncover_sec=4.929630 cover_calls=6566290 uncover_calls=6566290
+CC Stats Complete: 1
+CC Stats Cache Hits: 5537730
+CC Stats Cache Queries: 6051958
+CC Stats Cache Hit Rate: 0.915031
+CC Stats Cache Query Time (s): 2.272510
+CC Stats Cache Write Time (s): 0.254326
+CC Stats State Hash Time (s): 1.082392
+CC Stats Column Selection Time (s): 0.066150
+CC Stats Cover Time (s): 8.543948
+CC Stats Uncover Time (s): 4.929630
+CC Stats State Hash Calls: 6051958
+CC Stats Column Selection Calls: 514228
+CC Stats Cover Calls: 6566290
+CC Stats Uncover Calls: 6566290
+CC Stats DXD Vertex Sum: 47791639
+CC Stats DXD Edge Sum: 82450698
+CC Stats DXD BFS CPU: 52.095272
+Solutions (scientific): 2.134e+14
+Max Blocks: 1
+DXD BFS Calls: 514228
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-27
+"
+20261204_115307,dxd-versions,old,exact_cover,doublefact-29,data/benchmarks/exact_cover_set/doublefact-29.ec,DXD,DXD,1,1,1,0,success,238.894670,247.525671,6.190e+15,,1,,,,,435,30,0,,2026-12-04T12:20:40,"Instance: doublefact-29
+启用DXD算法求解: doublefact-29
+rows: 435
+cols: 30
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 238.894670 s
+dxd cache_reads :17048523
+dxd cache_hits :15702255
+dxd cache_hit_rate :0.921033
+[search-summary] label=dxd cache_reads=17048523 cache_hits=15702255 cache_hit_rate=0.921033 cache_writes=1346268 cache_key_columns=18394910 state_hash_calls=17048523 choose_col_calls=1346268 probe_calls=0 nodes_allocated=17048642 state_hash_sec=3.433919 choose_col_sec=0.196315 probe_sec=0.000000 cache_read_sec=7.043580 cache_write_sec=0.659507 node_lookup_sec=7.771267 node_insert_sec=5.883837 cover_sec=26.520348 uncover_sec=15.075153 cover_calls=18394910 uncover_calls=18394910
+CC Stats Complete: 1
+CC Stats Cache Hits: 15702255
+CC Stats Cache Queries: 17048523
+CC Stats Cache Hit Rate: 0.921033
+CC Stats Cache Query Time (s): 7.043580
+CC Stats Cache Write Time (s): 0.659507
+CC Stats State Hash Time (s): 3.433919
+CC Stats Column Selection Time (s): 0.196315
+CC Stats Cover Time (s): 26.520348
+CC Stats Uncover Time (s): 15.075153
+CC Stats State Hash Calls: 17048523
+CC Stats Column Selection Calls: 1346268
+CC Stats Cover Calls: 18394910
+CC Stats Uncover Calls: 18394910
+CC Stats DXD Vertex Sum: 142118261
+CC Stats DXD Edge Sum: 247446702
+CC Stats DXD BFS CPU: 179.384264
+Solutions (scientific): 6.190e+15
+Max Blocks: 1
+DXD BFS Calls: 1346268
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+DXD算法求解结束: doublefact-29
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0003,data/benchmarks/exact_cover_set/kts15-ptpt-0003.ec,DXD,DXD,1,1,1,0,success,0.261296,0.264876,8,,5,,,,,390,132,0,,2026-12-04T12:24:48,"Instance: kts15-ptpt-0003
+启用DXD算法求解: kts15-ptpt-0003
+rows: 390
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.261296 s
+dxd cache_reads :1347
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1347 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1347 cache_key_columns=118302 state_hash_calls=1347 choose_col_calls=1347 probe_calls=0 nodes_allocated=167 state_hash_sec=0.001528 choose_col_sec=0.001120 probe_sec=0.000000 cache_read_sec=0.000192 cache_write_sec=0.000693 node_lookup_sec=0.000011 node_insert_sec=0.000023 cover_sec=0.007419 uncover_sec=0.005283 cover_calls=7669 uncover_calls=7669
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1347
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000192
+CC Stats Cache Write Time (s): 0.000693
+CC Stats State Hash Time (s): 0.001528
+CC Stats Column Selection Time (s): 0.001120
+CC Stats Cover Time (s): 0.007419
+CC Stats Uncover Time (s): 0.005283
+CC Stats State Hash Calls: 1347
+CC Stats Column Selection Calls: 1347
+CC Stats Cover Calls: 7669
+CC Stats Uncover Calls: 7669
+CC Stats DXD Vertex Sum: 207405
+CC Stats DXD Edge Sum: 716166
+CC Stats DXD BFS CPU: 0.247089
+Solutions: 8
+Max Blocks: 5
+DXD BFS Calls: 995
+DXD Multi Splits: 16
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0003
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0004,data/benchmarks/exact_cover_set/kts15-ptpt-0004.ec,DXD,DXD,1,1,1,0,success,0.419198,0.422786,1,,4,,,,,392,132,0,,2026-12-04T12:24:48,"Instance: kts15-ptpt-0004
+启用DXD算法求解: kts15-ptpt-0004
+rows: 392
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.419198 s
+dxd cache_reads :1979
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1979 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1979 cache_key_columns=183888 state_hash_calls=1979 choose_col_calls=1979 probe_calls=0 nodes_allocated=23 state_hash_sec=0.002457 choose_col_sec=0.001740 probe_sec=0.000000 cache_read_sec=0.000331 cache_write_sec=0.001153 node_lookup_sec=0.000001 node_insert_sec=0.000004 cover_sec=0.011604 uncover_sec=0.008190 cover_calls=11321 uncover_calls=11321
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1979
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000331
+CC Stats Cache Write Time (s): 0.001153
+CC Stats State Hash Time (s): 0.002457
+CC Stats Column Selection Time (s): 0.001740
+CC Stats Cover Time (s): 0.011604
+CC Stats Uncover Time (s): 0.008190
+CC Stats State Hash Calls: 1979
+CC Stats Column Selection Calls: 1979
+CC Stats Cover Calls: 11321
+CC Stats Uncover Calls: 11321
+CC Stats DXD Vertex Sum: 329440
+CC Stats DXD Edge Sum: 1154184
+CC Stats DXD BFS CPU: 0.397090
+Solutions: 1
+Max Blocks: 4
+DXD BFS Calls: 1432
+DXD Multi Splits: 1
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0004
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0006,data/benchmarks/exact_cover_set/kts15-ptpt-0006.ec,DXD,DXD,1,1,1,0,success,0.358414,0.361960,8,,6,,,,,388,132,0,,2026-12-04T12:24:48,"Instance: kts15-ptpt-0006
+启用DXD算法求解: kts15-ptpt-0006
+rows: 388
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.358414 s
+dxd cache_reads :1808
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1808 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1808 cache_key_columns=158328 state_hash_calls=1808 choose_col_calls=1808 probe_calls=0 nodes_allocated=190 state_hash_sec=0.002152 choose_col_sec=0.001512 probe_sec=0.000000 cache_read_sec=0.000293 cache_write_sec=0.000919 node_lookup_sec=0.000015 node_insert_sec=0.000025 cover_sec=0.009869 uncover_sec=0.006817 cover_calls=10353 uncover_calls=10353
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1808
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000293
+CC Stats Cache Write Time (s): 0.000919
+CC Stats State Hash Time (s): 0.002152
+CC Stats Column Selection Time (s): 0.001512
+CC Stats Cover Time (s): 0.009869
+CC Stats Uncover Time (s): 0.006817
+CC Stats State Hash Calls: 1808
+CC Stats Column Selection Calls: 1808
+CC Stats Cover Calls: 10353
+CC Stats Uncover Calls: 10353
+CC Stats DXD Vertex Sum: 285056
+CC Stats DXD Edge Sum: 979860
+CC Stats DXD BFS CPU: 0.339276
+Solutions: 8
+Max Blocks: 6
+DXD BFS Calls: 1368
+DXD Multi Splits: 15
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0006
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0007,data/benchmarks/exact_cover_set/kts15-ptpt-0007.ec,DXD,DXD,1,1,1,0,success,0.343738,0.347317,12,,5,,,,,390,132,0,,2026-12-04T12:24:49,"Instance: kts15-ptpt-0007
+启用DXD算法求解: kts15-ptpt-0007
+rows: 390
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.343738 s
+dxd cache_reads :1829
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1829 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1829 cache_key_columns=158874 state_hash_calls=1829 choose_col_calls=1829 probe_calls=0 nodes_allocated=214 state_hash_sec=0.002033 choose_col_sec=0.001476 probe_sec=0.000000 cache_read_sec=0.000291 cache_write_sec=0.000802 node_lookup_sec=0.000015 node_insert_sec=0.000034 cover_sec=0.009745 uncover_sec=0.006923 cover_calls=10430 uncover_calls=10430
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1829
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000291
+CC Stats Cache Write Time (s): 0.000802
+CC Stats State Hash Time (s): 0.002033
+CC Stats Column Selection Time (s): 0.001476
+CC Stats Cover Time (s): 0.009745
+CC Stats Uncover Time (s): 0.006923
+CC Stats State Hash Calls: 1829
+CC Stats Column Selection Calls: 1829
+CC Stats Cover Calls: 10430
+CC Stats Uncover Calls: 10430
+CC Stats DXD Vertex Sum: 276164
+CC Stats DXD Edge Sum: 950916
+CC Stats DXD BFS CPU: 0.325324
+Solutions: 12
+Max Blocks: 5
+DXD BFS Calls: 1338
+DXD Multi Splits: 18
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0007
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0009,data/benchmarks/exact_cover_set/kts15-ptpt-0009.ec,DXD,DXD,1,1,1,0,success,0.427411,0.431089,6,,5,,,,,389,132,0,,2026-12-04T12:24:49,"Instance: kts15-ptpt-0009
+启用DXD算法求解: kts15-ptpt-0009
+rows: 389
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.427411 s
+dxd cache_reads :2187
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2187 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2187 cache_key_columns=193752 state_hash_calls=2187 choose_col_calls=2187 probe_calls=0 nodes_allocated=145 state_hash_sec=0.002589 choose_col_sec=0.001838 probe_sec=0.000000 cache_read_sec=0.000371 cache_write_sec=0.000993 node_lookup_sec=0.000009 node_insert_sec=0.000021 cover_sec=0.011928 uncover_sec=0.008508 cover_calls=12469 uncover_calls=12469
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2187
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000371
+CC Stats Cache Write Time (s): 0.000993
+CC Stats State Hash Time (s): 0.002589
+CC Stats Column Selection Time (s): 0.001838
+CC Stats Cover Time (s): 0.011928
+CC Stats Uncover Time (s): 0.008508
+CC Stats State Hash Calls: 2187
+CC Stats Column Selection Calls: 2187
+CC Stats Cover Calls: 12469
+CC Stats Uncover Calls: 12469
+CC Stats DXD Vertex Sum: 338148
+CC Stats DXD Edge Sum: 1159524
+CC Stats DXD BFS CPU: 0.404470
+Solutions: 6
+Max Blocks: 5
+DXD BFS Calls: 1599
+DXD Multi Splits: 15
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0009
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0011,data/benchmarks/exact_cover_set/kts15-ptpt-0011.ec,DXD,DXD,1,1,1,0,success,0.458911,0.462654,4,,4,,,,,390,132,0,,2026-12-04T12:24:50,"Instance: kts15-ptpt-0011
+启用DXD算法求解: kts15-ptpt-0011
+rows: 390
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.458911 s
+dxd cache_reads :2358
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2358 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2358 cache_key_columns=210312 state_hash_calls=2358 choose_col_calls=2358 probe_calls=0 nodes_allocated=98 state_hash_sec=0.002821 choose_col_sec=0.001993 probe_sec=0.000000 cache_read_sec=0.000417 cache_write_sec=0.000983 node_lookup_sec=0.000007 node_insert_sec=0.000018 cover_sec=0.012957 uncover_sec=0.009157 cover_calls=13435 uncover_calls=13435
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2358
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000417
+CC Stats Cache Write Time (s): 0.000983
+CC Stats State Hash Time (s): 0.002821
+CC Stats Column Selection Time (s): 0.001993
+CC Stats Cover Time (s): 0.012957
+CC Stats Uncover Time (s): 0.009157
+CC Stats State Hash Calls: 2358
+CC Stats Column Selection Calls: 2358
+CC Stats Cover Calls: 13435
+CC Stats Uncover Calls: 13435
+CC Stats DXD Vertex Sum: 362470
+CC Stats DXD Edge Sum: 1246632
+CC Stats DXD BFS CPU: 0.434227
+Solutions: 4
+Max Blocks: 4
+DXD BFS Calls: 1690
+DXD Multi Splits: 10
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0011
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0012,data/benchmarks/exact_cover_set/kts15-ptpt-0012.ec,DXD,DXD,1,1,1,0,success,0.195632,0.199137,4,,6,,,,,390,132,0,,2026-12-04T12:24:50,"Instance: kts15-ptpt-0012
+启用DXD算法求解: kts15-ptpt-0012
+rows: 390
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.195632 s
+dxd cache_reads :1029
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1029 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1029 cache_key_columns=90600 state_hash_calls=1029 choose_col_calls=1029 probe_calls=0 nodes_allocated=94 state_hash_sec=0.001151 choose_col_sec=0.000826 probe_sec=0.000000 cache_read_sec=0.000141 cache_write_sec=0.000506 node_lookup_sec=0.000006 node_insert_sec=0.000013 cover_sec=0.005469 uncover_sec=0.003888 cover_calls=5878 uncover_calls=5878
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1029
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000141
+CC Stats Cache Write Time (s): 0.000506
+CC Stats State Hash Time (s): 0.001151
+CC Stats Column Selection Time (s): 0.000826
+CC Stats Cover Time (s): 0.005469
+CC Stats Uncover Time (s): 0.003888
+CC Stats State Hash Calls: 1029
+CC Stats Column Selection Calls: 1029
+CC Stats Cover Calls: 5878
+CC Stats Uncover Calls: 5878
+CC Stats DXD Vertex Sum: 159345
+CC Stats DXD Edge Sum: 547866
+CC Stats DXD BFS CPU: 0.185185
+Solutions: 4
+Max Blocks: 6
+DXD BFS Calls: 760
+DXD Multi Splits: 7
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0012
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0013,data/benchmarks/exact_cover_set/kts15-ptpt-0013.ec,DXD,DXD,1,1,1,0,success,0.520799,0.524545,24,,7,,,,,388,132,0,,2026-12-04T12:24:50,"Instance: kts15-ptpt-0013
+启用DXD算法求解: kts15-ptpt-0013
+rows: 388
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.520799 s
+dxd cache_reads :2903
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2903 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2903 cache_key_columns=244668 state_hash_calls=2903 choose_col_calls=2903 probe_calls=0 nodes_allocated=504 state_hash_sec=0.003350 choose_col_sec=0.002316 probe_sec=0.000000 cache_read_sec=0.000521 cache_write_sec=0.001356 node_lookup_sec=0.000051 node_insert_sec=0.000105 cover_sec=0.014808 uncover_sec=0.010335 cover_calls=16544 uncover_calls=16544
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2903
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000521
+CC Stats Cache Write Time (s): 0.001356
+CC Stats State Hash Time (s): 0.003350
+CC Stats Column Selection Time (s): 0.002316
+CC Stats Cover Time (s): 0.014808
+CC Stats Uncover Time (s): 0.010335
+CC Stats State Hash Calls: 2903
+CC Stats Column Selection Calls: 2903
+CC Stats Cover Calls: 16544
+CC Stats Uncover Calls: 16544
+CC Stats DXD Vertex Sum: 417829
+CC Stats DXD Edge Sum: 1405446
+CC Stats DXD BFS CPU: 0.491701
+Solutions: 24
+Max Blocks: 7
+DXD BFS Calls: 2178
+DXD Multi Splits: 44
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0013
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0014,data/benchmarks/exact_cover_set/kts15-ptpt-0014.ec,DXD,DXD,1,1,1,0,success,0.592683,0.596431,8,,6,,,,,388,132,0,,2026-12-04T12:24:51,"Instance: kts15-ptpt-0014
+启用DXD算法求解: kts15-ptpt-0014
+rows: 388
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.592683 s
+dxd cache_reads :2818
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2818 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2818 cache_key_columns=255912 state_hash_calls=2818 choose_col_calls=2818 probe_calls=0 nodes_allocated=189 state_hash_sec=0.003584 choose_col_sec=0.002416 probe_sec=0.000000 cache_read_sec=0.000482 cache_write_sec=0.001706 node_lookup_sec=0.000019 node_insert_sec=0.000026 cover_sec=0.015488 uncover_sec=0.011211 cover_calls=16165 uncover_calls=16165
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2818
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000482
+CC Stats Cache Write Time (s): 0.001706
+CC Stats State Hash Time (s): 0.003584
+CC Stats Column Selection Time (s): 0.002416
+CC Stats Cover Time (s): 0.015488
+CC Stats Uncover Time (s): 0.011211
+CC Stats State Hash Calls: 2818
+CC Stats Column Selection Calls: 2818
+CC Stats Cover Calls: 16165
+CC Stats Uncover Calls: 16165
+CC Stats DXD Vertex Sum: 467737
+CC Stats DXD Edge Sum: 1611870
+CC Stats DXD BFS CPU: 0.561375
+Solutions: 8
+Max Blocks: 6
+DXD BFS Calls: 2142
+DXD Multi Splits: 17
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0014
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0015,data/benchmarks/exact_cover_set/kts15-ptpt-0015.ec,DXD,DXD,1,1,1,0,success,0.500192,0.503924,14,,6,,,,,390,132,0,,2026-12-04T12:24:51,"Instance: kts15-ptpt-0015
+启用DXD算法求解: kts15-ptpt-0015
+rows: 390
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.500192 s
+dxd cache_reads :2568
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2568 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2568 cache_key_columns=224598 state_hash_calls=2568 choose_col_calls=2568 probe_calls=0 nodes_allocated=316 state_hash_sec=0.003003 choose_col_sec=0.002046 probe_sec=0.000000 cache_read_sec=0.000425 cache_write_sec=0.001459 node_lookup_sec=0.000031 node_insert_sec=0.000047 cover_sec=0.013411 uncover_sec=0.009289 cover_calls=14685 uncover_calls=14685
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2568
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000425
+CC Stats Cache Write Time (s): 0.001459
+CC Stats State Hash Time (s): 0.003003
+CC Stats Column Selection Time (s): 0.002046
+CC Stats Cover Time (s): 0.013411
+CC Stats Uncover Time (s): 0.009289
+CC Stats State Hash Calls: 2568
+CC Stats Column Selection Calls: 2568
+CC Stats Cover Calls: 14685
+CC Stats Uncover Calls: 14685
+CC Stats DXD Vertex Sum: 399029
+CC Stats DXD Edge Sum: 1362162
+CC Stats DXD BFS CPU: 0.473902
+Solutions: 14
+Max Blocks: 6
+DXD BFS Calls: 1942
+DXD Multi Splits: 27
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0015
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0016,data/benchmarks/exact_cover_set/kts15-ptpt-0016.ec,DXD,DXD,1,1,1,0,success,0.409857,0.413578,6,,5,,,,,391,132,0,,2026-12-04T12:24:52,"Instance: kts15-ptpt-0016
+启用DXD算法求解: kts15-ptpt-0016
+rows: 391
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.409857 s
+dxd cache_reads :2132
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2132 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2132 cache_key_columns=187236 state_hash_calls=2132 choose_col_calls=2132 probe_calls=0 nodes_allocated=136 state_hash_sec=0.002508 choose_col_sec=0.001752 probe_sec=0.000000 cache_read_sec=0.000358 cache_write_sec=0.000957 node_lookup_sec=0.000009 node_insert_sec=0.000018 cover_sec=0.011334 uncover_sec=0.007969 cover_calls=12197 uncover_calls=12197
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2132
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000358
+CC Stats Cache Write Time (s): 0.000957
+CC Stats State Hash Time (s): 0.002508
+CC Stats Column Selection Time (s): 0.001752
+CC Stats Cover Time (s): 0.011334
+CC Stats Uncover Time (s): 0.007969
+CC Stats State Hash Calls: 2132
+CC Stats Column Selection Calls: 2132
+CC Stats Cover Calls: 12197
+CC Stats Uncover Calls: 12197
+CC Stats DXD Vertex Sum: 325776
+CC Stats DXD Edge Sum: 1106424
+CC Stats DXD BFS CPU: 0.387940
+Solutions: 6
+Max Blocks: 5
+DXD BFS Calls: 1572
+DXD Multi Splits: 10
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0016
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0017,data/benchmarks/exact_cover_set/kts15-ptpt-0017.ec,DXD,DXD,1,1,1,0,success,0.349038,0.352604,24,,5,,,,,388,132,0,,2026-12-04T12:24:52,"Instance: kts15-ptpt-0017
+启用DXD算法求解: kts15-ptpt-0017
+rows: 388
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.349038 s
+dxd cache_reads :1944
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=1944 cache_hits=0 cache_hit_rate=0.000000 cache_writes=1944 cache_key_columns=159462 state_hash_calls=1944 choose_col_calls=1944 probe_calls=0 nodes_allocated=502 state_hash_sec=0.002080 choose_col_sec=0.001511 probe_sec=0.000000 cache_read_sec=0.000291 cache_write_sec=0.000813 node_lookup_sec=0.000046 node_insert_sec=0.000077 cover_sec=0.009551 uncover_sec=0.006607 cover_calls=11056 uncover_calls=11056
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 1944
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000291
+CC Stats Cache Write Time (s): 0.000813
+CC Stats State Hash Time (s): 0.002080
+CC Stats Column Selection Time (s): 0.001511
+CC Stats Cover Time (s): 0.009551
+CC Stats Uncover Time (s): 0.006607
+CC Stats State Hash Calls: 1944
+CC Stats Column Selection Calls: 1944
+CC Stats Cover Calls: 11056
+CC Stats Uncover Calls: 11056
+CC Stats DXD Vertex Sum: 280770
+CC Stats DXD Edge Sum: 946116
+CC Stats DXD BFS CPU: 0.330126
+Solutions: 24
+Max Blocks: 5
+DXD BFS Calls: 1515
+DXD Multi Splits: 49
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0017
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0018,data/benchmarks/exact_cover_set/kts15-ptpt-0018.ec,DXD,DXD,1,1,1,0,success,0.419099,0.422791,8,,5,,,,,394,132,0,,2026-12-04T12:24:53,"Instance: kts15-ptpt-0018
+启用DXD算法求解: kts15-ptpt-0018
+rows: 394
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.419099 s
+dxd cache_reads :2071
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2071 cache_hits=0 cache_hit_rate=0.000000 cache_writes=2071 cache_key_columns=184716 state_hash_calls=2071 choose_col_calls=2071 probe_calls=0 nodes_allocated=190 state_hash_sec=0.002469 choose_col_sec=0.001730 probe_sec=0.000000 cache_read_sec=0.000351 cache_write_sec=0.001032 node_lookup_sec=0.000013 node_insert_sec=0.000023 cover_sec=0.011461 uncover_sec=0.007874 cover_calls=11835 uncover_calls=11835
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 2071
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000351
+CC Stats Cache Write Time (s): 0.001032
+CC Stats State Hash Time (s): 0.002469
+CC Stats Column Selection Time (s): 0.001730
+CC Stats Cover Time (s): 0.011461
+CC Stats Uncover Time (s): 0.007874
+CC Stats State Hash Calls: 2071
+CC Stats Column Selection Calls: 2071
+CC Stats Cover Calls: 11835
+CC Stats Uncover Calls: 11835
+CC Stats DXD Vertex Sum: 331614
+CC Stats DXD Edge Sum: 1146780
+CC Stats DXD BFS CPU: 0.397223
+Solutions: 8
+Max Blocks: 5
+DXD BFS Calls: 1547
+DXD Multi Splits: 17
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0018
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0020,data/benchmarks/exact_cover_set/kts15-ptpt-0020.ec,DXD,DXD,1,1,1,0,success,0.614927,0.618671,8,,5,,,,,391,132,0,,2026-12-04T12:24:53,"Instance: kts15-ptpt-0020
+启用DXD算法求解: kts15-ptpt-0020
+rows: 391
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.614927 s
+dxd cache_reads :3156
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=3156 cache_hits=0 cache_hit_rate=0.000000 cache_writes=3156 cache_key_columns=280032 state_hash_calls=3156 choose_col_calls=3156 probe_calls=0 nodes_allocated=190 state_hash_sec=0.003867 choose_col_sec=0.002737 probe_sec=0.000000 cache_read_sec=0.000558 cache_write_sec=0.001771 node_lookup_sec=0.000017 node_insert_sec=0.000026 cover_sec=0.016917 uncover_sec=0.011656 cover_calls=18047 uncover_calls=18047
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 3156
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000558
+CC Stats Cache Write Time (s): 0.001771
+CC Stats State Hash Time (s): 0.003867
+CC Stats Column Selection Time (s): 0.002737
+CC Stats Cover Time (s): 0.016917
+CC Stats Uncover Time (s): 0.011656
+CC Stats State Hash Calls: 3156
+CC Stats Column Selection Calls: 3156
+CC Stats Cover Calls: 18047
+CC Stats Uncover Calls: 18047
+CC Stats DXD Vertex Sum: 488840
+CC Stats DXD Edge Sum: 1657848
+CC Stats DXD BFS CPU: 0.581587
+Solutions: 8
+Max Blocks: 5
+DXD BFS Calls: 2346
+DXD Multi Splits: 19
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0020
+"
+20261204_115307,dxd-versions,old,exact_cover,kts15-ptpt-0021,data/benchmarks/exact_cover_set/kts15-ptpt-0021.ec,DXD,DXD,1,1,1,0,success,0.598428,0.602275,72,,7,,,,,388,132,0,,2026-12-04T12:24:54,"Instance: kts15-ptpt-0021
+启用DXD算法求解: kts15-ptpt-0021
+rows: 388
+cols: 132
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.598428 s
+dxd cache_reads :3760
+dxd cache_hits :0
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=3760 cache_hits=0 cache_hit_rate=0.000000 cache_writes=3760 cache_key_columns=282552 state_hash_calls=3760 choose_col_calls=3760 probe_calls=0 nodes_allocated=1347 state_hash_sec=0.004024 choose_col_sec=0.002755 probe_sec=0.000000 cache_read_sec=0.000602 cache_write_sec=0.001551 node_lookup_sec=0.000136 node_insert_sec=0.000207 cover_sec=0.017010 uncover_sec=0.011712 cover_calls=21328 uncover_calls=21328
+CC Stats Complete: 1
+CC Stats Cache Hits: 0
+CC Stats Cache Queries: 3760
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000602
+CC Stats Cache Write Time (s): 0.001551
+CC Stats State Hash Time (s): 0.004024
+CC Stats Column Selection Time (s): 0.002755
+CC Stats Cover Time (s): 0.017010
+CC Stats Uncover Time (s): 0.011712
+CC Stats State Hash Calls: 3760
+CC Stats Column Selection Calls: 3760
+CC Stats Cover Calls: 21328
+CC Stats Uncover Calls: 21328
+CC Stats DXD Vertex Sum: 479443
+CC Stats DXD Edge Sum: 1542174
+CC Stats DXD BFS CPU: 0.563505
+Solutions: 72
+Max Blocks: 7
+DXD BFS Calls: 3043
+DXD Multi Splits: 145
+DXD Threshold Stops: 0
+DXD算法求解结束: kts15-ptpt-0021
+"
+20261204_115307,dxd-versions,old,exact_cover,kts21-ptpt-0021,data/benchmarks/exact_cover_set/kts21-ptpt-0021.ec,DXD,DXD,1,1,1,0,timeout,,1501.105960,,,,,,,,3330,306,0,exit=0; tail=DXD BFS CC Time: 1401.130552 s DXD搜索超时: Time bound broken DXD算法求解结束: kts21-ptpt-0021,2026-12-04T12:24:54,"Instance: kts21-ptpt-0021
+启用DXD算法求解: kts21-ptpt-0021
+rows: 3330
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+CC Stats Complete: 0
+CC Stats Cache Hits: 2
+CC Stats Cache Queries: 2512393
+CC Stats Cache Hit Rate: 0.000001
+CC Stats Cache Query Time (s): 1.232388
+CC Stats Cache Write Time (s): 21.620370
+CC Stats State Hash Time (s): 11.111018
+CC Stats Column Selection Time (s): 4.119739
+CC Stats Cover Time (s): 28.997342
+CC Stats Uncover Time (s): 22.175672
+CC Stats State Hash Calls: 2512393
+CC Stats Column Selection Calls: 2512391
+CC Stats Cover Calls: 14417950
+CC Stats Uncover Calls: 14417950
+CC Stats DXD Vertex Sum: 758484836
+CC Stats DXD Edge Sum: 2880148980
+CC Stats DXD BFS CPU: 1401.130552
+dxd cache_reads :2512393
+dxd cache_hits :2
+dxd cache_hit_rate :0.000001
+[search-summary] label=dxd cache_reads=2512393 cache_hits=2 cache_hit_rate=0.000001 cache_writes=2512365 cache_key_columns=369446580 state_hash_calls=2512393 choose_col_calls=2512391 probe_calls=0 nodes_allocated=0 state_hash_sec=11.111018 choose_col_sec=4.119739 probe_sec=0.000000 cache_read_sec=1.232388 cache_write_sec=21.620370 node_lookup_sec=0.000000 node_insert_sec=0.000000 cover_sec=28.997342 uncover_sec=22.175672 cover_calls=14417950 uncover_calls=14417950
+DXD BFS CC Time: 1401.130552 s
+DXD搜索超时: Time bound broken
+DXD算法求解结束: kts21-ptpt-0021
+"
+20261204_115307,dxd-versions,old,exact_cover,kts21-ptpt-0036,data/benchmarks/exact_cover_set/kts21-ptpt-0036.ec,DXD,DXD,1,1,1,0,timeout,,1501.232163,,,,,,,,3328,306,0,exit=0; tail=DXD BFS CC Time: 1400.532389 s DXD搜索超时: Time bound broken DXD算法求解结束: kts21-ptpt-0036,2026-12-04T12:49:55,"Instance: kts21-ptpt-0036
+启用DXD算法求解: kts21-ptpt-0036
+rows: 3328
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+CC Stats Complete: 0
+CC Stats Cache Hits: 1
+CC Stats Cache Queries: 2538614
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 1.195406
+CC Stats Cache Write Time (s): 23.326864
+CC Stats State Hash Time (s): 11.063507
+CC Stats Column Selection Time (s): 4.129058
+CC Stats Cover Time (s): 28.445426
+CC Stats Uncover Time (s): 21.839405
+CC Stats State Hash Calls: 2538614
+CC Stats Column Selection Calls: 2538613
+CC Stats Cover Calls: 14541045
+CC Stats Uncover Calls: 14541045
+CC Stats DXD Vertex Sum: 790276763
+CC Stats DXD Edge Sum: 3064620702
+CC Stats DXD BFS CPU: 1400.532389
+dxd cache_reads :2538614
+dxd cache_hits :1
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2538614 cache_hits=1 cache_hit_rate=0.000000 cache_writes=2538586 cache_key_columns=376633734 state_hash_calls=2538614 choose_col_calls=2538613 probe_calls=0 nodes_allocated=0 state_hash_sec=11.063507 choose_col_sec=4.129058 probe_sec=0.000000 cache_read_sec=1.195406 cache_write_sec=23.326864 node_lookup_sec=0.000000 node_insert_sec=0.000000 cover_sec=28.445426 uncover_sec=21.839405 cover_calls=14541045 uncover_calls=14541045
+DXD BFS CC Time: 1400.532389 s
+DXD搜索超时: Time bound broken
+DXD算法求解结束: kts21-ptpt-0036
+"
