@@ -43,6 +43,7 @@ data/benchmarks/*
 data/benchmarks/manifests/*
 !data/benchmarks/manifests/*.txt
 !data/benchmarks/rome3
+!data/benchmarks/Final_Experiment_Report.xlsx
 
 !docs/
 docs/*

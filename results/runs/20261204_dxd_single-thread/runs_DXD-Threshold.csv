@@ -7699,3 +7699,35 @@ cols: 96
 开始DXD搜索...
 错误：std::bad_alloc
 "
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0021,data/benchmarks/exact_cover_set/kts21-ptpt-0021.ec,DXD-Threshold,DXD-Threshold,1,1,1,0,24,memout,,572.521830,,,,,,,,3330,306,1,exit=1; tail=设置并行线程数为: 1 开始DXD搜索... 错误：std::bad_alloc,2026-12-04T13:32:27,"Instance: kts21-ptpt-0021
+启用DXD算法求解: kts21-ptpt-0021
+rows: 3330
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+错误：std::bad_alloc
+"
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0036,data/benchmarks/exact_cover_set/kts21-ptpt-0036.ec,DXD-Threshold,DXD-Threshold,1,1,1,0,24,memout,,594.592406,,,,,,,,3328,306,1,exit=1; tail=设置并行线程数为: 1 开始DXD搜索... 错误：std::bad_alloc,2026-12-04T13:42:00,"Instance: kts21-ptpt-0036
+启用DXD算法求解: kts21-ptpt-0036
+rows: 3328
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+错误：std::bad_alloc
+"
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0063,data/benchmarks/exact_cover_set/kts21-ptpt-0063.ec,DXD-Threshold,DXD-Threshold,1,1,1,0,24,memout,,591.497903,,,,,,,,3327,306,1,exit=1; tail=设置并行线程数为: 1 开始DXD搜索... 错误：std::bad_alloc,2026-12-04T13:51:55,"Instance: kts21-ptpt-0063
+启用DXD算法求解: kts21-ptpt-0063
+rows: 3327
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+错误：std::bad_alloc
+"
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0074,data/benchmarks/exact_cover_set/kts21-ptpt-0074.ec,DXD-Threshold,DXD-Threshold,1,1,1,0,24,memout,,573.226116,,,,,,,,3327,306,1,exit=1; tail=设置并行线程数为: 1 开始DXD搜索... 错误：std::bad_alloc,2026-12-04T14:01:46,"Instance: kts21-ptpt-0074
+启用DXD算法求解: kts21-ptpt-0074
+rows: 3327
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+错误：std::bad_alloc
+"

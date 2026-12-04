@@ -4521,3 +4521,104 @@ Hybrid Dyn Strategy Selections: 12
 Hybrid ETT Release Time: 0.000828 s
 HybridDXD算法求解结束: kts21-ptpt-0021
 "
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0036,data/benchmarks/exact_cover_set/kts21-ptpt-0036.ec,Hybrid,Hybrid,1,1,1,0,24,timeout,1502.841344,1505.931804,,,1,,,,,3328,306,0,exit=0; tail=Hybrid Dyn Strategy Selections: 20 Hybrid ETT Release Time: 0.002602 s HybridDXD算法求解结束: kts21-ptpt-0036,2026-12-04T13:32:27,"Instance: kts21-ptpt-0036
+启用HybridDXD算法求解: kts21-ptpt-0036
+Hybrid Engine: runtime
+rows: 3328
+cols: 306
+设置并行线程数为: 1
+Time: 1502.841344 s
+Max Blocks: 1
+HybridDXD搜索超时: Time bound broken
+CC Stats Complete: 0
+CC Stats Cache Hits: 1
+CC Stats Cache Queries: 4199034
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 1
+Hybrid Minimum Block Area: 0
+Hybrid Stop Threshold: 254592
+Hybrid Initial BFS Components: 1
+Hybrid Initial BFS Multi Splits: 0
+Hybrid Initial Dynamic Rows: 3328
+Hybrid Initial Dynamic Cols: 306
+Hybrid Initial Dynamic Entries: 19968
+Hybrid Initial Dynamic Tree Edges: 3633
+Hybrid Initial Dynamic Non Tree Edges: 16335
+Hybrid Block Task Calls: 0
+Hybrid Seed Block Task Calls: 0
+Hybrid Seed Block Task Time: 0.000000 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 21
+Hybrid Component Query Time: 0.021655 s
+Hybrid Component Query CPU: 0.021656 s
+Hybrid Dyn Decrement Calls: 20
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 20
+Hybrid ETT Calls: 20
+Hybrid Dyn Time: 0.062751 s
+Hybrid BFS Calls: 1
+Hybrid BFS Time: 0.006428 s
+Hybrid BFS CPU: 0.006428 s
+Hybrid Dyn CPU: 0.069107 s
+Hybrid BFS+Dyn CPU: 0.075535 s
+Hybrid ETT Build Calls: 1
+Hybrid ETT Build Time: 0.006350 s
+Hybrid V Before Sum: 41459
+Hybrid E Before Sum: 217326
+Hybrid ET Before Sum: 41132
+Hybrid EN Before Sum: 176194
+Hybrid Vd Sum: 3219
+Hybrid Ed Sum: 18594
+Hybrid ETd Sum: 5070
+Hybrid ENd Sum: 13524
+Hybrid Er Sum: 17739
+Hybrid Tree Edge Cuts: 5070
+Hybrid Tree Edge Links: 4706
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 0
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 4
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 0
+Hybrid Dyn Strategy Selections: 20
+Hybrid ETT Release Time: 0.002602 s
+HybridDXD算法求解结束: kts21-ptpt-0036
+"

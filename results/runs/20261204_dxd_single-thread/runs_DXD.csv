@@ -1562,3 +1562,34 @@ DXD BFS CC Time: 1400.532389 s
 DXD搜索超时: Time bound broken
 DXD算法求解结束: kts21-ptpt-0036
 "
+20261204_133227,dxd-versions,old,exact_cover,kts21-ptpt-0063,data/benchmarks/exact_cover_set/kts21-ptpt-0063.ec,DXD,DXD,1,1,1,0,24,timeout,,1500.901430,,,,,,,,3327,306,0,exit=0; tail=DXD BFS CC Time: 1404.955973 s DXD搜索超时: Time bound broken DXD算法求解结束: kts21-ptpt-0063,2026-12-04T13:32:27,"Instance: kts21-ptpt-0063
+启用DXD算法求解: kts21-ptpt-0063
+rows: 3327
+cols: 306
+设置并行线程数为: 1
+开始DXD搜索...
+CC Stats Complete: 0
+CC Stats Cache Hits: 1
+CC Stats Cache Queries: 2300674
+CC Stats Cache Hit Rate: 0.000000
+CC Stats Cache Query Time (s): 1.075661
+CC Stats Cache Write Time (s): 21.884500
+CC Stats State Hash Time (s): 10.603766
+CC Stats Column Selection Time (s): 3.939555
+CC Stats Cover Time (s): 26.611330
+CC Stats Uncover Time (s): 20.026600
+CC Stats State Hash Calls: 2300674
+CC Stats Column Selection Calls: 2300673
+CC Stats Cover Calls: 13192372
+CC Stats Uncover Calls: 13192372
+CC Stats DXD Vertex Sum: 723823151
+CC Stats DXD Edge Sum: 2780396382
+CC Stats DXD BFS CPU: 1404.955973
+dxd cache_reads :2300674
+dxd cache_hits :1
+dxd cache_hit_rate :0.000000
+[search-summary] label=dxd cache_reads=2300674 cache_hits=1 cache_hit_rate=0.000000 cache_writes=2300647 cache_key_columns=347855790 state_hash_calls=2300674 choose_col_calls=2300673 probe_calls=0 nodes_allocated=0 state_hash_sec=10.603766 choose_col_sec=3.939555 probe_sec=0.000000 cache_read_sec=1.075661 cache_write_sec=21.884500 node_lookup_sec=0.000000 node_insert_sec=0.000000 cover_sec=26.611330 uncover_sec=20.026600 cover_calls=13192372 uncover_calls=13192372
+DXD BFS CC Time: 1404.955973 s
+DXD搜索超时: Time bound broken
+DXD算法求解结束: kts21-ptpt-0063
+"

@@ -643,3 +643,57 @@ cols: 469
 设置并行线程数为: 8
 错误：std::bad_alloc
 "
+20261204_131851,exact,new,rome3,grafo10149.95,data/benchmarks/rome3/grafo10149.95.txt,DXZ,DXZ,,1,1,0,24,timeout,,1530.833016,,,,,84704263,81318771,0.960032,21171,467,,exit=None; tail=DXZ算法求解结束: grafo10149.95  [experiment] process timeout after 1530s,2026-12-04T13:18:51,"启用DXZ算法求解: grafo10149.95
+rows: 21171
+cols: 467
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 81318771
+CC Stats Cache Queries: 84704263
+CC Stats Cache Hit Rate: 0.960032
+CC Stats Cache Query Time (s): 41.889956
+CC Stats Cache Write Time (s): 3.373066
+CC Stats State Hash Time (s): 83.757709
+CC Stats Column Selection Time (s): 2.426757
+CC Stats Cover Time (s): 649.146366
+CC Stats Uncover Time (s): 479.806108
+CC Stats State Hash Calls: 84704263
+CC Stats Column Selection Calls: 3385492
+CC Stats Cover Calls: 148132511
+CC Stats Uncover Calls: 148132511
+dxz cache_reads :84704263
+dxz cache_hits :81318771
+dxz cache_hit_rate :0.960032
+[search-summary] label=dxz cache_reads=84704263 cache_hits=81318771 cache_hit_rate=0.960032 cache_writes=3385374 cache_key_columns=559643586 state_hash_calls=84704263 choose_col_calls=3385492 probe_calls=0 nodes_allocated=84451776 state_hash_sec=83.757709 choose_col_sec=2.426757 probe_sec=0.000000 cache_read_sec=41.889956 cache_write_sec=3.373066 node_lookup_sec=41.556445 node_insert_sec=25.165321 cover_sec=649.146366 uncover_sec=479.806108 cover_calls=148132511 uncover_calls=148132511
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10149.95
+
+[experiment] process timeout after 1530s
+"
+20261204_131851,exact,new,rome3,grafo10150.95,data/benchmarks/rome3/grafo10150.95.txt,DXZ,DXZ,,1,1,0,24,timeout,,1530.731206,,,,,77880500,74663129,0.958688,24610,362,,exit=None; tail=DXZ算法求解结束: grafo10150.95  [experiment] process timeout after 1530s,2026-12-04T13:44:22,"启用DXZ算法求解: grafo10150.95
+rows: 24610
+cols: 362
+设置并行线程数为: 8
+CC Stats Complete: 0
+CC Stats Cache Hits: 74663129
+CC Stats Cache Queries: 77880500
+CC Stats Cache Hit Rate: 0.958688
+CC Stats Cache Query Time (s): 42.566352
+CC Stats Cache Write Time (s): 3.337865
+CC Stats State Hash Time (s): 88.117819
+CC Stats Column Selection Time (s): 2.738455
+CC Stats Cover Time (s): 651.019128
+CC Stats Uncover Time (s): 489.647233
+CC Stats State Hash Calls: 77880500
+CC Stats Column Selection Calls: 3217371
+CC Stats Cover Calls: 135541469
+CC Stats Uncover Calls: 135541469
+dxz cache_reads :77880500
+dxz cache_hits :74663129
+dxz cache_hit_rate :0.958688
+[search-summary] label=dxz cache_reads=77880500 cache_hits=74663129 cache_hit_rate=0.958688 cache_writes=3217317 cache_key_columns=634882412 state_hash_calls=77880500 choose_col_calls=3217371 probe_calls=0 nodes_allocated=77622109 state_hash_sec=88.117819 choose_col_sec=2.738455 probe_sec=0.000000 cache_read_sec=42.566352 cache_write_sec=3.337865 node_lookup_sec=39.421406 node_insert_sec=22.977258 cover_sec=651.019128 uncover_sec=489.647233 cover_calls=135541469 uncover_calls=135541469
+DXZ搜索超时: Time bound broken
+DXZ算法求解结束: grafo10150.95
+
+[experiment] process timeout after 1530s
+"

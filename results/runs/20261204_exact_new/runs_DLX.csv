@@ -195,3 +195,17 @@ DLX开始搜索...
 DLX搜索超时: Time OUT
 DLX算法求解结束: grafo10174.95
 "
+20261204_131851,exact,new,rome3,grafo10180.98,data/benchmarks/rome3/grafo10180.98.txt,DLX,DLX,,1,0,0,12,timeout,,1500.037544,,,,,,,,20992,470,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo10180.98,2026-12-04T13:18:51,"启用DLX算法求解: grafo10180.98
+rows: 20992
+cols: 470
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo10180.98
+"
+20261204_131851,exact,new,rome3,grafo10183.100,data/benchmarks/rome3/grafo10183.100.txt,DLX,DLX,,1,0,0,12,timeout,,1500.038275,,,,,,,,20970,468,0,exit=0; tail=DLX开始搜索... DLX搜索超时: Time OUT DLX算法求解结束: grafo10183.100,2026-12-04T13:43:51,"启用DLX算法求解: grafo10183.100
+rows: 20970
+cols: 468
+DLX开始搜索...
+DLX搜索超时: Time OUT
+DLX算法求解结束: grafo10183.100
+"
