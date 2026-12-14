@@ -3,6 +3,9 @@
 
 #include "../include/DancingMatrix.h"
 #include "../include/DXDTime.h"
+#include "DXZ.h"
+#include <optional>
+#include <type_traits>
 #include <atomic>
 #include <chrono>
 #include <ctime>
@@ -115,12 +118,11 @@ class DanceDNNF : protected DancingMatrix {
         double searchTime = 0.0;
         string solutionCount;
         bool timeout = false;
+        std::atomic<bool> memoryLimitReached{false};
         bool isParallelSearch = false;
         double decomposeTime = 0.0;
-        // CC CPU timing categories.  Timing is collected only when
-        // collectCCTime is enabled and is restricted to one thread.
+        // Connectivity CPU time excludes the separately timed matrix updates.
         std::atomic<std::clock_t> ccBfsCpuTicks{0};
-        std::atomic<std::clock_t> coverCpuTicks{0};
         std::atomic<std::clock_t> ccDecrementCpuTicks{0};
         std::atomic<std::clock_t> ccIncrementCpuTicks{0};
         std::atomic<uint64_t> ccBfsWallNanoseconds{0};
@@ -172,8 +174,6 @@ class DanceDNNF : protected DancingMatrix {
         std::atomic<uint64_t> dxdBfsCalls{0};
         std::atomic<uint64_t> dxdMultiSplits{0};
         std::atomic<uint64_t> dxdThresholdStops{0};
-        std::atomic<uint64_t>* bfsCallCounter = nullptr;
-        std::atomic<uint64_t>* componentQueryCallCounter = nullptr;
         size_t quickStatsUpdateLimit = 0;
         bool pureDynDXD = false;
 
@@ -581,10 +581,12 @@ class DanceDNNF : protected DancingMatrix {
             }
         };
 
-        struct CacheEntry {
+        template<class NodeRef>
+        struct CachedResult {
             DNNFResult count;
-            shared_ptr<DNNFNode> node;
+            NodeRef node;
         };
+        using CacheEntry = CachedResult<shared_ptr<DNNFNode>>;
 
         struct SharedCacheEntry {
             CacheKey key;
@@ -870,8 +872,24 @@ class DanceDNNF : protected DancingMatrix {
         void logSearchStateStats(const string& label,
                                  const SearchState& state);
 
+        template<class NodeRef>
+        std::pair<DNNFResult, NodeRef> search(Block& block, int depth);
+        std::optional<std::pair<DNNFResult, shared_ptr<DNNFNode>>>
+        tryDecompose(Block& block, int depth);
+        int buildZDDNode(int row, int lo, int hi);
+
+        template<class NodeRef>
+        auto& resultCache(SearchState& state) {
+            if constexpr (std::is_same_v<NodeRef, int>) {
+                return zddCache;
+            } else {
+                return state.cache;
+            }
+        }
+
+        template<class NodeRef>
         bool getCachedResult(const CacheKey& key, DNNFResult& count,
-                             shared_ptr<DNNFNode>& node) {
+                             NodeRef& node) {
             SearchState& state = currentSearchState();
             if (collectCCExperimentStats) {
                 cacheQueries.fetch_add(1, std::memory_order_relaxed);
@@ -885,8 +903,9 @@ class DanceDNNF : protected DancingMatrix {
                     ++state.cacheReads;
                 }
             };
-            auto it = state.cache.find(key);
-            if (it != state.cache.end()) {
+            auto& cache = resultCache<NodeRef>(state);
+            auto it = cache.find(key);
+            if (it != cache.end()) {
                 recordQueryTime();
                 if (state.collectStats) ++state.cacheHits;
                 if (collectCCExperimentStats) {
@@ -897,36 +916,38 @@ class DanceDNNF : protected DancingMatrix {
                 return true;
             }
 
-            if (!sharedDNNCache) {
-                recordQueryTime();
-                return false;
-            }
-            CacheEntry sharedEntry;
-            if (!sharedDNNCache->get(key, sharedEntry)) {
-                recordQueryTime();
-                return false;
+            if constexpr (std::is_same_v<NodeRef, shared_ptr<DNNFNode>>) {
+                if (!sharedDNNCache) {
+                    recordQueryTime();
+                    return false;
+                }
+                CacheEntry sharedEntry;
+                if (sharedDNNCache->get(key, sharedEntry)) {
+                    recordQueryTime();
+                    cache.emplace(key, sharedEntry);
+                    if (state.collectStats) ++state.cacheHits;
+                    if (collectCCExperimentStats) {
+                        cacheHits.fetch_add(1, std::memory_order_relaxed);
+                    }
+                    count = sharedEntry.count;
+                    node = sharedEntry.node;
+                    return true;
+                }
             }
             recordQueryTime();
-            state.cache.emplace(
-                key, CacheEntry{sharedEntry.count, sharedEntry.node});
-            if (state.collectStats) ++state.cacheHits;
-            if (collectCCExperimentStats) {
-                cacheHits.fetch_add(1, std::memory_order_relaxed);
-            }
-            count = sharedEntry.count;
-            node = sharedEntry.node;
-            return true;
+            return false;
         }
 
+        template<class NodeRef>
         void setCachedResult(const CacheKey& key, const DNNFResult& count,
-                             const shared_ptr<DNNFNode>& node) {
+                             const NodeRef& node) {
             SearchState& state = currentSearchState();
             const auto start = state.collectStats
                                    ? std::chrono::steady_clock::now()
                                    : std::chrono::steady_clock::time_point{};
-            state.cache.emplace(key, CacheEntry{count, node});
-            if (sharedDNNCache) {
-                sharedDNNCache->put(key, CacheEntry{count, node});
+            resultCache<NodeRef>(state).emplace(key, CachedResult<NodeRef>{count, node});
+            if constexpr (std::is_same_v<NodeRef, shared_ptr<DNNFNode>>) {
+                if (sharedDNNCache) sharedDNNCache->put(key, CacheEntry{count, node});
             }
             if (state.collectStats) {
                 state.cacheWriteSeconds += elapsedSeconds(start);
@@ -949,6 +970,9 @@ class DanceDNNF : protected DancingMatrix {
         int num_of_DNNFNodes;
         int max_depth;
         vector<string> cache_input_order; // 记录缓存的输入顺序，便于输出
+        ZDDNodePool zddNodes;
+        int zddRoot = -1;
+        unordered_map<CacheKey, CachedResult<int>, CacheKeyHash> zddCache;
         std::shared_ptr<DNNFNode> rootDNNF;
         std::shared_ptr<DNNFNode> T = std::make_shared<DNNFNode>(NodeType::Terminal, -1, 1);
         std::shared_ptr<DNNFNode> F = std::make_shared<DNNFNode>(NodeType::Terminal, -2, 0);

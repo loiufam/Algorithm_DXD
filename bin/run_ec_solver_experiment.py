@@ -31,6 +31,7 @@ DEFAULT_INPUT_DIR = (
 DEFAULT_RESULT_DIR = ROOT / "results" / "ec_solver_experiments"
 
 TIME_RE = re.compile(r"^Time:\s*([0-9.eE+-]+)\s*s\s*$", re.MULTILINE)
+PEAK_RSS_RE = re.compile(r"^Peak RSS \(KiB\):\s*(\d+)\s*$", re.MULTILINE)
 SOLUTIONS_RE = re.compile(r"^Solutions(?: \(scientific\))?:\s*(\S+)\s*$", re.MULTILINE)
 ROWS_RE = re.compile(r"^rows:\s*(\d+)\s*$", re.MULTILINE)
 COLS_RE = re.compile(r"^cols:\s*(\d+)\s*$", re.MULTILINE)
@@ -173,6 +174,7 @@ class RunResult:
     search_stats: list[dict[str, str]]
     cc_stats: dict[str, str]
     hybrid_stats: dict[str, str]
+    peak_rss_mib: float | None = None
 
 
 class DisjointSet:
@@ -257,6 +259,8 @@ def parse_output(
     log_path: Path,
 ) -> RunResult:
     time_match = TIME_RE.search(output)
+    peak_kib = parse_first_int(PEAK_RSS_RE, output)
+    peak_rss_mib = round(peak_kib / 1024, 3) if peak_kib is not None else None
     solutions_match = SOLUTIONS_RE.search(output)
     internal_timeout = (
         "Time bound broken" in output
@@ -274,7 +278,9 @@ def parse_output(
         )
     )
 
-    if process_timeout or (exit_code == 0 and internal_timeout):
+    if "Status: memory_limit" in output.splitlines():
+        status = "memory_limit"
+    elif process_timeout or (exit_code == 0 and internal_timeout):
         status = "timeout"
     elif exit_code not in (None, 0):
         status = "crashed"
@@ -301,6 +307,9 @@ def parse_output(
         if line.startswith("[search-summary] "):
             values = dict(re.findall(r"(\w+)=([^\s]+)", line))
             if values:
+                values["status"] = status
+                if peak_rss_mib is not None:
+                    values["peak_rss_mib"] = str(peak_rss_mib)
                 search_stats.append(values)
     cc_stats = parse_cc_statistics(output)
     hybrid_stats = {
@@ -325,6 +334,7 @@ def parse_output(
         search_stats=search_stats,
         cc_stats=cc_stats,
         hybrid_stats=hybrid_stats,
+        peak_rss_mib=peak_rss_mib,
     )
 
 
@@ -423,6 +433,7 @@ def run_solver(
     hybrid_runtime_policy: bool = True,
     hybrid_engine: str = "runtime",
     hybrid_decision_log: Path | None = None,
+    memory_limit_mib: int = 32768,
 ) -> RunResult:
     solver_algorithm = {
         "dxz": "dxz",
@@ -443,6 +454,8 @@ def run_solver(
         "--time-limit",
         str(solver_time_limit),
     ]
+    if solver_algorithm in ("dxz", "dxd"):
+        command.extend(["--memory-limit-mib", str(memory_limit_mib)])
     if algorithm in (
         "dxd",
         "dxd_threshold",
@@ -510,24 +523,31 @@ def run_solver(
     started = time.perf_counter()
     exit_code: int | None = None
     try:
-        completed = subprocess.run(
+        with subprocess.Popen(
             command,
             cwd=solver.parent,
             env=environment,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
-            timeout=process_timeout,
-            check=False,
-        )
-        output = completed.stdout
-        exit_code = completed.returncode
-    except subprocess.TimeoutExpired as exc:
-        if isinstance(exc.stdout, bytes):
-            output = exc.stdout.decode("utf-8", errors="replace")
-        else:
-            output = exc.stdout or ""
-        output += f"\n[experiment] process timeout after {process_timeout}s\n"
+            errors="replace",
+        ) as process:
+            try:
+                output, _ = process.communicate(timeout=process_timeout)
+                exit_code = process.returncode
+            except subprocess.TimeoutExpired:
+                # A forced stop may precede the solver's own peak report.
+                try:
+                    status = Path(f"/proc/{process.pid}/status").read_text()
+                    peak = re.search(r"^VmHWM:\s*(\d+)", status, re.MULTILINE)
+                except OSError:
+                    peak = None
+                process.kill()
+                output, _ = process.communicate()
+                if peak and not PEAK_RSS_RE.search(output):
+                    output += f"\nPeak RSS (KiB): {peak.group(1)}\n"
+                output += f"\n[experiment] process timeout after {process_timeout}s\n"
+                exit_code = None
     except OSError as exc:
         output = f"[experiment] failed to launch solver: {exc}\n"
         exit_code = -1
@@ -548,6 +568,7 @@ CSV_FIELDS = [
     "graph_vertices",
     "graph_edges",
     "dxz_status",
+    "dxz_peak_rss_mib",
     "dxz_solver_time_sec",
     "dxz_solutions",
     "dxz_max_blocks",
@@ -564,6 +585,7 @@ CSV_FIELDS = [
     "dxz_uncover_calls",
     "dxd_threads",
     "dxd_status",
+    "dxd_peak_rss_mib",
     "dxd_solver_time_sec",
     "dxd_solutions",
     "dxd_max_blocks",
@@ -583,6 +605,7 @@ CSV_FIELDS = [
     "dxd_uncover_calls",
     "dxd_threshold_threads",
     "dxd_threshold_status",
+    "dxd_threshold_peak_rss_mib",
     "dxd_threshold_solver_time_sec",
     "dxd_threshold_solutions",
     "dxd_threshold_max_blocks",
@@ -644,6 +667,7 @@ ALGORITHM_CSV_FIELDS = [
     "algorithm",
     "threads",
     "status",
+    "peak_rss_mib",
     "solver_time_sec",
     "wall_time_sec",
     "solutions",
@@ -711,6 +735,8 @@ SEARCH_STATS_FIELDS = [
     "experiment_id",
     "instance",
     "label",
+    "status",
+    "peak_rss_mib",
     "cache_reads",
     "cache_hits",
     "cache_hit_rate",
@@ -788,6 +814,7 @@ def make_algorithm_output_row(
         "algorithm": result.algorithm,
         "threads": threads,
         "status": result.status,
+        "peak_rss_mib": result.peak_rss_mib,
         "solver_time_sec": result.solver_time_sec,
         "wall_time_sec": f"{result.wall_time_sec:.6f}",
         "solutions": result.solutions,
@@ -900,6 +927,8 @@ def write_algorithm_summary(
         "cases",
         "success",
         "timeout",
+        "memory_limit",
+        "max_peak_rss_mib",
         "crashed",
         "incomplete",
         "unknown",
@@ -916,6 +945,11 @@ def write_algorithm_summary(
         statuses = [
             str(row.get(f"{prefix}_status", ""))
             for row in result_rows
+        ]
+        peaks = [
+            float(value)
+            for row in result_rows
+            if (value := row.get(f"{prefix}_peak_rss_mib")) not in (None, "")
         ]
         times = [
             float(value)
@@ -943,6 +977,8 @@ def write_algorithm_summary(
                 "cases": len(result_rows),
                 "success": statuses.count("success"),
                 "timeout": statuses.count("timeout"),
+                "memory_limit": statuses.count("memory_limit"),
+                "max_peak_rss_mib": max(peaks, default=""),
                 "crashed": statuses.count("crashed"),
                 "incomplete": statuses.count("incomplete"),
                 "unknown": statuses.count("unknown"),
@@ -1171,6 +1207,7 @@ def execute_algorithm_jobs(
             "cc_ett_max_calls": args.cc_ett_max_calls,
             "cc_bfs_max_calls": args.cc_bfs_max_calls,
             "solver_time_limit": args.solver_time_limit,
+            "memory_limit_mib": args.memory_limit_mib,
             "report_dnnf_size": args.report_dnnf_size,
             "collect_cc_stats": args.collect_cc_stats,
         }
@@ -1218,6 +1255,8 @@ def apply_algorithm_result(
 ) -> None:
     clear_algorithm_result_fields(row, algorithm)
     row[f"{algorithm}_status"] = result.status
+    if result.peak_rss_mib is not None:
+        row[f"{algorithm}_peak_rss_mib"] = result.peak_rss_mib
     row[f"{algorithm}_solver_time_sec"] = (
         result.solver_time_sec
         if result.solver_time_sec is not None
@@ -2017,6 +2056,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--solver-time-limit", type=int, default=1500)
     parser.add_argument(
+        "--memory-limit-mib", type=int, default=32768,
+        help="Address-space limit per DXZ/DXD process in MiB (default: 32768).",
+    )
+    parser.add_argument(
         "--process-timeout",
         type=int,
         default=1800,
@@ -2029,10 +2072,7 @@ def parse_args() -> argparse.Namespace:
         "--dxz-process-timeout",
         type=int,
         default=1500,
-        help=(
-            "Hard wall-clock timeout for DXZ. DXZ does not honor "
-            "--time-limit internally, so this is the effective cutoff."
-        ),
+        help="Hard wall-clock timeout for DXZ, including startup and cleanup.",
     )
     parser.add_argument(
         "--dxd-process-timeout",
@@ -2084,6 +2124,8 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     args = parser.parse_args()
+    if not 1 <= args.memory_limit_mib <= 2147483647:
+        parser.error("--memory-limit-mib must be a positive 32-bit integer")
     args.algorithms = tuple(
         dict.fromkeys(
             ALGORITHM_ALIASES.get(algorithm, algorithm)
@@ -2407,40 +2449,7 @@ def main() -> int:
             for _, message, _ in jobs:
                 print(message, flush=True)
 
-            def execute_job(
-                options: dict[str, object],
-            ) -> RunResult:
-                merged: dict[str, object] = {
-                    "cc_ett_max_calls": args.cc_ett_max_calls,
-                    "cc_bfs_max_calls": args.cc_bfs_max_calls,
-                    "solver_time_limit": args.solver_time_limit,
-                    "report_dnnf_size": args.report_dnnf_size,
-                    "collect_cc_stats": args.collect_cc_stats,
-                }
-                merged.update(options)
-                return run_solver(
-                    solver=solver,
-                    instance=instance,
-                    **merged,
-                )
-
-            algorithm_results: dict[str, RunResult] = {}
-            worker_count = min(args.workers, len(jobs))
-            if worker_count <= 1:
-                for algorithm, _, options in jobs:
-                    algorithm_results[algorithm] = execute_job(options)
-            else:
-                with ThreadPoolExecutor(
-                    max_workers=worker_count
-                ) as executor:
-                    futures = {
-                        executor.submit(execute_job, options): algorithm
-                        for algorithm, _, options in jobs
-                    }
-                    for future in as_completed(futures):
-                        algorithm_results[
-                            futures[future]
-                        ] = future.result()
+            algorithm_results = execute_algorithm_jobs(args, solver, instance, jobs)
 
             dxz = algorithm_results.get("dxz")
             dxd = algorithm_results.get("dxd")
@@ -2906,6 +2915,10 @@ def main() -> int:
                     "all_solutions_match": all_solutions_match,
                     "target": target_met,
             }
+            for algorithm in ("dxz", "dxd", "dxd_threshold"):
+                result = algorithm_results.get(algorithm)
+                if result is not None:
+                    result_row[f"{algorithm}_peak_rss_mib"] = result.peak_rss_mib
             writer.writerow(result_row)
             result_rows.append(result_row)
             stream.flush()

@@ -30,6 +30,7 @@ public:
     bool        pure_dyndxd = false;
     int         quick_stats_updates = 0;
     int         time_limit = 1500;
+    int         memory_limit_mib = 32 * 1024;
     // Default to 3 ETT queries; explicitly passing 0 keeps the budget unlimited.
     int         cc_ett_max_calls = 3;
     int         cc_bfs_max_calls = 10;
@@ -108,6 +109,7 @@ public:
                 tok == "-i" || tok == "--input"   ||
                 tok == "-t" || tok == "--threads" ||
                 tok == "--time-limit" ||
+                tok == "--memory-limit-mib" ||
                 tok == "--cc-ett-max-calls" ||
                 tok == "--cc-bfs-max-calls" ||
                 tok == "--quick-stats" ||
@@ -150,6 +152,18 @@ public:
                 else if (tok == "--time-limit") {
                     try { time_limit = std::stoi(val); } catch (...) {
                         std::cerr << "[error] --time-limit requires an integer.\n";
+                        return false;
+                    }
+                }
+                else if (tok == "--memory-limit-mib") {
+                    try {
+                        size_t parsed = 0;
+                        memory_limit_mib = std::stoi(val, &parsed);
+                        if (parsed != val.size() || memory_limit_mib < 1) {
+                            throw std::invalid_argument(val);
+                        }
+                    } catch (const std::exception&) {
+                        std::cerr << "[error] --memory-limit-mib requires a positive integer.\n";
                         return false;
                     }
                 }
@@ -365,7 +379,7 @@ public:
             << "                           dxz   – DXZ (ZDD compilation)\n"
             << "                           dxd   – DXD\n"
             << "                           ddxd  – DynDXD (deferred ETT)\n"
-            << "                           hybrid – HybridDXD (single BFS + min-block ETT)\n"
+            << "                           hybrid – HybridDXD (per-block BFS/ETT cost decisions)\n"
             << "                           mdlx  – Multi-thread DLX\n"
             << "  -i, --input   <path>   Path to the input test-case file (required)\n"
             << "  -t, --threads <n>      Number of threads (default: 8).\n"
@@ -384,8 +398,7 @@ public:
             << "      --skip-dnnf-size           Do not print DNNF Size.\n"
             << "      --hybrid-runtime-policy     Use runtime V/E/ET/EN decisions.\n"
             << "      --hybrid-engine <name>      Hybrid implementation: runtime | legacy.\n"
-            << "      --hybrid-max-seed           Deprecated; runtime Hybrid always uses the\n"
-            << "                                  smallest-area initial block as the Dyn seed.\n"
+            << "      --hybrid-max-seed           Deprecated. Runtime Hybrid seeds each eligible block.\n"
             << "      --hybrid-decision-log <p>   Write per-decision Hybrid CSV.\n"
             << "      --dxd-threshold             Enable relative BFS stop thresholds.\n"
             << "                                  A singleton starts at 0.25*A0;\n"
@@ -397,6 +410,7 @@ public:
             << "                                  Legacy max-block BFS stays at 0.5.\n"
             << "                                  (default 0.5).\n"
             << "      --time-limit <s>    Solver time limit in seconds (default: 1500).\n"
+            << "      --memory-limit-mib <n>  DXZ/DXD process address space in MiB (default: 32768).\n"
             << "                         Effective for dxd / ddxd / mdlx.\n"
             << "  -d, --debug            Enable debug output\n"
             << "  -h, --help             Print this message and exit\n\n"

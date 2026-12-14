@@ -32,17 +32,19 @@ public:
         }
         const int workers = std::max(0, threadCount - 1);
         workers_.reserve(static_cast<size_t>(workers));
-        for (int i = 0; i < workers; ++i) {
-            workers_.emplace_back([this] { workerLoop(); });
+        try {
+            for (int i = 0; i < workers; ++i) {
+                workers_.emplace_back([this] { workerLoop(); });
+            }
+        } catch (...) {
+            // A partially constructed queue must join any workers already started.
+            stopWorkers();
+            throw;
         }
     }
 
     ~ParallelTaskQueue() {
-        stop_.store(true, std::memory_order_release);
-        workCondition_.notify_all();
-        for (std::thread& worker : workers_) {
-            if (worker.joinable()) worker.join();
-        }
+        stopWorkers();
     }
 
     ParallelTaskQueue(const ParallelTaskQueue&) = delete;
@@ -106,6 +108,14 @@ public:
     }
 
 private:
+    void stopWorkers() {
+        stop_.store(true, std::memory_order_release);
+        workCondition_.notify_all();
+        for (std::thread& worker : workers_) {
+            if (worker.joinable()) worker.join();
+        }
+    }
+
     struct Cell {
         std::atomic<size_t> sequence{0};
         Task task;

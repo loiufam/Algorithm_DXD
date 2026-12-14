@@ -1,5 +1,5 @@
-run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
-20261204_011104,exact,new,rome3,grafo10028.96,data/benchmarks/rome3/grafo10028.96.txt,DXZ,DXZ,,1,timeout,,1531.525800,,,,,42605101,40895523,0.959874,21025,468,,exit=None; tail=DXZ算法求解结束: grafo10028.96  [experiment] process timeout after 1530s,2026-12-04T01:11:04,"启用DXZ算法求解: grafo10028.96
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,stats_mode,inherited_timeout,memory_gb,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+20261204_011104,exact,new,rome3,grafo10028.96,data/benchmarks/rome3/grafo10028.96.txt,DXZ,DXZ,,1,,,,timeout,,1531.525800,,,,,42605101,40895523,0.959874,21025,468,,exit=None; tail=DXZ算法求解结束: grafo10028.96  [experiment] process timeout after 1530s,2026-12-04T01:11:04,"启用DXZ算法求解: grafo10028.96
 rows: 21025
 cols: 468
 设置并行线程数为: 8
@@ -26,7 +26,7 @@ DXZ算法求解结束: grafo10028.96
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10050.97,data/benchmarks/rome3/grafo10050.97.txt,DXZ,DXZ,,1,timeout,,1530.426555,,,,,37244902,35751623,0.959906,21083,469,,exit=None; tail=DXZ算法求解结束: grafo10050.97  [experiment] process timeout after 1530s,2026-12-04T01:36:36,"启用DXZ算法求解: grafo10050.97
+20261204_011104,exact,new,rome3,grafo10050.97,data/benchmarks/rome3/grafo10050.97.txt,DXZ,DXZ,,1,,,,timeout,,1530.426555,,,,,37244902,35751623,0.959906,21083,469,,exit=None; tail=DXZ算法求解结束: grafo10050.97  [experiment] process timeout after 1530s,2026-12-04T01:36:36,"启用DXZ算法求解: grafo10050.97
 rows: 21083
 cols: 469
 设置并行线程数为: 8
@@ -53,7 +53,7 @@ DXZ算法求解结束: grafo10050.97
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10061.99,data/benchmarks/rome3/grafo10061.99.txt,DXZ,DXZ,,1,timeout,,1530.930122,,,,,52206522,50119856,0.960031,21133,469,,exit=None; tail=DXZ算法求解结束: grafo10061.99  [experiment] process timeout after 1530s,2026-12-04T02:02:06,"启用DXZ算法求解: grafo10061.99
+20261204_011104,exact,new,rome3,grafo10061.99,data/benchmarks/rome3/grafo10061.99.txt,DXZ,DXZ,,1,,,,timeout,,1530.930122,,,,,52206522,50119856,0.960031,21133,469,,exit=None; tail=DXZ算法求解结束: grafo10061.99  [experiment] process timeout after 1530s,2026-12-04T02:02:06,"启用DXZ算法求解: grafo10061.99
 rows: 21133
 cols: 469
 设置并行线程数为: 8
@@ -80,7 +80,7 @@ DXZ算法求解结束: grafo10061.99
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10091.96,data/benchmarks/rome3/grafo10091.96.txt,DXZ,DXZ,,1,timeout,,1531.424806,,,,,38763833,37215121,0.960048,24605,361,,exit=None; tail=DXZ算法求解结束: grafo10091.96  [experiment] process timeout after 1530s,2026-12-04T02:27:37,"启用DXZ算法求解: grafo10091.96
+20261204_011104,exact,new,rome3,grafo10091.96,data/benchmarks/rome3/grafo10091.96.txt,DXZ,DXZ,,1,,,,timeout,,1531.424806,,,,,38763833,37215121,0.960048,24605,361,,exit=None; tail=DXZ算法求解结束: grafo10091.96  [experiment] process timeout after 1530s,2026-12-04T02:27:37,"启用DXZ算法求解: grafo10091.96
 rows: 24605
 cols: 361
 设置并行线程数为: 8
@@ -107,7 +107,7 @@ DXZ算法求解结束: grafo10091.96
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10092.97,data/benchmarks/rome3/grafo10092.97.txt,DXZ,DXZ,,1,timeout,,1520.693973,,,,,28693105,27561279,0.960554,24586,362,0,exit=0; tail=[search-summary] label=dxz cache_reads=28693105 cache_hits=27561279 cache_hit_rate=0.960554 cache_writes=1131753 cache_key_columns=147307335 state_hash_calls=28693105 choose_col_calls=1131826 probe_calls=0 nodes_allocated=28594764 state_hash_sec=35.306403 choose_col_sec=0.941310 probe_sec=0.000000 cache_read_sec=30.129048 cache_write_sec=3.044611 node_lookup_sec=25.114802 node_insert_sec=25.905674 cover_sec=419.323549 uncover_sec=325.478524 cover_calls=50396000 uncover_calls=50396000 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10092.97,2026-12-04T02:53:08,"启用DXZ算法求解: grafo10092.97
+20261204_011104,exact,new,rome3,grafo10092.97,data/benchmarks/rome3/grafo10092.97.txt,DXZ,DXZ,,1,,,,timeout,,1520.693973,,,,,28693105,27561279,0.960554,24586,362,0,exit=0; tail=[search-summary] label=dxz cache_reads=28693105 cache_hits=27561279 cache_hit_rate=0.960554 cache_writes=1131753 cache_key_columns=147307335 state_hash_calls=28693105 choose_col_calls=1131826 probe_calls=0 nodes_allocated=28594764 state_hash_sec=35.306403 choose_col_sec=0.941310 probe_sec=0.000000 cache_read_sec=30.129048 cache_write_sec=3.044611 node_lookup_sec=25.114802 node_insert_sec=25.905674 cover_sec=419.323549 uncover_sec=325.478524 cover_calls=50396000 uncover_calls=50396000 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10092.97,2026-12-04T02:53:08,"启用DXZ算法求解: grafo10092.97
 rows: 24586
 cols: 362
 设置并行线程数为: 8
@@ -132,7 +132,7 @@ dxz cache_hit_rate :0.960554
 DXZ搜索超时: Time bound broken
 DXZ算法求解结束: grafo10092.97
 "
-20261204_011104,exact,new,rome3,grafo10095.93,data/benchmarks/rome3/grafo10095.93.txt,DXZ,DXZ,,1,timeout,,1530.812408,,,,,46454240,44520434,0.958372,19330,344,,exit=None; tail=DXZ算法求解结束: grafo10095.93  [experiment] process timeout after 1530s,2026-12-04T03:18:29,"启用DXZ算法求解: grafo10095.93
+20261204_011104,exact,new,rome3,grafo10095.93,data/benchmarks/rome3/grafo10095.93.txt,DXZ,DXZ,,1,,,,timeout,,1530.812408,,,,,46454240,44520434,0.958372,19330,344,,exit=None; tail=DXZ算法求解结束: grafo10095.93  [experiment] process timeout after 1530s,2026-12-04T03:18:29,"启用DXZ算法求解: grafo10095.93
 rows: 19330
 cols: 344
 设置并行线程数为: 8
@@ -159,7 +159,7 @@ DXZ算法求解结束: grafo10095.93
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10098.95,data/benchmarks/rome3/grafo10098.95.txt,DXZ,DXZ,,1,timeout,,1531.872331,,,,,45100130,43230104,0.958536,21003,472,,exit=None; tail=DXZ算法求解结束: grafo10098.95  [experiment] process timeout after 1530s,2026-12-04T03:44:00,"启用DXZ算法求解: grafo10098.95
+20261204_011104,exact,new,rome3,grafo10098.95,data/benchmarks/rome3/grafo10098.95.txt,DXZ,DXZ,,1,,,,timeout,,1531.872331,,,,,45100130,43230104,0.958536,21003,472,,exit=None; tail=DXZ算法求解结束: grafo10098.95  [experiment] process timeout after 1530s,2026-12-04T03:44:00,"启用DXZ算法求解: grafo10098.95
 rows: 21003
 cols: 472
 设置并行线程数为: 8
@@ -186,7 +186,7 @@ DXZ算法求解结束: grafo10098.95
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10101.92,data/benchmarks/rome3/grafo10101.92.txt,DXZ,DXZ,,1,timeout,,1530.758871,,,,,32907112,31608172,0.960527,21085,466,,exit=None; tail=DXZ算法求解结束: grafo10101.92  [experiment] process timeout after 1530s,2026-12-04T04:09:32,"启用DXZ算法求解: grafo10101.92
+20261204_011104,exact,new,rome3,grafo10101.92,data/benchmarks/rome3/grafo10101.92.txt,DXZ,DXZ,,1,,,,timeout,,1530.758871,,,,,32907112,31608172,0.960527,21085,466,,exit=None; tail=DXZ算法求解结束: grafo10101.92  [experiment] process timeout after 1530s,2026-12-04T04:09:32,"启用DXZ算法求解: grafo10101.92
 rows: 21085
 cols: 466
 设置并行线程数为: 8
@@ -213,7 +213,7 @@ DXZ算法求解结束: grafo10101.92
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10102.97,data/benchmarks/rome3/grafo10102.97.txt,DXZ,DXZ,,1,timeout,,1531.318971,,,,,45758595,43895330,0.959281,21086,466,,exit=None; tail=DXZ算法求解结束: grafo10102.97  [experiment] process timeout after 1530s,2026-12-04T04:35:02,"启用DXZ算法求解: grafo10102.97
+20261204_011104,exact,new,rome3,grafo10102.97,data/benchmarks/rome3/grafo10102.97.txt,DXZ,DXZ,,1,,,,timeout,,1531.318971,,,,,45758595,43895330,0.959281,21086,466,,exit=None; tail=DXZ算法求解结束: grafo10102.97  [experiment] process timeout after 1530s,2026-12-04T04:35:02,"启用DXZ算法求解: grafo10102.97
 rows: 21086
 cols: 466
 设置并行线程数为: 8
@@ -240,7 +240,7 @@ DXZ算法求解结束: grafo10102.97
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10103.98,data/benchmarks/rome3/grafo10103.98.txt,DXZ,DXZ,,1,timeout,,1530.998851,,,,,35845222,34410591,0.959977,21037,466,,exit=None; tail=DXZ算法求解结束: grafo10103.98  [experiment] process timeout after 1530s,2026-12-04T05:00:34,"启用DXZ算法求解: grafo10103.98
+20261204_011104,exact,new,rome3,grafo10103.98,data/benchmarks/rome3/grafo10103.98.txt,DXZ,DXZ,,1,,,,timeout,,1530.998851,,,,,35845222,34410591,0.959977,21037,466,,exit=None; tail=DXZ算法求解结束: grafo10103.98  [experiment] process timeout after 1530s,2026-12-04T05:00:34,"启用DXZ算法求解: grafo10103.98
 rows: 21037
 cols: 466
 设置并行线程数为: 8
@@ -267,7 +267,7 @@ DXZ算法求解结束: grafo10103.98
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10104.96,data/benchmarks/rome3/grafo10104.96.txt,DXZ,DXZ,,1,timeout,,1531.388013,,,,,46164061,44276854,0.959120,20993,466,,exit=None; tail=DXZ算法求解结束: grafo10104.96  [experiment] process timeout after 1530s,2026-12-04T05:26:05,"启用DXZ算法求解: grafo10104.96
+20261204_011104,exact,new,rome3,grafo10104.96,data/benchmarks/rome3/grafo10104.96.txt,DXZ,DXZ,,1,,,,timeout,,1531.388013,,,,,46164061,44276854,0.959120,20993,466,,exit=None; tail=DXZ算法求解结束: grafo10104.96  [experiment] process timeout after 1530s,2026-12-04T05:26:05,"启用DXZ算法求解: grafo10104.96
 rows: 20993
 cols: 466
 设置并行线程数为: 8
@@ -294,7 +294,7 @@ DXZ算法求解结束: grafo10104.96
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10106.100,data/benchmarks/rome3/grafo10106.100.txt,DXZ,DXZ,,1,timeout,,1530.873866,,,,,40457145,38788886,0.958765,28282,258,,exit=None; tail=DXZ算法求解结束: grafo10106.100  [experiment] process timeout after 1530s,2026-12-04T05:51:36,"启用DXZ算法求解: grafo10106.100
+20261204_011104,exact,new,rome3,grafo10106.100,data/benchmarks/rome3/grafo10106.100.txt,DXZ,DXZ,,1,,,,timeout,,1530.873866,,,,,40457145,38788886,0.958765,28282,258,,exit=None; tail=DXZ算法求解结束: grafo10106.100  [experiment] process timeout after 1530s,2026-12-04T05:51:36,"启用DXZ算法求解: grafo10106.100
 rows: 28282
 cols: 258
 设置并行线程数为: 8
@@ -321,7 +321,7 @@ DXZ算法求解结束: grafo10106.100
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10107.93,data/benchmarks/rome3/grafo10107.93.txt,DXZ,DXZ,,1,timeout,,1531.450166,,,,,43560122,41785605,0.959263,20995,468,,exit=None; tail=DXZ算法求解结束: grafo10107.93  [experiment] process timeout after 1530s,2026-12-04T06:17:07,"启用DXZ算法求解: grafo10107.93
+20261204_011104,exact,new,rome3,grafo10107.93,data/benchmarks/rome3/grafo10107.93.txt,DXZ,DXZ,,1,,,,timeout,,1531.450166,,,,,43560122,41785605,0.959263,20995,468,,exit=None; tail=DXZ算法求解结束: grafo10107.93  [experiment] process timeout after 1530s,2026-12-04T06:17:07,"启用DXZ算法求解: grafo10107.93
 rows: 20995
 cols: 468
 设置并行线程数为: 8
@@ -348,7 +348,7 @@ DXZ算法求解结束: grafo10107.93
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10111.96,data/benchmarks/rome3/grafo10111.96.txt,DXZ,DXZ,,1,timeout,,1530.963979,,,,,43593091,41813526,0.959178,19232,336,,exit=None; tail=DXZ算法求解结束: grafo10111.96  [experiment] process timeout after 1530s,2026-12-04T06:42:38,"启用DXZ算法求解: grafo10111.96
+20261204_011104,exact,new,rome3,grafo10111.96,data/benchmarks/rome3/grafo10111.96.txt,DXZ,DXZ,,1,,,,timeout,,1530.963979,,,,,43593091,41813526,0.959178,19232,336,,exit=None; tail=DXZ算法求解结束: grafo10111.96  [experiment] process timeout after 1530s,2026-12-04T06:42:38,"启用DXZ算法求解: grafo10111.96
 rows: 19232
 cols: 336
 设置并行线程数为: 8
@@ -375,7 +375,7 @@ DXZ算法求解结束: grafo10111.96
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10117.98,data/benchmarks/rome3/grafo10117.98.txt,DXZ,DXZ,,1,timeout,,1531.469258,,,,,47342895,45368424,0.958294,22057,349,,exit=None; tail=DXZ算法求解结束: grafo10117.98  [experiment] process timeout after 1530s,2026-12-04T07:08:09,"启用DXZ算法求解: grafo10117.98
+20261204_011104,exact,new,rome3,grafo10117.98,data/benchmarks/rome3/grafo10117.98.txt,DXZ,DXZ,,1,,,,timeout,,1531.469258,,,,,47342895,45368424,0.958294,22057,349,,exit=None; tail=DXZ算法求解结束: grafo10117.98  [experiment] process timeout after 1530s,2026-12-04T07:08:09,"启用DXZ算法求解: grafo10117.98
 rows: 22057
 cols: 349
 设置并行线程数为: 8
@@ -402,7 +402,7 @@ DXZ算法求解结束: grafo10117.98
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10120.96,data/benchmarks/rome3/grafo10120.96.txt,DXZ,DXZ,,1,timeout,,1530.798386,,,,,32718615,31377315,0.959005,21879,348,,exit=None; tail=DXZ算法求解结束: grafo10120.96  [experiment] process timeout after 1530s,2026-12-04T07:33:41,"启用DXZ算法求解: grafo10120.96
+20261204_011104,exact,new,rome3,grafo10120.96,data/benchmarks/rome3/grafo10120.96.txt,DXZ,DXZ,,1,,,,timeout,,1530.798386,,,,,32718615,31377315,0.959005,21879,348,,exit=None; tail=DXZ算法求解结束: grafo10120.96  [experiment] process timeout after 1530s,2026-12-04T07:33:41,"启用DXZ算法求解: grafo10120.96
 rows: 21879
 cols: 348
 设置并行线程数为: 8
@@ -429,7 +429,7 @@ DXZ算法求解结束: grafo10120.96
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10121.95,data/benchmarks/rome3/grafo10121.95.txt,DXZ,DXZ,,1,timeout,,1531.178196,,,,,43286758,41517300,0.959122,19338,340,,exit=None; tail=DXZ算法求解结束: grafo10121.95  [experiment] process timeout after 1530s,2026-12-04T07:59:12,"启用DXZ算法求解: grafo10121.95
+20261204_011104,exact,new,rome3,grafo10121.95,data/benchmarks/rome3/grafo10121.95.txt,DXZ,DXZ,,1,,,,timeout,,1531.178196,,,,,43286758,41517300,0.959122,19338,340,,exit=None; tail=DXZ算法求解结束: grafo10121.95  [experiment] process timeout after 1530s,2026-12-04T07:59:12,"启用DXZ算法求解: grafo10121.95
 rows: 19338
 cols: 340
 设置并行线程数为: 8
@@ -456,7 +456,7 @@ DXZ算法求解结束: grafo10121.95
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10128.98,data/benchmarks/rome3/grafo10128.98.txt,DXZ,DXZ,,1,timeout,,1531.012984,,,,,39352849,37744260,0.959124,24409,361,,exit=None; tail=DXZ算法求解结束: grafo10128.98  [experiment] process timeout after 1530s,2026-12-04T08:24:43,"启用DXZ算法求解: grafo10128.98
+20261204_011104,exact,new,rome3,grafo10128.98,data/benchmarks/rome3/grafo10128.98.txt,DXZ,DXZ,,1,,,,timeout,,1531.012984,,,,,39352849,37744260,0.959124,24409,361,,exit=None; tail=DXZ算法求解结束: grafo10128.98  [experiment] process timeout after 1530s,2026-12-04T08:24:43,"启用DXZ算法求解: grafo10128.98
 rows: 24409
 cols: 361
 设置并行线程数为: 8
@@ -483,7 +483,7 @@ DXZ算法求解结束: grafo10128.98
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10132.97,data/benchmarks/rome3/grafo10132.97.txt,DXZ,DXZ,,1,timeout,,1531.014838,,,,,42350286,40640532,0.959628,21009,465,,exit=None; tail=DXZ算法求解结束: grafo10132.97  [experiment] process timeout after 1530s,2026-12-04T08:50:14,"启用DXZ算法求解: grafo10132.97
+20261204_011104,exact,new,rome3,grafo10132.97,data/benchmarks/rome3/grafo10132.97.txt,DXZ,DXZ,,1,,,,timeout,,1531.014838,,,,,42350286,40640532,0.959628,21009,465,,exit=None; tail=DXZ算法求解结束: grafo10132.97  [experiment] process timeout after 1530s,2026-12-04T08:50:14,"启用DXZ算法求解: grafo10132.97
 rows: 21009
 cols: 465
 设置并行线程数为: 8
@@ -510,7 +510,7 @@ DXZ算法求解结束: grafo10132.97
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10144.98,data/benchmarks/rome3/grafo10144.98.txt,DXZ,DXZ,,1,timeout,,1527.089162,,,,,46314342,44463056,0.960028,21063,466,0,exit=0; tail=[search-summary] label=dxz cache_reads=46314342 cache_hits=44463056 cache_hit_rate=0.960028 cache_writes=1851220 cache_key_columns=303062713 state_hash_calls=46314342 choose_col_calls=1851286 probe_calls=0 nodes_allocated=46194993 state_hash_sec=73.346863 choose_col_sec=1.709407 probe_sec=0.000000 cache_read_sec=28.269195 cache_write_sec=2.671956 node_lookup_sec=26.210601 node_insert_sec=19.025313 cover_sec=540.037480 uncover_sec=415.969086 cover_calls=80906524 uncover_calls=80906524 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10144.98,2026-12-04T09:15:45,"启用DXZ算法求解: grafo10144.98
+20261204_011104,exact,new,rome3,grafo10144.98,data/benchmarks/rome3/grafo10144.98.txt,DXZ,DXZ,,1,,,,timeout,,1527.089162,,,,,46314342,44463056,0.960028,21063,466,0,exit=0; tail=[search-summary] label=dxz cache_reads=46314342 cache_hits=44463056 cache_hit_rate=0.960028 cache_writes=1851220 cache_key_columns=303062713 state_hash_calls=46314342 choose_col_calls=1851286 probe_calls=0 nodes_allocated=46194993 state_hash_sec=73.346863 choose_col_sec=1.709407 probe_sec=0.000000 cache_read_sec=28.269195 cache_write_sec=2.671956 node_lookup_sec=26.210601 node_insert_sec=19.025313 cover_sec=540.037480 uncover_sec=415.969086 cover_calls=80906524 uncover_calls=80906524 DXZ搜索超时: Time bound broken DXZ算法求解结束: grafo10144.98,2026-12-04T09:15:45,"启用DXZ算法求解: grafo10144.98
 rows: 21063
 cols: 466
 设置并行线程数为: 8
@@ -535,7 +535,7 @@ dxz cache_hit_rate :0.960028
 DXZ搜索超时: Time bound broken
 DXZ算法求解结束: grafo10144.98
 "
-20261204_011104,exact,new,rome3,grafo10145.94,data/benchmarks/rome3/grafo10145.94.txt,DXZ,DXZ,,1,timeout,,1531.401627,,,,,52299047,50168995,0.959272,21852,353,,exit=None; tail=DXZ算法求解结束: grafo10145.94  [experiment] process timeout after 1530s,2026-12-04T09:41:12,"启用DXZ算法求解: grafo10145.94
+20261204_011104,exact,new,rome3,grafo10145.94,data/benchmarks/rome3/grafo10145.94.txt,DXZ,DXZ,,1,,,,timeout,,1531.401627,,,,,52299047,50168995,0.959272,21852,353,,exit=None; tail=DXZ算法求解结束: grafo10145.94  [experiment] process timeout after 1530s,2026-12-04T09:41:12,"启用DXZ算法求解: grafo10145.94
 rows: 21852
 cols: 353
 设置并行线程数为: 8
@@ -562,7 +562,7 @@ DXZ算法求解结束: grafo10145.94
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10148.97,data/benchmarks/rome3/grafo10148.97.txt,DXZ,DXZ,,1,timeout,,1532.109948,,,,,35144981,33747528,0.960237,20990,471,,exit=None; tail=DXZ算法求解结束: grafo10148.97  [experiment] process timeout after 1530s,2026-12-04T10:06:43,"启用DXZ算法求解: grafo10148.97
+20261204_011104,exact,new,rome3,grafo10148.97,data/benchmarks/rome3/grafo10148.97.txt,DXZ,DXZ,,1,,,,timeout,,1532.109948,,,,,35144981,33747528,0.960237,20990,471,,exit=None; tail=DXZ算法求解结束: grafo10148.97  [experiment] process timeout after 1530s,2026-12-04T10:06:43,"启用DXZ算法求解: grafo10148.97
 rows: 20990
 cols: 471
 设置并行线程数为: 8
@@ -589,111 +589,331 @@ DXZ算法求解结束: grafo10148.97
 
 [experiment] process timeout after 1530s
 "
-20261204_011104,exact,new,rome3,grafo10149.95,data/benchmarks/rome3/grafo10149.95.txt,DXZ,DXZ,,1,memout,,980.299025,,,,,,,,21171,467,1,exit=1; tail=cols: 467 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T10:32:16,"启用DXZ算法求解: grafo10149.95
-rows: 21171
-cols: 467
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10150.95,data/benchmarks/rome3/grafo10150.95.txt,DXZ,DXZ,,1,memout,,876.685896,,,,,,,,24610,362,1,exit=1; tail=cols: 362 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T10:48:36,"启用DXZ算法求解: grafo10150.95
-rows: 24610
-cols: 362
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10166.98,data/benchmarks/rome3/grafo10166.98.txt,DXZ,DXZ,,1,memout,,884.402494,,,,,,,,20991,465,1,exit=1; tail=cols: 465 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T11:03:13,"启用DXZ算法求解: grafo10166.98
-rows: 20991
-cols: 465
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10167.96,data/benchmarks/rome3/grafo10167.96.txt,DXZ,DXZ,,1,memout,,975.586207,,,,,,,,20953,466,1,exit=1; tail=cols: 466 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T11:17:57,"启用DXZ算法求解: grafo10167.96
-rows: 20953
-cols: 466
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10172.99,data/benchmarks/rome3/grafo10172.99.txt,DXZ,DXZ,,1,memout,,988.349415,,,,,,,,21093,466,1,exit=1; tail=cols: 466 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T11:34:13,"启用DXZ算法求解: grafo10172.99
-rows: 21093
-cols: 466
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10174.95,data/benchmarks/rome3/grafo10174.95.txt,DXZ,DXZ,,1,memout,,1053.462555,,,,,,,,20971,467,1,exit=1; tail=cols: 467 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T11:50:41,"启用DXZ算法求解: grafo10174.95
-rows: 20971
-cols: 467
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10180.98,data/benchmarks/rome3/grafo10180.98.txt,DXZ,DXZ,,1,memout,,1070.053446,,,,,,,,20992,470,1,exit=1; tail=cols: 470 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T12:08:14,"启用DXZ算法求解: grafo10180.98
-rows: 20992
-cols: 470
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10183.100,data/benchmarks/rome3/grafo10183.100.txt,DXZ,DXZ,,1,memout,,1144.303248,,,,,,,,20970,468,1,exit=1; tail=cols: 468 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T12:26:04,"启用DXZ算法求解: grafo10183.100
-rows: 20970
-cols: 468
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_011104,exact,new,rome3,grafo10194.97,data/benchmarks/rome3/grafo10194.97.txt,DXZ,DXZ,,1,memout,,1063.132108,,,,,,,,21079,469,1,exit=1; tail=cols: 469 设置并行线程数为: 8 错误：std::bad_alloc,2026-12-04T12:45:09,"启用DXZ算法求解: grafo10194.97
-rows: 21079
-cols: 469
-设置并行线程数为: 8
-错误：std::bad_alloc
-"
-20261204_131851,exact,new,rome3,grafo10149.95,data/benchmarks/rome3/grafo10149.95.txt,DXZ,DXZ,,1,1,0,24,timeout,,1530.833016,,,,,84704263,81318771,0.960032,21171,467,,exit=None; tail=DXZ算法求解结束: grafo10149.95  [experiment] process timeout after 1530s,2026-12-04T13:18:51,"启用DXZ算法求解: grafo10149.95
-rows: 21171
-cols: 467
-设置并行线程数为: 8
-CC Stats Complete: 0
-CC Stats Cache Hits: 81318771
-CC Stats Cache Queries: 84704263
-CC Stats Cache Hit Rate: 0.960032
-CC Stats Cache Query Time (s): 41.889956
-CC Stats Cache Write Time (s): 3.373066
-CC Stats State Hash Time (s): 83.757709
-CC Stats Column Selection Time (s): 2.426757
-CC Stats Cover Time (s): 649.146366
-CC Stats Uncover Time (s): 479.806108
-CC Stats State Hash Calls: 84704263
-CC Stats Column Selection Calls: 3385492
-CC Stats Cover Calls: 148132511
-CC Stats Uncover Calls: 148132511
-dxz cache_reads :84704263
-dxz cache_hits :81318771
-dxz cache_hit_rate :0.960032
-[search-summary] label=dxz cache_reads=84704263 cache_hits=81318771 cache_hit_rate=0.960032 cache_writes=3385374 cache_key_columns=559643586 state_hash_calls=84704263 choose_col_calls=3385492 probe_calls=0 nodes_allocated=84451776 state_hash_sec=83.757709 choose_col_sec=2.426757 probe_sec=0.000000 cache_read_sec=41.889956 cache_write_sec=3.373066 node_lookup_sec=41.556445 node_insert_sec=25.165321 cover_sec=649.146366 uncover_sec=479.806108 cover_calls=148132511 uncover_calls=148132511
-DXZ搜索超时: Time bound broken
-DXZ算法求解结束: grafo10149.95
-
-[experiment] process timeout after 1530s
-"
-20261204_131851,exact,new,rome3,grafo10150.95,data/benchmarks/rome3/grafo10150.95.txt,DXZ,DXZ,,1,1,0,24,timeout,,1530.731206,,,,,77880500,74663129,0.958688,24610,362,,exit=None; tail=DXZ算法求解结束: grafo10150.95  [experiment] process timeout after 1530s,2026-12-04T13:44:22,"启用DXZ算法求解: grafo10150.95
-rows: 24610
-cols: 362
-设置并行线程数为: 8
-CC Stats Complete: 0
-CC Stats Cache Hits: 74663129
-CC Stats Cache Queries: 77880500
-CC Stats Cache Hit Rate: 0.958688
-CC Stats Cache Query Time (s): 42.566352
-CC Stats Cache Write Time (s): 3.337865
-CC Stats State Hash Time (s): 88.117819
-CC Stats Column Selection Time (s): 2.738455
-CC Stats Cover Time (s): 651.019128
-CC Stats Uncover Time (s): 489.647233
-CC Stats State Hash Calls: 77880500
-CC Stats Column Selection Calls: 3217371
-CC Stats Cover Calls: 135541469
-CC Stats Uncover Calls: 135541469
-dxz cache_reads :77880500
-dxz cache_hits :74663129
-dxz cache_hit_rate :0.958688
-[search-summary] label=dxz cache_reads=77880500 cache_hits=74663129 cache_hit_rate=0.958688 cache_writes=3217317 cache_key_columns=634882412 state_hash_calls=77880500 choose_col_calls=3217371 probe_calls=0 nodes_allocated=77622109 state_hash_sec=88.117819 choose_col_sec=2.738455 probe_sec=0.000000 cache_read_sec=42.566352 cache_write_sec=3.337865 node_lookup_sec=39.421406 node_insert_sec=22.977258 cover_sec=651.019128 uncover_sec=489.647233 cover_calls=135541469 uncover_calls=135541469
-DXZ搜索超时: Time bound broken
-DXZ算法求解结束: grafo10150.95
-
-[experiment] process timeout after 1530s
-"
+20261204_131851,exact,new,rome3,grafo10149.95,data/benchmarks/rome3/grafo10149.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.833016,,,,,84704263,81318771,0.960032,21171,467,
+20261204_131851,exact,new,rome3,grafo10150.95,data/benchmarks/rome3/grafo10150.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731206,,,,,77880500,74663129,0.958688,24610,362,
+20261204_131851,exact,new,rome3,grafo10166.98,data/benchmarks/rome3/grafo10166.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1528.337461,,,,,73712684,70668336,0.958700,20991,465,0
+20261204_131851,exact,new,rome3,grafo10167.96,data/benchmarks/rome3/grafo10167.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631365,,,,,50140706,48044336,0.958190,20953,466,
+20261204_131851,exact,new,rome3,grafo10172.99,data/benchmarks/rome3/grafo10172.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.934765,,,,,52597991,50493810,0.959995,21093,466,
+20261204_131851,exact,new,rome3,grafo10174.95,data/benchmarks/rome3/grafo10174.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.734361,,,,,56262690,53964305,0.959149,20971,467,
+20261204_131851,exact,new,rome3,grafo10180.98,data/benchmarks/rome3/grafo10180.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.990821,,,,,62180852,59610136,0.958657,20992,470,0
+20261204_131851,exact,new,rome3,grafo10183.100,data/benchmarks/rome3/grafo10183.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831976,,,,,82721574,79358610,0.959346,20970,468,
+20261204_131851,exact,new,rome3,grafo10194.97,data/benchmarks/rome3/grafo10194.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832253,,,,,85068989,81505785,0.958114,21079,469,
+20261204_131851,exact,new,rome3,grafo10197.96,data/benchmarks/rome3/grafo10197.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1521.307142,,,,,80785182,77497851,0.959308,21030,465,0
+20261204_131851,exact,new,rome3,grafo10206.97,data/benchmarks/rome3/grafo10206.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.133452,,,,,69268034,66422923,0.958926,24602,366,
+20261204_131851,exact,new,rome3,grafo10208.98,data/benchmarks/rome3/grafo10208.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.033516,,,,,54793078,52590999,0.959811,21220,466,
+20261204_131851,exact,new,rome3,grafo10213.99,data/benchmarks/rome3/grafo10213.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631869,,,,,57458487,55061128,0.958277,20856,472,
+20261204_131851,exact,new,rome3,grafo10217.99,data/benchmarks/rome3/grafo10217.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032104,,,,,53539629,51364458,0.959373,21013,465,
+20261204_131851,exact,new,rome3,grafo10224.95,data/benchmarks/rome3/grafo10224.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731642,,,,,62894998,60228996,0.957612,20880,471,
+20261204_131851,exact,new,rome3,grafo10225.99,data/benchmarks/rome3/grafo10225.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831776,,,,,78527215,75323416,0.959201,21079,468,
+20261204_131851,exact,new,rome3,grafo10227.96,data/benchmarks/rome3/grafo10227.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832341,,,,,73011693,70047377,0.959399,24800,364,
+20261204_131851,exact,new,rome3,grafo10228.95,data/benchmarks/rome3/grafo10228.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832395,,,,,80241974,77011382,0.959739,21115,464,
+20261204_131851,exact,new,rome3,grafo10240.97,data/benchmarks/rome3/grafo10240.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.826222,,,,,82614242,79239028,0.959145,21054,466,
+20261204_131851,exact,new,rome3,grafo10243.95,data/benchmarks/rome3/grafo10243.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831530,,,,,80343012,77076618,0.959344,21127,471,
+20261204_131851,exact,new,rome3,grafo10246.96,data/benchmarks/rome3/grafo10246.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832430,,,,,78301988,75041683,0.958362,20924,466,
+20261204_131851,exact,new,rome3,grafo10248.100,data/benchmarks/rome3/grafo10248.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831488,,,,,78577345,75328998,0.958661,21944,353,
+20261204_131851,exact,new,rome3,grafo10249.94,data/benchmarks/rome3/grafo10249.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.133010,,,,,63689364,61154427,0.960198,24617,364,
+20261204_131851,exact,new,rome3,grafo10252.96,data/benchmarks/rome3/grafo10252.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.034873,,,,,56705066,54318084,0.957905,21062,472,
+20261204_131851,exact,new,rome3,grafo10257.100,data/benchmarks/rome3/grafo10257.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732021,,,,,55041070,52770020,0.958739,21853,354,
+20261204_131851,exact,new,rome3,grafo10258.96,data/benchmarks/rome3/grafo10258.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.133216,,,,,54496689,52236456,0.958525,21057,466,
+20261204_131851,exact,new,rome3,grafo10268.97,data/benchmarks/rome3/grafo10268.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831313,,,,,74950072,71838472,0.958484,20891,470,
+20261204_131851,exact,new,rome3,grafo10271.100,data/benchmarks/rome3/grafo10271.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.804204,,,,,79515148,76191036,0.958195,20950,466,
+20261204_131851,exact,new,rome3,grafo10274.99,data/benchmarks/rome3/grafo10274.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831483,,,,,88147073,84524206,0.958900,20965,469,
+20261204_131851,exact,new,rome3,grafo10287.92,data/benchmarks/rome3/grafo10287.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.937290,,,,,84869713,81376807,0.958844,28098,264,0
+20261204_131851,exact,new,rome3,grafo10294.100,data/benchmarks/rome3/grafo10294.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.733798,,,,,61562965,59139332,0.960632,21153,468,
+20261204_131851,exact,new,rome3,grafo10295.95,data/benchmarks/rome3/grafo10295.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933741,,,,,54627244,52440131,0.959963,20884,467,
+20261204_131851,exact,new,rome3,grafo10308.96,data/benchmarks/rome3/grafo10308.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933366,,,,,53814080,51610142,0.959045,22081,348,
+20261204_131851,exact,new,rome3,grafo10311.91,data/benchmarks/rome3/grafo10311.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032492,,,,,56240847,53847845,0.957451,28359,260,
+20261204_131851,exact,new,rome3,grafo10316.100,data/benchmarks/rome3/grafo10316.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731412,,,,,70750195,67825378,0.958660,20882,464,
+20261204_131851,exact,new,rome3,grafo10321.97,data/benchmarks/rome3/grafo10321.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.805023,,,,,77052520,73881950,0.958852,21132,467,
+20261204_131851,exact,new,rome3,grafo10322.97,data/benchmarks/rome3/grafo10322.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.820285,,,,,78492634,75308285,0.959431,20870,467,0
+20261204_131851,exact,new,rome3,grafo10323.97,data/benchmarks/rome3/grafo10323.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.820928,,,,,78983382,75733456,0.958853,24626,361,
+20261204_131851,exact,new,rome3,grafo10329.97,data/benchmarks/rome3/grafo10329.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.380707,,,,,75085991,71931058,0.957982,20959,467,0
+20261204_131851,exact,new,rome3,grafo10331.100,data/benchmarks/rome3/grafo10331.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831886,,,,,81891567,78578871,0.959548,21064,467,
+20261204_131851,exact,new,rome3,grafo10348.99,data/benchmarks/rome3/grafo10348.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732225,,,,,70453258,67617088,0.959744,21062,465,
+20261204_131851,exact,new,rome3,grafo10349.94,data/benchmarks/rome3/grafo10349.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731630,,,,,78426915,75186717,0.958685,24660,367,
+20261204_131851,exact,new,rome3,grafo10358.95,data/benchmarks/rome3/grafo10358.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932954,,,,,51586579,49486346,0.959287,20909,467,
+20261204_131851,exact,new,rome3,grafo10360.93,data/benchmarks/rome3/grafo10360.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.611216,,,,,57105825,54708834,0.958025,27985,262,
+20261204_131851,exact,new,rome3,grafo10361.97,data/benchmarks/rome3/grafo10361.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933233,,,,,52130136,49989199,0.958931,21005,467,
+20261204_131851,exact,new,rome3,grafo10363.98,data/benchmarks/rome3/grafo10363.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1525.030234,,,,,53669702,51440561,0.958466,22052,353,0
+20261204_131851,exact,new,rome3,grafo10366.99,data/benchmarks/rome3/grafo10366.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832106,,,,,77134222,73872226,0.957710,20862,469,
+20261204_131851,exact,new,rome3,grafo10379.95,data/benchmarks/rome3/grafo10379.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832030,,,,,79247829,75914437,0.957937,20996,467,
+20261204_131851,exact,new,rome3,grafo10380.98,data/benchmarks/rome3/grafo10380.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831655,,,,,81901136,78544319,0.959014,21016,471,
+20261204_131851,exact,new,rome3,grafo10386.99,data/benchmarks/rome3/grafo10386.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.337018,,,,,76395191,73193915,0.958096,20915,466,
+20261204_131851,exact,new,rome3,grafo10390.95,data/benchmarks/rome3/grafo10390.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.033407,,,,,58228021,55809294,0.958461,20986,468,
+20261204_131851,exact,new,rome3,grafo10411.98,data/benchmarks/rome3/grafo10411.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631645,,,,,55325672,53043320,0.958747,24626,367,
+20261204_131851,exact,new,rome3,grafo10413.93,data/benchmarks/rome3/grafo10413.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931607,,,,,50332222,48247962,0.958590,24541,366,
+20261204_131851,exact,new,rome3,grafo10414.98,data/benchmarks/rome3/grafo10414.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.693008,,,,,59174294,56727616,0.958653,20878,466,0
+20261204_131851,exact,new,rome3,grafo10422.97,data/benchmarks/rome3/grafo10422.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.810127,,,,,79441568,76159044,0.958680,21033,466,
+20261204_131851,exact,new,rome3,grafo10427.95,data/benchmarks/rome3/grafo10427.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.667913,,,,,78811783,75555807,0.958687,21880,345,0
+20261204_131851,exact,new,rome3,grafo10429.100,data/benchmarks/rome3/grafo10429.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731901,,,,,77768838,74633928,0.959689,21026,468,
+20261204_131851,exact,new,rome3,grafo10431.95,data/benchmarks/rome3/grafo10431.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.400004,,,,,75600863,72486144,0.958800,20982,466,0
+20261204_131851,exact,new,rome3,grafo10433.97,data/benchmarks/rome3/grafo10433.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.305489,,,,,79638714,76372114,0.958982,24626,358,0
+20261204_131851,exact,new,rome3,grafo10437.97,data/benchmarks/rome3/grafo10437.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.918555,,,,,79874720,76426743,0.956833,21957,352,0
+20261204_131851,exact,new,rome3,grafo10440.93,data/benchmarks/rome3/grafo10440.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831532,,,,,82216086,78771252,0.958100,21927,346,
+20261204_131851,exact,new,rome3,grafo10448.98,data/benchmarks/rome3/grafo10448.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.335136,,,,,74608685,71515724,0.958544,22179,354,
+20261204_131851,exact,new,rome3,grafo10451.95,data/benchmarks/rome3/grafo10451.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931465,,,,,55175706,52962819,0.959894,21032,469,
+20261204_131851,exact,new,rome3,grafo10464.96,data/benchmarks/rome3/grafo10464.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1767.254233,,,,,,,,28240,263,
+20261204_131851,exact,new,rome3,grafo10481.95,data/benchmarks/rome3/grafo10481.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.033749,,,,,62270251,59759974,0.959687,19260,340,
+20261204_131851,exact,new,rome3,grafo10490.99,data/benchmarks/rome3/grafo10490.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731539,,,,,75216956,72160915,0.959370,21047,467,
+20261204_131851,exact,new,rome3,grafo10495.97,data/benchmarks/rome3/grafo10495.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832182,,,,,84578461,81131991,0.959251,20966,465,
+20261204_131851,exact,new,rome3,grafo10503.100,data/benchmarks/rome3/grafo10503.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1516.601161,,,,,77006254,73768264,0.957952,20928,467,0
+20261204_131851,exact,new,rome3,grafo10506.98,data/benchmarks/rome3/grafo10506.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731594,,,,,83907047,80507051,0.959479,20986,468,
+20261204_131851,exact,new,rome3,grafo10507.93,data/benchmarks/rome3/grafo10507.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.033366,,,,,63008802,60453986,0.959453,24679,362,
+20261204_131851,exact,new,rome3,grafo10517.93,data/benchmarks/rome3/grafo10517.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933017,,,,,55081629,52849447,0.959475,20955,463,
+20261204_131851,exact,new,rome3,grafo10518.94,data/benchmarks/rome3/grafo10518.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932412,,,,,57192194,54885644,0.959670,20980,469,
+20261204_131851,exact,new,rome3,grafo10520.99,data/benchmarks/rome3/grafo10520.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.934293,,,,,56770066,54461192,0.959329,21000,469,
+20261204_131851,exact,new,rome3,grafo10524.97,data/benchmarks/rome3/grafo10524.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.447506,,,,,72996383,70038283,0.959476,28298,262,0
+20261204_131851,exact,new,rome3,grafo10526.97,data/benchmarks/rome3/grafo10526.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.488559,,,,,76078132,72912774,0.958393,21039,470,0
+20261204_131851,exact,new,rome3,grafo10528.98,data/benchmarks/rome3/grafo10528.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831665,,,,,83330588,79866854,0.958434,21008,470,
+20261204_131851,exact,new,rome3,grafo10529.98,data/benchmarks/rome3/grafo10529.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.828291,,,,,84785532,81312352,0.959036,20956,470,
+20261204_131851,exact,new,rome3,grafo10542.100,data/benchmarks/rome3/grafo10542.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.806278,,,,,86185654,82561891,0.957954,20949,476,
+20261204_131851,exact,new,rome3,grafo10557.98,data/benchmarks/rome3/grafo10557.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.668590,,,,,79622303,76327902,0.958625,24594,364,0
+20261204_131851,exact,new,rome3,grafo10558.97,data/benchmarks/rome3/grafo10558.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.808465,,,,,83266325,79775773,0.958080,20867,468,
+20261204_131851,exact,new,rome3,grafo10559.98,data/benchmarks/rome3/grafo10559.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831972,,,,,81737335,78313330,0.958110,20927,469,
+20261204_131851,exact,new,rome3,grafo10561.97,data/benchmarks/rome3/grafo10561.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932794,,,,,57177948,54881115,0.959830,24514,363,
+20261204_131851,exact,new,rome3,grafo10571.93,data/benchmarks/rome3/grafo10571.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931236,,,,,59947617,57408558,0.957645,24462,366,
+20261204_131851,exact,new,rome3,grafo10573.93,data/benchmarks/rome3/grafo10573.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1772.753376,,,,,,,,21830,352,
+20261204_131851,exact,new,rome3,grafo10580.98,data/benchmarks/rome3/grafo10580.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1525.096852,,,,,55536950,53265245,0.959096,21040,470,0
+20261204_131851,exact,new,rome3,grafo10594.94,data/benchmarks/rome3/grafo10594.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732084,,,,,78875578,75650159,0.959108,21130,467,
+20261204_131851,exact,new,rome3,grafo10607.94,data/benchmarks/rome3/grafo10607.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731730,,,,,80882349,77557160,0.958889,24528,367,
+20261204_131851,exact,new,rome3,grafo10609.100,data/benchmarks/rome3/grafo10609.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732293,,,,,85522618,82104647,0.960034,21082,466,
+20261204_131851,exact,new,rome3,grafo10610.95,data/benchmarks/rome3/grafo10610.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1525.681904,,,,,77057445,73835761,0.958191,20948,465,0
+20261204_131851,exact,new,rome3,grafo10611.94,data/benchmarks/rome3/grafo10611.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032110,,,,,61741916,59115625,0.957463,19345,336,
+20261204_131851,exact,new,rome3,grafo10613.96,data/benchmarks/rome3/grafo10613.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932592,,,,,54506378,52268665,0.958946,21098,472,
+20261204_131851,exact,new,rome3,grafo10614.92,data/benchmarks/rome3/grafo10614.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931836,,,,,56781895,54455628,0.959032,24685,367,
+20261204_131851,exact,new,rome3,grafo10627.96,data/benchmarks/rome3/grafo10627.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.661132,,,,,56916461,54572733,0.958822,21104,466,0
+20261204_131851,exact,new,rome3,grafo10629.100,data/benchmarks/rome3/grafo10629.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.728973,,,,,79087844,75793405,0.958345,21091,469,
+20261204_131851,exact,new,rome3,grafo10631.98,data/benchmarks/rome3/grafo10631.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.718412,,,,,73928799,70854188,0.958411,20918,467,
+20261204_131851,exact,new,rome3,grafo10636.95,data/benchmarks/rome3/grafo10636.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731034,,,,,76625181,73515729,0.959420,20913,467,
+20261204_131851,exact,new,rome3,grafo10641.99,data/benchmarks/rome3/grafo10641.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831769,,,,,79008543,75756315,0.958837,20944,472,
+20261204_131851,exact,new,rome3,grafo10645.95,data/benchmarks/rome3/grafo10645.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1525.756836,,,,,75999378,72798694,0.957885,22014,353,0
+20261204_131851,exact,new,rome3,grafo10647.98,data/benchmarks/rome3/grafo10647.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731695,,,,,75405642,72363421,0.959655,21047,466,
+20261204_131851,exact,new,rome3,grafo10672.98,data/benchmarks/rome3/grafo10672.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831948,,,,,82622845,79244787,0.959115,21023,468,
+20261204_131851,exact,new,rome3,grafo10673.93,data/benchmarks/rome3/grafo10673.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.712975,,,,,74537297,71550448,0.959928,19353,336,0
+20261204_131851,exact,new,rome3,grafo10675.95,data/benchmarks/rome3/grafo10675.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831354,,,,,54536552,52370281,0.960279,20936,468,
+20261204_131851,exact,new,rome3,grafo10679.100,data/benchmarks/rome3/grafo10679.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032151,,,,,59385787,56947549,0.958942,24642,367,
+20261204_131851,exact,new,rome3,grafo10680.95,data/benchmarks/rome3/grafo10680.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931637,,,,,57093192,54748491,0.958932,21882,350,
+20261204_131851,exact,new,rome3,grafo10687.96,data/benchmarks/rome3/grafo10687.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.330290,,,,,63084324,60453540,0.958297,21064,468,
+20261204_131851,exact,new,rome3,grafo10705.97,data/benchmarks/rome3/grafo10705.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832306,,,,,81433867,78108868,0.959169,20927,470,
+20261204_131851,exact,new,rome3,grafo10709.98,data/benchmarks/rome3/grafo10709.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.442211,,,,,83736816,80396582,0.960110,21089,469,0
+20261204_131851,exact,new,rome3,grafo10718.98,data/benchmarks/rome3/grafo10718.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.278993,,,,,85142206,81674868,0.959276,19400,337,0
+20261204_131851,exact,new,rome3,grafo10719.96,data/benchmarks/rome3/grafo10719.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1524.087962,,,,,72939013,69949810,0.959018,21075,467,0
+20261204_131851,exact,new,rome3,grafo10720.96,data/benchmarks/rome3/grafo10720.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933984,,,,,54728761,52552736,0.960240,22076,347,
+20261204_131851,exact,new,rome3,grafo10725.99,data/benchmarks/rome3/grafo10725.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.034685,,,,,59103245,56636986,0.958272,24681,369,
+20261204_131851,exact,new,rome3,grafo10738.96,data/benchmarks/rome3/grafo10738.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032553,,,,,56935842,54657261,0.959980,22021,351,
+20261204_131851,exact,new,rome3,grafo10741.92,data/benchmarks/rome3/grafo10741.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731743,,,,,72464218,69517111,0.959330,20872,467,
+20261204_131851,exact,new,rome3,grafo10744.96,data/benchmarks/rome3/grafo10744.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831657,,,,,79394646,76162788,0.959294,24620,356,
+20261204_131851,exact,new,rome3,grafo10757.96,data/benchmarks/rome3/grafo10757.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831524,,,,,83243199,79870680,0.959486,20981,468,
+20261204_131851,exact,new,rome3,grafo10762.99,data/benchmarks/rome3/grafo10762.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831588,,,,,80316360,76898652,0.957447,21125,472,
+20261204_131851,exact,new,rome3,grafo10764.96,data/benchmarks/rome3/grafo10764.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832090,,,,,85416851,81871380,0.958492,20953,469,
+20261204_131851,exact,new,rome3,grafo10777.100,data/benchmarks/rome3/grafo10777.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832460,,,,,81760237,78500214,0.960127,20963,466,
+20261204_131851,exact,new,rome3,grafo10786.100,data/benchmarks/rome3/grafo10786.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732650,,,,,80856716,77595312,0.959664,20944,467,
+20261204_131851,exact,new,rome3,grafo10788.98,data/benchmarks/rome3/grafo10788.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731546,,,,,84397104,80968115,0.959371,21029,467,
+20261204_131851,exact,new,rome3,grafo10793.95,data/benchmarks/rome3/grafo10793.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032573,,,,,61715489,59138409,0.958243,20868,469,
+20261204_131851,exact,new,rome3,grafo10794.100,data/benchmarks/rome3/grafo10794.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831850,,,,,53863525,51664011,0.959165,24574,361,
+20261204_131851,exact,new,rome3,grafo10803.99,data/benchmarks/rome3/grafo10803.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631204,,,,,55771299,53494024,0.959168,20994,469,
+20261204_131851,exact,new,rome3,grafo10805.98,data/benchmarks/rome3/grafo10805.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.131922,,,,,56939298,54602914,0.958967,21056,468,
+20261204_131851,exact,new,rome3,grafo10809.99,data/benchmarks/rome3/grafo10809.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831926,,,,,83003590,79603106,0.959032,20967,469,
+20261204_131851,exact,new,rome3,grafo10813.93,data/benchmarks/rome3/grafo10813.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.189181,,,,,88167690,84570881,0.959205,21978,349,0
+20261204_131851,exact,new,rome3,grafo10815.97,data/benchmarks/rome3/grafo10815.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.710068,,,,,85081597,81563439,0.958650,22099,350,
+20261204_131851,exact,new,rome3,grafo10817.96,data/benchmarks/rome3/grafo10817.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.771613,,,,,80914502,77549595,0.958414,21970,351,0
+20261204_131851,exact,new,rome3,grafo10822.97,data/benchmarks/rome3/grafo10822.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.031789,,,,,64186326,61512226,0.958338,21107,467,
+20261204_131851,exact,new,rome3,grafo10823.96,data/benchmarks/rome3/grafo10823.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.938875,,,,,56123448,53766794,0.958009,24620,360,0
+20261204_131851,exact,new,rome3,grafo10828.97,data/benchmarks/rome3/grafo10828.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032833,,,,,59267297,56832283,0.958915,20953,464,
+20261204_131851,exact,new,rome3,grafo10833.98,data/benchmarks/rome3/grafo10833.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932240,,,,,55636641,53339805,0.958717,21044,471,
+20261204_131851,exact,new,rome3,grafo10837.95,data/benchmarks/rome3/grafo10837.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.266933,,,,,80674037,77408819,0.959526,22114,348,0
+20261204_131851,exact,new,rome3,grafo10848.94,data/benchmarks/rome3/grafo10848.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.245961,,,,,83460764,80083315,0.959532,28271,262,0
+20261204_131851,exact,new,rome3,grafo10851.95,data/benchmarks/rome3/grafo10851.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831847,,,,,82211120,78820216,0.958754,21043,469,
+20261204_131851,exact,new,rome3,grafo10867.95,data/benchmarks/rome3/grafo10867.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831702,,,,,83961427,80452932,0.958213,21030,472,
+20261204_131851,exact,new,rome3,grafo10869.96,data/benchmarks/rome3/grafo10869.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.949135,,,,,82144018,78780345,0.959052,20981,463,0
+20261204_131851,exact,new,rome3,grafo10871.95,data/benchmarks/rome3/grafo10871.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.726889,,,,,88767783,84929734,0.956763,21822,354,0
+20261204_131851,exact,new,rome3,grafo10873.97,data/benchmarks/rome3/grafo10873.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731431,,,,,81019512,77655762,0.958482,21133,471,
+20261204_131851,exact,new,rome3,grafo10894.97,data/benchmarks/rome3/grafo10894.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.310904,,,,,79227248,75938826,0.958494,20983,464,
+20261204_131851,exact,new,rome3,grafo10895.98,data/benchmarks/rome3/grafo10895.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.034593,,,,,61277993,58736553,0.958526,24466,368,
+20261204_131851,exact,new,rome3,grafo10899.96,data/benchmarks/rome3/grafo10899.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732665,,,,,61175601,58652974,0.958764,19296,336,
+20261204_131851,exact,new,rome3,grafo10900.93,data/benchmarks/rome3/grafo10900.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.132355,,,,,61389446,58826233,0.958247,21076,466,
+20261204_131851,exact,new,rome3,grafo10913.97,data/benchmarks/rome3/grafo10913.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1526.502136,,,,,58233458,55848652,0.959047,24526,364,0
+20261204_131851,exact,new,rome3,grafo10915.97,data/benchmarks/rome3/grafo10915.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.566161,,,,,81035184,77653104,0.958264,20972,470,0
+20261204_131851,exact,new,rome3,grafo10916.95,data/benchmarks/rome3/grafo10916.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.528040,,,,,91901683,87943031,0.956925,28214,259,0
+20261204_131851,exact,new,rome3,grafo10923.97,data/benchmarks/rome3/grafo10923.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.499842,,,,,85704060,82141574,0.958433,20924,467,0
+20261204_131851,exact,new,rome3,grafo10925.95,data/benchmarks/rome3/grafo10925.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.332607,,,,,78248893,74948784,0.957825,22059,350,
+20261204_131851,exact,new,rome3,grafo10927.95,data/benchmarks/rome3/grafo10927.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.031947,,,,,60376705,57868998,0.958466,20989,468,
+20261204_131851,exact,new,rome3,grafo10934.95,data/benchmarks/rome3/grafo10934.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932218,,,,,56323351,54030078,0.959284,20948,468,
+20261204_131851,exact,new,rome3,grafo10935.94,data/benchmarks/rome3/grafo10935.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.431550,,,,,53781420,51660561,0.960565,21932,348,
+20261204_131851,exact,new,rome3,grafo10936.98,data/benchmarks/rome3/grafo10936.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.267650,,,,,62117947,59497873,0.957821,21925,352,0
+20261204_131851,exact,new,rome3,grafo10944.96,data/benchmarks/rome3/grafo10944.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.957811,,,,,79165841,75989922,0.959883,22029,347,0
+20261204_131851,exact,new,rome3,grafo10949.95,data/benchmarks/rome3/grafo10949.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.716123,,,,,82069262,78709538,0.959062,20892,468,
+20261204_131851,exact,new,rome3,grafo10951.97,data/benchmarks/rome3/grafo10951.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832039,,,,,86198624,82461048,0.956640,19201,341,
+20261204_131851,exact,new,rome3,grafo10955.94,data/benchmarks/rome3/grafo10955.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1524.866667,,,,,73201333,70187013,0.958822,24702,365,0
+20261204_131851,exact,new,rome3,grafo10959.97,data/benchmarks/rome3/grafo10959.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831696,,,,,86594229,82985228,0.958323,20851,473,
+20261204_131851,exact,new,rome3,grafo10960.98,data/benchmarks/rome3/grafo10960.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731318,,,,,78772854,75570011,0.959341,20984,469,
+20261204_131851,exact,new,rome3,grafo10966.96,data/benchmarks/rome3/grafo10966.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731398,,,,,84241403,80849811,0.959740,21100,465,
+20261204_131851,exact,new,rome3,grafo10969.98,data/benchmarks/rome3/grafo10969.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.232525,,,,,74808313,71721262,0.958734,20968,469,
+20261204_131851,exact,new,rome3,grafo10980.95,data/benchmarks/rome3/grafo10980.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933920,,,,,62409923,59877027,0.959415,19242,337,
+20261204_131851,exact,new,rome3,grafo10984.98,data/benchmarks/rome3/grafo10984.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932273,,,,,51587098,49510193,0.959740,21035,468,
+20261204_131851,exact,new,rome3,grafo10987.96,data/benchmarks/rome3/grafo10987.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032538,,,,,56366284,54045693,0.958830,21027,469,
+20261204_131851,exact,new,rome3,grafo10990.96,data/benchmarks/rome3/grafo10990.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831655,,,,,77769317,74637354,0.959728,21010,464,
+20261204_131851,exact,new,rome3,grafo10991.97,data/benchmarks/rome3/grafo10991.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1528.727493,,,,,80342875,77004210,0.958445,21007,474,0
+20261204_131851,exact,new,rome3,grafo10996.97,data/benchmarks/rome3/grafo10996.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.811187,,,,,89611430,85969436,0.959358,20882,468,
+20261204_131851,exact,new,rome3,grafo10999.92,data/benchmarks/rome3/grafo10999.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.573831,,,,,77874935,74695447,0.959172,24609,366,0
+20261204_131851,exact,new,rome3,grafo11002.96,data/benchmarks/rome3/grafo11002.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.132665,,,,,66778959,64016241,0.958629,21046,470,
+20261204_131851,exact,new,rome3,grafo11006.97,data/benchmarks/rome3/grafo11006.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932428,,,,,62618916,60106197,0.959873,21025,465,
+20261204_131851,exact,new,rome3,grafo11012.96,data/benchmarks/rome3/grafo11012.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.934522,,,,,52483089,50322536,0.958833,21092,464,
+20261204_131851,exact,new,rome3,grafo11017.97,data/benchmarks/rome3/grafo11017.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.632099,,,,,55345748,53030563,0.958169,22005,351,
+20261204_131851,exact,new,rome3,grafo11021.96,data/benchmarks/rome3/grafo11021.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.711735,,,,,68376442,65478122,0.957612,20978,469,
+20261204_131851,exact,new,rome3,grafo11033.94,data/benchmarks/rome3/grafo11033.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.803384,,,,,87844131,84131377,0.957735,19314,339,
+20261204_131851,exact,new,rome3,grafo11034.95,data/benchmarks/rome3/grafo11034.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831677,,,,,77128134,73934770,0.958597,21026,468,
+20261204_131851,exact,new,rome3,grafo11038.100,data/benchmarks/rome3/grafo11038.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831530,,,,,75992202,72953007,0.960006,21005,467,
+20261204_131851,exact,new,rome3,grafo11040.95,data/benchmarks/rome3/grafo11040.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831930,,,,,82674582,79353744,0.959832,20916,465,
+20261204_131851,exact,new,rome3,grafo11051.100,data/benchmarks/rome3/grafo11051.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.773177,,,,,81463861,78035380,0.957914,20976,466,0
+20261204_131851,exact,new,rome3,grafo11052.97,data/benchmarks/rome3/grafo11052.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731691,,,,,77240603,74142566,0.959891,21067,470,
+20261204_131851,exact,new,rome3,grafo11057.96,data/benchmarks/rome3/grafo11057.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.827306,,,,,80753031,77336720,0.957694,20988,467,
+20261204_131851,exact,new,rome3,grafo11062.99,data/benchmarks/rome3/grafo11062.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.133359,,,,,62991064,60347200,0.958028,21991,353,
+20261204_131851,exact,new,rome3,grafo11066.96,data/benchmarks/rome3/grafo11066.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.933032,,,,,59926825,57434584,0.958412,21997,351,
+20261204_131851,exact,new,rome3,grafo11090.93,data/benchmarks/rome3/grafo11090.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032552,,,,,55511363,53129428,0.957091,28050,266,
+20261204_131851,exact,new,rome3,grafo11092.97,data/benchmarks/rome3/grafo11092.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032261,,,,,51085886,49018939,0.959540,21044,466,
+20261204_131851,exact,new,rome3,grafo11094.98,data/benchmarks/rome3/grafo11094.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831732,,,,,84145556,80696015,0.959005,20953,467,
+20261204_131851,exact,new,rome3,grafo11097.96,data/benchmarks/rome3/grafo11097.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831478,,,,,87676721,84057678,0.958723,20996,469,
+20261204_131851,exact,new,rome3,grafo11098.96,data/benchmarks/rome3/grafo11098.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.296862,,,,,82196150,78878370,0.959636,20958,461,0
+20261204_131851,exact,new,rome3,grafo11104.95,data/benchmarks/rome3/grafo11104.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832024,,,,,81811535,78509460,0.959638,20916,466,
+20261204_131851,exact,new,rome3,grafo11118.99,data/benchmarks/rome3/grafo11118.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.964171,,,,,69867644,66912268,0.957700,21930,352,0
+20261204_131851,exact,new,rome3,grafo11132.95,data/benchmarks/rome3/grafo11132.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.734632,,,,,67580547,64813727,0.959059,21075,471,
+20261204_131851,exact,new,rome3,grafo11135.95,data/benchmarks/rome3/grafo11135.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731549,,,,,55189539,52882548,0.958199,24516,366,
+20261204_131851,exact,new,rome3,grafo11141.95,data/benchmarks/rome3/grafo11141.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.158496,,,,,58935599,56486360,0.958442,21093,470,0
+20261204_131851,exact,new,rome3,grafo11150.99,data/benchmarks/rome3/grafo11150.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832236,,,,,82322274,78911446,0.958567,20994,467,
+20261204_131851,exact,new,rome3,grafo11152.98,data/benchmarks/rome3/grafo11152.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.397282,,,,,81738677,78386845,0.958993,20939,461,0
+20261204_131851,exact,new,rome3,grafo11154.95,data/benchmarks/rome3/grafo11154.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.641273,,,,,82914532,79368702,0.957235,21003,473,0
+20261204_131851,exact,new,rome3,grafo11174.91,data/benchmarks/rome3/grafo11174.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.026420,,,,,89948021,86119989,0.957442,28284,259,0
+20261204_131851,exact,new,rome3,grafo11177.98,data/benchmarks/rome3/grafo11177.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.708900,,,,,81266650,77967846,0.959408,21175,470,
+20261204_131851,exact,new,rome3,grafo11184.93,data/benchmarks/rome3/grafo11184.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.112018,,,,,87858548,84265554,0.959105,19471,337,0
+20261204_131851,exact,new,rome3,grafo11186.93,data/benchmarks/rome3/grafo11186.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.806771,,,,,86227887,82657578,0.958594,24573,367,0
+20261204_131851,exact,new,rome3,grafo11188.99,data/benchmarks/rome3/grafo11188.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931981,,,,,85337065,81864166,0.959304,20993,466,
+20261204_131851,exact,new,rome3,grafo11203.100,data/benchmarks/rome3/grafo11203.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032485,,,,,58685679,56293089,0.959230,21043,472,
+20261204_131851,exact,new,rome3,grafo11217.95,data/benchmarks/rome3/grafo11217.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032356,,,,,58153742,55791583,0.959381,20944,470,
+20261204_131851,exact,new,rome3,grafo11219.94,data/benchmarks/rome3/grafo11219.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731804,,,,,56379453,54124960,0.960012,21037,469,
+20261204_131851,exact,new,rome3,grafo11222.93,data/benchmarks/rome3/grafo11222.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1515.873544,,,,,75615348,72572528,0.959759,22094,351,0
+20261204_131851,exact,new,rome3,grafo11232.92,data/benchmarks/rome3/grafo11232.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.490483,,,,,87028179,83285085,0.956990,21007,472,0
+20261204_131851,exact,new,rome3,grafo11233.93,data/benchmarks/rome3/grafo11233.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831995,,,,,91822937,87939858,0.957711,21954,351,
+20261204_131851,exact,new,rome3,grafo11248.99,data/benchmarks/rome3/grafo11248.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831373,,,,,89992837,86247643,0.958383,20795,470,
+20261204_131851,exact,new,rome3,grafo11270.93,data/benchmarks/rome3/grafo11270.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.035942,,,,,76256383,73048593,0.957934,21865,353,0
+20261204_131851,exact,new,rome3,grafo11272.99,data/benchmarks/rome3/grafo11272.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.132420,,,,,62047172,59398928,0.957319,21051,469,
+20261204_131851,exact,new,rome3,grafo11287.93,data/benchmarks/rome3/grafo11287.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032135,,,,,62031478,59485326,0.958954,21015,471,
+20261204_131851,exact,new,rome3,grafo11305.99,data/benchmarks/rome3/grafo11305.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631559,,,,,54464492,52255122,0.959435,24612,363,
+20261204_131851,exact,new,rome3,grafo11316.99,data/benchmarks/rome3/grafo11316.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.431987,,,,,65961101,63281020,0.959369,20929,467,
+20261204_131851,exact,new,rome3,grafo11355.92,data/benchmarks/rome3/grafo11355.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.885131,,,,,82737485,79337368,0.958905,24495,366,0
+20261204_131851,exact,new,rome3,grafo11367.92,data/benchmarks/rome3/grafo11367.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.050566,,,,,91974193,87967809,0.956440,28232,260,0
+20261204_131851,exact,new,rome3,grafo11380.97,data/benchmarks/rome3/grafo11380.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831914,,,,,86873757,83283390,0.958671,21133,468,
+20261204_131851,exact,new,rome3,grafo11381.92,data/benchmarks/rome3/grafo11381.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.021572,,,,,88111840,84492523,0.958924,21999,350,0
+20261204_131851,exact,new,rome3,grafo11390.90,data/benchmarks/rome3/grafo11390.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1528.300477,,,,,88221800,84632491,0.959315,24483,362,0
+20261204_131851,exact,new,rome3,grafo11393.92,data/benchmarks/rome3/grafo11393.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832592,,,,,82789465,79444569,0.959598,21048,470,
+20261204_131851,exact,new,rome3,grafo11404.92,data/benchmarks/rome3/grafo11404.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832625,,,,,88381716,84718178,0.958549,21993,354,
+20261204_131851,exact,new,rome3,grafo11419.92,data/benchmarks/rome3/grafo11419.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831637,,,,,77803646,74529181,0.957914,21984,354,
+20261204_131851,exact,new,rome3,grafo11433.92,data/benchmarks/rome3/grafo11433.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.031771,,,,,63687865,61056939,0.958690,21050,466,
+20261204_131851,exact,new,rome3,grafo11453.91,data/benchmarks/rome3/grafo11453.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1632.510201,,,,,,,,24825,365,
+20261204_131851,exact,new,rome3,grafo11471.91,data/benchmarks/rome3/grafo11471.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1514.208036,,,,,19983985,19173389,0.959438,24647,365,0
+20261204_131851,exact,new,rome3,grafo11506.91,data/benchmarks/rome3/grafo11506.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.764303,,,,,60610990,58135260,0.959154,21890,347,0
+20261204_131851,exact,new,rome3,grafo11557.95,data/benchmarks/rome3/grafo11557.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731753,,,,,86083204,82530735,0.958732,21059,469,
+20261204_131851,exact,new,rome3,grafo11602.95,data/benchmarks/rome3/grafo11602.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1516.924628,,,,,84515219,80997658,0.958380,21017,469,0
+20261204_131851,exact,new,rome3,grafo11624.96,data/benchmarks/rome3/grafo11624.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732139,,,,,86933824,83344303,0.958710,24651,364,
+20261204_131851,exact,new,rome3,grafo11657.100,data/benchmarks/rome3/grafo11657.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.232080,,,,,86989136,83520881,0.960130,21087,467,
+20261204_131851,exact,new,rome3,grafo3158.98,data/benchmarks/rome3/grafo3158.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.011910,,,,,58619605,56216011,0.958997,21053,468,
+20261204_131851,exact,new,rome3,grafo3184.91,data/benchmarks/rome3/grafo3184.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.031638,,,,,69028784,66171894,0.958613,21950,348,
+20261204_131851,exact,new,rome3,grafo3482.98,data/benchmarks/rome3/grafo3482.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032391,,,,,62875123,60299281,0.959032,21080,467,
+20261204_131851,exact,new,rome3,grafo3699.99,data/benchmarks/rome3/grafo3699.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.830905,,,,,78323566,75126098,0.959176,20969,466,
+20261204_131851,exact,new,rome3,grafo6278.98,data/benchmarks/rome3/grafo6278.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831703,,,,,82653273,79216782,0.958423,20896,469,
+20261204_131851,exact,new,rome3,grafo6585.97,data/benchmarks/rome3/grafo6585.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832767,,,,,91321805,87583558,0.959065,20914,468,
+20261204_131851,exact,new,rome3,grafo6654.87,data/benchmarks/rome3/grafo6654.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.958071,,,,,93437373,89319867,0.955933,28195,255,0
+20261204_131851,exact,new,rome3,grafo6660.98,data/benchmarks/rome3/grafo6660.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732273,,,,,84648543,81230929,0.959626,21011,465,
+20261204_131851,exact,new,rome3,grafo6999.94,data/benchmarks/rome3/grafo6999.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.642738,,,,,89287698,85422393,0.956710,19311,340,0
+20261204_131851,exact,new,rome3,grafo7101.86,data/benchmarks/rome3/grafo7101.86.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.347887,,,,,89159877,85380753,0.957614,19339,338,0
+20261204_131851,exact,new,rome3,grafo7223.40,data/benchmarks/rome3/grafo7223.40.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1528.940433,,,,,88349900,84680431,0.958467,20963,468,0
+20261204_131851,exact,new,rome3,grafo7418.99,data/benchmarks/rome3/grafo7418.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831974,,,,,76214630,73140220,0.959661,21065,464,
+20261204_131851,exact,new,rome3,grafo7587.95,data/benchmarks/rome3/grafo7587.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032474,,,,,54338285,52038120,0.957670,21860,346,
+20261204_131851,exact,new,rome3,grafo7637.99,data/benchmarks/rome3/grafo7637.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.132624,,,,,60707847,58232279,0.959222,24619,363,
+20261204_131851,exact,new,rome3,grafo7771.95,data/benchmarks/rome3/grafo7771.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.103829,,,,,52582341,50426987,0.959010,20997,470,
+20261204_131851,exact,new,rome3,grafo7777.87,data/benchmarks/rome3/grafo7777.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.419312,,,,,82277814,78828624,0.958079,28102,259,0
+20261204_131851,exact,new,rome3,grafo7793.98,data/benchmarks/rome3/grafo7793.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.810008,,,,,91382694,87598010,0.958584,20999,470,
+20261204_131851,exact,new,rome3,grafo7910.88,data/benchmarks/rome3/grafo7910.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731555,,,,,84957417,81448977,0.958704,22059,349,
+20261204_131851,exact,new,rome3,grafo7978.90,data/benchmarks/rome3/grafo7978.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.835046,,,,,93358849,89538543,0.959079,28138,256,0
+20261204_131851,exact,new,rome3,grafo8000.99,data/benchmarks/rome3/grafo8000.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.029520,,,,,66029557,63364097,0.959632,20907,466,
+20261204_131851,exact,new,rome3,grafo8035.98,data/benchmarks/rome3/grafo8035.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.931596,,,,,62024359,59441547,0.958358,20988,470,
+20261204_131851,exact,new,rome3,grafo8108.85,data/benchmarks/rome3/grafo8108.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.630658,,,,,57346900,54961704,0.958408,28200,265,
+20261204_131851,exact,new,rome3,grafo8189.85,data/benchmarks/rome3/grafo8189.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032329,,,,,64853522,62077374,0.957194,28150,261,
+20261204_131851,exact,new,rome3,grafo8201.85,data/benchmarks/rome3/grafo8201.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.106078,,,,,81986545,78551307,0.958100,28370,263,0
+20261204_131851,exact,new,rome3,grafo8206.90,data/benchmarks/rome3/grafo8206.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.692997,,,,,84285058,80891170,0.959733,28143,264,0
+20261204_131851,exact,new,rome3,grafo8207.88,data/benchmarks/rome3/grafo8207.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.451069,,,,,89605353,85836982,0.957945,28087,260,0
+20261204_131851,exact,new,rome3,grafo8218.92,data/benchmarks/rome3/grafo8218.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.961558,,,,,89802545,85999796,0.957654,19255,337,0
+20261204_131851,exact,new,rome3,grafo8221.94,data/benchmarks/rome3/grafo8221.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.131092,,,,,85120590,81450991,0.956889,22066,354,
+20261204_131851,exact,new,rome3,grafo8224.100,data/benchmarks/rome3/grafo8224.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831307,,,,,86877584,83197604,0.957642,21047,473,
+20261204_131851,exact,new,rome3,grafo8330.88,data/benchmarks/rome3/grafo8330.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.710248,,,,,87036883,83358617,0.957739,22032,352,0
+20261204_131851,exact,new,rome3,grafo8342.97,data/benchmarks/rome3/grafo8342.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.812424,,,,,89036206,85311043,0.958161,20929,471,
+20261204_131851,exact,new,rome3,grafo8348.99,data/benchmarks/rome3/grafo8348.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.232982,,,,,70707950,67752132,0.958197,20943,467,
+20261204_131851,exact,new,rome3,grafo8378.99,data/benchmarks/rome3/grafo8378.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1529.597488,,,,,55705788,53467803,0.959825,21116,470,0
+20261204_131851,exact,new,rome3,grafo8465.85,data/benchmarks/rome3/grafo8465.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.993500,,,,,72700865,69690509,0.958593,28288,260,0
+20261204_131851,exact,new,rome3,grafo8476.95,data/benchmarks/rome3/grafo8476.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.132903,,,,,64614378,61952271,0.958800,20997,468,
+20261204_131851,exact,new,rome3,grafo8487.87,data/benchmarks/rome3/grafo8487.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.141562,,,,,89090990,85488511,0.959564,28153,261,0
+20261204_131851,exact,new,rome3,grafo8500.89,data/benchmarks/rome3/grafo8500.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.653730,,,,,101049134,96789580,0.957847,19334,337,0
+20261204_131851,exact,new,rome3,grafo8531.88,data/benchmarks/rome3/grafo8531.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.011541,,,,,96439020,92307334,0.957158,28125,263,0
+20261204_131851,exact,new,rome3,grafo8543.87,data/benchmarks/rome3/grafo8543.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.169902,,,,,98713313,94531844,0.957640,28178,258,0
+20261204_131851,exact,new,rome3,grafo8564.100,data/benchmarks/rome3/grafo8564.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631095,,,,,58889464,56490338,0.959261,21140,468,
+20261204_131851,exact,new,rome3,grafo8581.94,data/benchmarks/rome3/grafo8581.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.031593,,,,,70859687,67830319,0.957248,19221,342,
+20261204_131851,exact,new,rome3,grafo8585.91,data/benchmarks/rome3/grafo8585.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1525.729009,,,,,63489596,60765412,0.957092,21896,353,0
+20261204_131851,exact,new,rome3,grafo8620.86,data/benchmarks/rome3/grafo8620.86.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.819778,,,,,64489854,61893685,0.959743,19432,338,0
+20261204_131851,exact,new,rome3,grafo8655.95,data/benchmarks/rome3/grafo8655.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732474,,,,,84593286,81084165,0.958518,21093,466,
+20261204_131851,exact,new,rome3,grafo8701.90,data/benchmarks/rome3/grafo8701.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.527413,,,,,88874277,85181511,0.958450,24556,366,0
+20261204_131851,exact,new,rome3,grafo8712.90,data/benchmarks/rome3/grafo8712.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.732560,,,,,93982430,89946611,0.957058,27991,261,0
+20261204_131851,exact,new,rome3,grafo8720.100,data/benchmarks/rome3/grafo8720.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1528.120060,,,,,85106160,81498363,0.957608,20970,471,0
+20261204_131851,exact,new,rome3,grafo8751.87,data/benchmarks/rome3/grafo8751.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.655799,,,,,94526767,90603134,0.958492,28127,255,0
+20261204_131851,exact,new,rome3,grafo8776.96,data/benchmarks/rome3/grafo8776.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.296828,,,,,90798156,87018791,0.958376,28190,267,0
+20261204_131851,exact,new,rome3,grafo8778.90,data/benchmarks/rome3/grafo8778.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731456,,,,,90271853,86514772,0.958380,21875,352,
+20261204_131851,exact,new,rome3,grafo8779.88,data/benchmarks/rome3/grafo8779.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.932818,,,,,85021051,81414255,0.957578,21940,351,
+20261204_131851,exact,new,rome3,grafo8784.94,data/benchmarks/rome3/grafo8784.94.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732210,,,,,69769409,66879422,0.958578,24730,366,
+20261204_131851,exact,new,rome3,grafo8790.97,data/benchmarks/rome3/grafo8790.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731188,,,,,65143490,62492797,0.959310,20925,464,
+20261204_131851,exact,new,rome3,grafo8792.98,data/benchmarks/rome3/grafo8792.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.632163,,,,,64942780,62344597,0.959993,21182,465,
+20261204_131851,exact,new,rome3,grafo8800.93,data/benchmarks/rome3/grafo8800.93.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.273441,,,,,63825133,61170429,0.958407,24619,365,0
+20261204_131851,exact,new,rome3,grafo8803.96,data/benchmarks/rome3/grafo8803.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.810806,,,,,93333731,89535867,0.959309,21071,467,
+20261204_131851,exact,new,rome3,grafo8808.91,data/benchmarks/rome3/grafo8808.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.791883,,,,,98007970,93986289,0.958966,28157,263,0
+20261204_131851,exact,new,rome3,grafo8814.88,data/benchmarks/rome3/grafo8814.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.408378,,,,,88340100,84802116,0.959950,21918,346,0
+20261204_131851,exact,new,rome3,grafo8817.88,data/benchmarks/rome3/grafo8817.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.207485,,,,,85503642,81945629,0.958388,21871,355,
+20261204_131851,exact,new,rome3,grafo8824.91,data/benchmarks/rome3/grafo8824.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731913,,,,,63854769,61288670,0.959814,19292,334,
+20261204_131851,exact,new,rome3,grafo8830.88,data/benchmarks/rome3/grafo8830.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731827,,,,,69627024,66646122,0.957188,21759,352,
+20261204_131851,exact,new,rome3,grafo8842.89,data/benchmarks/rome3/grafo8842.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.110387,,,,,68995321,66077351,0.957708,19327,340,
+20261204_131851,exact,new,rome3,grafo8855.100,data/benchmarks/rome3/grafo8855.100.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1515.229588,,,,,70515516,67469392,0.956802,20884,471,0
+20261204_131851,exact,new,rome3,grafo8858.92,data/benchmarks/rome3/grafo8858.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.415158,,,,,91145159,87294924,0.957757,21931,350,0
+20261204_131851,exact,new,rome3,grafo8875.98,data/benchmarks/rome3/grafo8875.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.730034,,,,,85110286,81610929,0.958884,21036,464,
+20261204_131851,exact,new,rome3,grafo8876.88,data/benchmarks/rome3/grafo8876.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.926953,,,,,89075967,85418187,0.958936,22028,351,0
+20261204_131851,exact,new,rome3,grafo8885.88,data/benchmarks/rome3/grafo8885.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.420697,,,,,94951434,90913398,0.957473,28018,258,0
+20261204_131851,exact,new,rome3,grafo8887.89,data/benchmarks/rome3/grafo8887.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.238493,,,,,93414335,89565847,0.958802,22049,353,0
+20261204_131851,exact,new,rome3,grafo8890.95,data/benchmarks/rome3/grafo8890.95.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732163,,,,,89153974,85391107,0.957794,21922,352,
+20261204_131851,exact,new,rome3,grafo8902.89,data/benchmarks/rome3/grafo8902.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.056018,,,,,97348317,93147534,0.956848,28137,258,0
+20261204_131851,exact,new,rome3,grafo8908.96,data/benchmarks/rome3/grafo8908.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1522.095396,,,,,74580531,71545855,0.959310,20958,466,0
+20261204_131851,exact,new,rome3,grafo8919.92,data/benchmarks/rome3/grafo8919.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1521.441389,,,,,71858151,68825524,0.957797,28139,263,0
+20261204_131851,exact,new,rome3,grafo8941.90,data/benchmarks/rome3/grafo8941.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.631869,,,,,60342899,57826562,0.958299,28295,262,
+20261204_131851,exact,new,rome3,grafo8952.90,data/benchmarks/rome3/grafo8952.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1527.081010,,,,,70997819,67920678,0.956659,24569,364,0
+20261204_131851,exact,new,rome3,grafo8954.91,data/benchmarks/rome3/grafo8954.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.732518,,,,,80547293,77161947,0.957971,21092,473,
+20261204_131851,exact,new,rome3,grafo8956.92,data/benchmarks/rome3/grafo8956.92.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.797651,,,,,100644544,96599672,0.959810,19361,334,0
+20261204_131851,exact,new,rome3,grafo8959.90,data/benchmarks/rome3/grafo8959.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.831902,,,,,102103859,97792117,0.957771,19355,340,
+20261204_131851,exact,new,rome3,grafo8968.90,data/benchmarks/rome3/grafo8968.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.878030,,,,,97231893,93233674,0.958880,28255,258,0
+20261204_131851,exact,new,rome3,grafo8991.99,data/benchmarks/rome3/grafo8991.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.332519,,,,,77684199,74471369,0.958642,21086,472,
+20261204_131851,exact,new,rome3,grafo8993.87,data/benchmarks/rome3/grafo8993.87.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731558,,,,,63106077,60543416,0.959391,21907,352,
+20261204_131851,exact,new,rome3,grafo9004.85,data/benchmarks/rome3/grafo9004.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.632128,,,,,58276230,55922721,0.959615,19286,337,
+20261204_131851,exact,new,rome3,grafo9042.98,data/benchmarks/rome3/grafo9042.98.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.804905,,,,,76605258,73482948,0.959242,21069,465,
+20261204_131851,exact,new,rome3,grafo9054.99,data/benchmarks/rome3/grafo9054.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.805753,,,,,83455533,80014301,0.958766,20984,465,
+20261204_131851,exact,new,rome3,grafo9056.96,data/benchmarks/rome3/grafo9056.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.832108,,,,,94741237,90831308,0.958730,21022,473,
+20261204_131851,exact,new,rome3,grafo9338.86,data/benchmarks/rome3/grafo9338.86.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.645492,,,,,92203189,88334991,0.958047,28313,264,0
+20261204_131851,exact,new,rome3,grafo9346.91,data/benchmarks/rome3/grafo9346.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.441644,,,,,95854140,91751427,0.957198,28261,259,0
+20261204_131851,exact,new,rome3,grafo9432.89,data/benchmarks/rome3/grafo9432.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.045833,,,,,95879636,91821894,0.957679,19280,340,0
+20261204_131851,exact,new,rome3,grafo9497.85,data/benchmarks/rome3/grafo9497.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.455748,,,,,95039806,91116042,0.958715,28062,256,0
+20261204_131851,exact,new,rome3,grafo9581.91,data/benchmarks/rome3/grafo9581.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1517.748418,,,,,89260300,85493744,0.957803,24592,358,0
+20261204_131851,exact,new,rome3,grafo9585.86,data/benchmarks/rome3/grafo9585.86.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.651043,,,,,95080355,91071815,0.957841,19426,338,0
+20261204_131851,exact,new,rome3,grafo9597.96,data/benchmarks/rome3/grafo9597.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1523.110956,,,,,80021883,76699608,0.958483,19221,338,0
+20261204_131851,exact,new,rome3,grafo9611.89,data/benchmarks/rome3/grafo9611.89.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731794,,,,,65632754,63004493,0.959955,21046,471,
+20261204_131851,exact,new,rome3,grafo9635.99,data/benchmarks/rome3/grafo9635.99.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032927,,,,,59677268,57285915,0.959929,21052,465,
+20261204_131851,exact,new,rome3,grafo9706.88,data/benchmarks/rome3/grafo9706.88.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1531.032999,,,,,59686247,57207966,0.958478,19364,337,
+20261204_131851,exact,new,rome3,grafo9784.85,data/benchmarks/rome3/grafo9784.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.462671,,,,,93183866,89323966,0.958578,19252,342,0
+20261204_131851,exact,new,rome3,grafo9824.85,data/benchmarks/rome3/grafo9824.85.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.184354,,,,,97431205,93457366,0.959214,28123,259,0
+20261204_131851,exact,new,rome3,grafo9908.91,data/benchmarks/rome3/grafo9908.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1520.600153,,,,,99572206,95487014,0.958973,28320,258,0
+20261204_131851,exact,new,rome3,grafo9936.90,data/benchmarks/rome3/grafo9936.90.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1519.839070,,,,,95143848,91169713,0.958230,21875,352,0
+20261204_131851,exact,new,rome3,grafo9939.96,data/benchmarks/rome3/grafo9939.96.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1524.532694,,,,,75169199,72087686,0.959006,28123,259,0
+20261204_131851,exact,new,rome3,grafo9948.91,data/benchmarks/rome3/grafo9948.91.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1530.731960,,,,,70648182,67888324,0.960935,21977,348,
+20261204_131851,exact,new,rome3,grafo9962.97,data/benchmarks/rome3/grafo9962.97.txt,DXZ,DXZ,,1,,,,1,0,24,timeout,,1518.917090,,,,,74378197,71290237,0.958483,21961,354,0

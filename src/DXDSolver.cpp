@@ -3,6 +3,10 @@
 
 #include <numeric>
 #include <stdexcept>
+#ifdef __linux__
+#include <sys/resource.h>
+#include <unistd.h>
+#endif
 
 namespace {
 
@@ -28,44 +32,6 @@ size_t selectMinimumAreaBlock(const vector<Block>& blocks) {
         }
     }
     return best;
-}
-
-size_t selectMaximumAreaBlock(const vector<Block>& blocks) {
-    size_t best = 0;
-    for (size_t i = 1; i < blocks.size(); ++i) {
-        const size_t area = blockArea(blocks[i]);
-        const size_t bestArea = blockArea(blocks[best]);
-        const bool tieBreak =
-            area == bestArea &&
-            (blocks[i].rows.size() < blocks[best].rows.size() ||
-             (blocks[i].rows.size() == blocks[best].rows.size() &&
-              (blocks[i].cols.size() < blocks[best].cols.size() ||
-               (blocks[i].cols.size() == blocks[best].cols.size() &&
-                !blocks[i].rows.empty() && !blocks[best].rows.empty() &&
-                *blocks[i].rows.begin() < *blocks[best].rows.begin()))));
-        if (area > bestArea || tieBreak) {
-            best = i;
-        }
-    }
-    return best;
-}
-
-void configureDXDBfsThresholdBlocks(
-    vector<Block>& blocks,
-    uint64_t stopThreshold,
-    bool allBlocks) {
-    if (allBlocks || blocks.empty()) return;
-
-    const size_t minimum = selectMinimumAreaBlock(blocks);
-    const size_t maximum = selectMaximumAreaBlock(blocks);
-    for (size_t i = 0; i < blocks.size(); ++i) {
-        const uint64_t area =
-            static_cast<uint64_t>(blockArea(blocks[i]));
-        const bool selected =
-            i == minimum || i == maximum;
-        blocks[i].decompositionStopped =
-            !selected || area <= stopThreshold;
-    }
 }
 
 size_t selectInitialProbeBlock(const vector<Block>& blocks,
@@ -132,14 +98,16 @@ public:
             });
         for (int i : taskOrder) {
             Task task;
-            task.block = std::move(blocks[i]);
+            // runGroup waits for all tasks. Borrowing avoids allocating a copy
+            // of each block when a worker pops its task under memory pressure.
+            task.block = &blocks[i];
             task.policy = std::move(policies[i]);
             task.depth = parentDepth + 1;
             task.index = i;
             task.group = group;
             if (collectStats) {
-                task.rows = task.block.rows.size();
-                task.cols = task.block.cols.size();
+                task.rows = task.block->rows.size();
+                task.cols = task.block->cols.size();
             }
             if (count == 1) {
                 execute(task);
@@ -157,8 +125,12 @@ public:
             }
         }
 
-        if (collectStats) logTaskGroup(group, parentDepth, count);
+        if (collectStats) {
+            owner_.currentSearchState().mergeStatsFrom(group->searchStats);
+            logTaskGroup(group, parentDepth, count);
+        }
 
+        if (owner_.memoryLimitReached) throw std::bad_alloc();
         if (group->timeout.load(std::memory_order_acquire)) {
             throw std::runtime_error("Time bound broken");
         }
@@ -193,12 +165,14 @@ private:
         vector<shared_ptr<DNNFNode>> nodes;
         bool collectStats = false;
         vector<ThreadRunStats> taskStats;
+        std::mutex statsMutex;
+        SearchState searchStats;
     };
 
     struct Task {
         Task() = default;
 
-        Block block;
+        Block* block = nullptr;
         DecompositionPolicy policy;
         int depth = 0;
         int index = 0;
@@ -209,13 +183,36 @@ private:
 
     void ensureQueue() {
         if (queue_) return;
-        queue_ = std::make_unique<ParallelTaskQueue<Task>>(
-            threadCount_,
-            [this](Task& task) { execute(task); });
+        try {
+            queue_ = std::make_unique<ParallelTaskQueue<Task>>(
+                threadCount_, [this](Task& task) { execute(task); });
+        } catch (const std::system_error& e) {
+            if (e.code() == std::errc::not_enough_memory) throw std::bad_alloc();
+#ifdef __linux__
+            // EAGAIN can also mean a thread quota. Check address-space pressure
+            // before attributing a thread startup failure to the memory limit.
+            rlimit address{}, stack{};
+            unsigned long pages = 0;
+            if (e.code() == std::errc::resource_unavailable_try_again &&
+                getrlimit(RLIMIT_AS, &address) == 0 &&
+                getrlimit(RLIMIT_STACK, &stack) == 0 &&
+                address.rlim_cur != RLIM_INFINITY &&
+                (std::ifstream("/proc/self/statm") >> pages)) {
+                const auto stackBytes = stack.rlim_cur == RLIM_INFINITY
+                    ? 2UL * 1024 * 1024 : stack.rlim_cur;
+                const auto used = pages * sysconf(_SC_PAGESIZE);
+                if (used + (threadCount_ - 1) * stackBytes >= address.rlim_cur) {
+                    throw std::bad_alloc();
+                }
+            }
+#endif
+            throw;
+        }
     }
 
     void execute(Task& task) {
-        if (task.group->failure.load(std::memory_order_acquire) ||
+        if (owner_.memoryLimitReached ||
+            task.group->failure.load(std::memory_order_acquire) ||
             task.group->timeout.load(std::memory_order_acquire)) {
             task.group->pending.fetch_sub(1, std::memory_order_acq_rel);
             return;
@@ -233,7 +230,7 @@ private:
         activeDecompositionPolicy = &task.policy;
 
         try {
-            auto result = owner_.DXD(task.block, task.depth);
+            auto result = owner_.DXD(*task.block, task.depth);
             if (result.first.isZero()) {
                 task.group->failure.store(
                     true, std::memory_order_release);
@@ -241,6 +238,8 @@ private:
                 task.group->results[task.index] = std::move(result.first);
                 task.group->nodes[task.index] = std::move(result.second);
             }
+        } catch (const std::bad_alloc&) {
+            owner_.memoryLimitReached = true;
         } catch (const std::runtime_error& e) {
             if (std::string(e.what()).find("Time bound") !=
                 std::string::npos) {
@@ -303,6 +302,8 @@ private:
             stats.removedRowsClearCalls =
                 taskState.mutation.removedRowsClearCalls;
             task.group->taskStats[task.index] = std::move(stats);
+            std::lock_guard<std::mutex> lock(task.group->statsMutex);
+            task.group->searchStats.mergeStatsFrom(taskState);
         }
         activeDecompositionPolicy = previousPolicy;
         activeSearchState = previousState;
@@ -958,15 +959,39 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::parallelSearchUseOmp(
 }
 
 
-// DXD DynDXD
+int DanceDNNF::buildZDDNode(int row, int lo, int hi) {
+    auto& stats = mainSearchState;
+    const size_t before = zddNodes.size();
+    const int id = zddNodes.makeNode(row, lo, hi,
+        stats.collectStats ? &stats.nodeLookupSeconds : nullptr,
+        stats.collectStats ? &stats.nodeInsertSeconds : nullptr);
+    if (stats.collectStats) {
+        ++stats.nodeLookups;
+        if (zddNodes.size() == before) {
+            ++stats.nodeLookupHits;
+        } else {
+            ++stats.nodeInserts;
+            ++stats.nodesAllocated;
+        }
+    }
+    return id;
+}
+
 std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int depth) {
-    
+    return search<shared_ptr<DNNFNode>>(block, depth);
+}
+
+template<class NodeRef>
+std::pair<DNNFResult, NodeRef> DanceDNNF::search(Block& block, int depth) {
+    constexpr bool compactZDD = std::is_same_v<NodeRef, int>;
+    if (memoryLimitReached.load(std::memory_order_relaxed)) throw std::bad_alloc();
     if(timer.timeBoundBroken()) {
         throw std::runtime_error("Time bound broken");
     }
 
     if (isDXZMode() ? isSolved() : block.cols.empty()) {
-        return {DNNFResult(1), T};
+        if constexpr (compactZDD) return {DNNFResult(1), 1};
+        else return {DNNFResult(1), T};
     }
 
     vector<int> stateCols;
@@ -985,7 +1010,7 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
     CacheKey state{stateHash, std::move(stateCols), isDXZMode()};
 
     DNNFResult cachedCount(0);
-    shared_ptr<DNNFNode> cachedNode;
+    NodeRef cachedNode{};
     if (getCachedResult(state, cachedCount, cachedNode)) {
         return {cachedCount, cachedNode};
     }
@@ -998,26 +1023,105 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
         stateMetrics.chooseColumnSeconds += elapsedSeconds(chooseColumnStart);
         ++stateMetrics.chooseColumnCalls;
     }
+    NodeRef x{};
+    if constexpr (!compactZDD) x = F;
     if (!choose || choose->size <= 0) {
         if (!isDXZMode() && isCCETTCallBudgetExhausted()) {
             stopCCForETTCallBudget();
         }
-        setCachedResult(state, DNNFResult(0), F);
-        return {DNNFResult(0), F};
+        setCachedResult(state, DNNFResult(0), x);
+        return {DNNFResult(0), x};
     }
 
-    if (block.bfsStopArea > 0 && bfsCallCounter) {
-        const uint64_t activeRows = block.trackBfsRows
-            ? block.activeRowCount : static_cast<uint64_t>(block.rows.size());
-        const uint64_t area = activeRows * static_cast<uint64_t>(block.cols.size());
-        if (area > block.bfsStopArea) {
-            bfsCallCounter->fetch_add(1, std::memory_order_relaxed);
-            if (componentQueryCallCounter) {
-                componentQueryCallCounter->fetch_add(1, std::memory_order_relaxed);
-            }
+    if constexpr (!compactZDD) {
+        if (auto split = tryDecompose(block, depth)) {
+            setCachedResult(state, split->first, split->second);
+            return std::move(*split);
         }
     }
 
+    DNNFResult totalResult(0);
+    // DXZ uses the dancing links directly and never queries active row sets.
+    const bool maintainRows = !isDXZMode() &&
+        currentDecompositionPolicy().phase != CCProbePhase::Disabled;
+
+    set<int> deleted_rows;
+    timedCoverInBlock(choose->col, block, deleted_rows, maintainRows);
+
+    const bool dynamicUpdated = shouldMaintainDynamicEtt();
+
+    if (dynamicUpdated) DecUpdateCC(deleted_rows);
+    if (isCCETTCallBudgetExhausted()) stopCCForETTCallBudget();
+
+    Node* curC = choose->down;
+    bool rowCovered = false;
+    bool rowEttUpdated = false;
+    set<int> deleted_rows_;
+
+    auto restoreCurrentFrame = [&]() {
+        if (rowCovered) {
+            Node* curR = curC->left;
+            while (curR != curC) {
+                timedUncoverInBlock(curR->col, block, maintainRows);
+                curR = curR->left;
+            }
+            if (rowEttUpdated) IncUpdateCC(deleted_rows_);
+            rowEttUpdated = false;
+            rowCovered = false;
+        }
+        timedUncoverInBlock(choose->col, block, maintainRows);
+        if (dynamicUpdated) IncUpdateCC(deleted_rows);
+    };
+
+    try {
+        while (curC != choose) {
+            Node* curR = curC->right;
+            deleted_rows_.clear();
+
+            while (curR != curC) {
+                timedCoverInBlock(curR->col, block, deleted_rows_, maintainRows);
+                curR = curR->right;
+            }
+
+            rowEttUpdated = shouldMaintainDynamicEtt();
+            if (rowEttUpdated) DecUpdateCC(deleted_rows_);
+            rowCovered = true;
+
+            auto [result, sub_node] = search<NodeRef>(block, depth + 1);
+
+            if (!result.isZero()) {
+                if constexpr (compactZDD) {
+                    x = buildZDDNode(curC->row, x, sub_node);
+                } else {
+                    x = buildDecisionNode(curC->row, x, sub_node);
+                }
+                totalResult = totalResult + result;
+            }
+
+            curR = curC->left;
+            while (curR != curC) {
+                timedUncoverInBlock(curR->col, block, maintainRows);
+                curR = curR->left;
+            }
+            if (rowEttUpdated) IncUpdateCC(deleted_rows_);
+            rowEttUpdated = false;
+            rowCovered = false;
+
+            curC = curC->down;
+        }
+    } catch (...) {
+        restoreCurrentFrame();
+        throw;
+    }
+    timedUncoverInBlock(choose->col, block, maintainRows);
+    if (dynamicUpdated) IncUpdateCC(deleted_rows);
+
+    setCachedResult(state, totalResult, x);
+    return {totalResult, x};
+}
+
+std::optional<std::pair<DNNFResult, shared_ptr<DNNFNode>>>
+DanceDNNF::tryDecompose(Block& block, int depth) {
     // 是否分解查询
     bool shouldProbe = false;
     // 是否使用动态分解
@@ -1027,12 +1131,8 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
 
     if (isDXDMode()) {
         if (!block.decompositionStopped) {
-            if (dxdBfsPolicy == DXDBfsPolicy::Always ||
-                !decompositionStopThresholdReady.load(
-                    std::memory_order_acquire)) {
-                shouldProbe = true;
-            } else if (isBelowDecompositionStopThreshold(
-                           static_cast<uint64_t>(blockArea(block)))) {
+            if (dxdBfsPolicy == DXDBfsPolicy::Threshold &&
+                isBelowDecompositionStopThreshold(blockArea(block))) {
                 block.decompositionStopped = true;
                 dxdThresholdStops.fetch_add(1, std::memory_order_relaxed);
             } else {
@@ -1140,10 +1240,6 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
             } else if (!decompositionStopThresholdReady.load(std::memory_order_acquire)) {
                 initializeSingleBlockStopThreshold(static_cast<uint64_t>(blockArea(InitBlock)));
             }
-
-            if (curBlock.size() > 1) {
-                configureDXDBfsThresholdBlocks(curBlock, decompositionStopThresholdValue(), !isParallelSearch || collectCCExperimentStats);
-            }
         }
 
         if (!initialProbe && isDynDXD()) {
@@ -1195,10 +1291,7 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
                 decompResult = serialSearch(curBlock, depth, std::move(policies));
             }
 
-            auto [result, decompNode] = decompResult;
-
-            setCachedResult(state, result, decompNode);
-            return {result, decompNode};
+            return decompResult;
         }
 
         if (initialProbe && !curBlock.empty()) {
@@ -1212,89 +1305,14 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
 
     }
 
-    DNNFResult totalResult(0);
-    shared_ptr<DNNFNode> x = F;
-
-    const bool maintainRows = currentDecompositionPolicy().phase != CCProbePhase::Disabled;
-
-    set<int> deleted_rows;
-    std::clock_t coverStart = std::clock(); 
-    timedCoverInBlock(choose->col, block, deleted_rows, maintainRows);
-    if (collectCCTime || collectCCExperimentStats) addCCCpuTicks(coverStart, coverCpuTicks);
-
-    const bool dynamicUpdated = shouldMaintainDynamicEtt();
-
-    if (dynamicUpdated) DecUpdateCC(deleted_rows);
-    if (isCCETTCallBudgetExhausted()) stopCCForETTCallBudget();
-
-    Node* curC = choose->down;
-    bool rowCovered = false;
-    bool rowEttUpdated = false;
-    set<int> deleted_rows_;
-
-    auto restoreCurrentFrame = [&]() {
-        if (rowCovered) {
-            Node* curR = curC->left;
-            while (curR != curC) {
-                timedUncoverInBlock(curR->col, block, maintainRows);
-                curR = curR->left;
-            }
-            if (rowEttUpdated) IncUpdateCC(deleted_rows_);
-            rowEttUpdated = false;
-            rowCovered = false;
-        }
-        timedUncoverInBlock(choose->col, block, maintainRows);
-        if (dynamicUpdated) IncUpdateCC(deleted_rows);
-    };
-
-    try {
-        while(curC != choose) {
-
-        Node* curR = curC->right;
-        deleted_rows_.clear();
-
-        coverStart = std::clock();
-        while (curR != curC) {
-            timedCoverInBlock(curR->col, block, deleted_rows_, maintainRows);
-            curR = curR->right;
-        }
-        if (collectCCTime || collectCCExperimentStats) addCCCpuTicks(coverStart, coverCpuTicks);
-
-        rowEttUpdated = shouldMaintainDynamicEtt();
-        if (rowEttUpdated) DecUpdateCC(deleted_rows_);
-        rowCovered = true;
- 
-        auto [result, sub_node] = DXD(block, depth + 1);
-
-        if(!result.isZero()) {
-            x = buildDecisionNode(curC->row, x, sub_node);
-            totalResult = totalResult + result;
-        }
-        
-        curR = curC->left;
-        while (curR != curC) {
-            timedUncoverInBlock(curR->col, block, maintainRows);
-            curR = curR->left;
-        }
-        if (rowEttUpdated) IncUpdateCC(deleted_rows_);
-        rowEttUpdated = false;
-        rowCovered = false;
-
-        curC = curC->down;
-        }
-    } catch (...) {
-        restoreCurrentFrame();
-        throw;
-    }
-    timedUncoverInBlock(choose->col, block, maintainRows);
-    if (dynamicUpdated) IncUpdateCC(deleted_rows);
-
-    setCachedResult(state, totalResult, x);
-    return {totalResult, x};
+    return std::nullopt;
 }
 
 size_t DanceDNNF::countZDDSize() const {
- 
+    // Each nonzero child is linked into the running low chain. A completed
+    // search therefore retains every interned decision under its root.
+    if (isDXZMode()) return zddRoot < 0 ? 0 : zddNodes.size();
+
     if (!rootDNNF) {
         return 0;
     }
@@ -1372,7 +1390,7 @@ void DanceDNNF::logCCExperimentStats(bool complete, bool quick) {
     if (isDXDMode()) {
         logger.logLine("CC Stats DXD Vertex Sum: " + std::to_string(stats.bfsVertexSum));
         logger.logLine("CC Stats DXD Edge Sum: " + std::to_string(stats.bfsEdgeSum));
-        logger.logLine("CC Stats DXD BFS CPU: " + std::to_string(ticksToSeconds(ccBfsCpuTicks + coverCpuTicks)));
+        logger.logLine("CC Stats DXD BFS CPU: " + std::to_string(ticksToSeconds(ccBfsCpuTicks)));
         return;
     }
 
@@ -1452,8 +1470,6 @@ void DanceDNNF::startDXD() {
     ccIncrementCpuTicks.store(0, std::memory_order_relaxed);
     resetCCBfsWallTime();
     dxdBfsCalls.store(0, std::memory_order_relaxed);
-    bfsCallCounter = nullptr;
-    componentQueryCallCounter = nullptr;
     dxdMultiSplits.store(0, std::memory_order_relaxed);
     dxdThresholdStops.store(0, std::memory_order_relaxed);
     if (collectCCExperimentStats) ccExperimentStats.reset();
@@ -1464,6 +1480,7 @@ void DanceDNNF::startDXD() {
     activeSearchState = nullptr;
     activeDecompositionPolicy = nullptr;
     mainSearchState.reset(collectDetailedSearchStats());
+    memoryLimitReached = false;
     taskScheduler_.reset();
     try{
         if (isDXDMode() && isParallelSearch) {
@@ -1477,14 +1494,23 @@ void DanceDNNF::startDXD() {
         timer.markStartTime();
         auto start = std::chrono::high_resolution_clock::now();
 
-        auto [ResSols, compiledRoot] = DXD(InitBlock, 1);
-        rootDNNF = compiledRoot;
+        DNNFResult ResSols;
+        if (isDXZMode()) {
+            zddRoot = -1;
+            zddCache.clear();
+            zddNodes = ZDDNodePool{};
+            std::tie(ResSols, zddRoot) = search<int>(InitBlock, 1);
+            createdDNNFNodes.store(zddNodes.size(), std::memory_order_relaxed);
+        } else {
+            std::tie(ResSols, rootDNNF) = DXD(InitBlock, 1);
+        }
 
         auto end = std::chrono::high_resolution_clock::now();
         timer.markStopTime();
         taskScheduler_.reset();
 
         searchTime = std::chrono::duration_cast<std::chrono::duration<double>>(end - start).count();
+        const size_t zddSize = isDXZMode() ? countZDDSize() : 0;
         logger.logLine("Time: " + std::to_string(searchTime) + " s");
         if (collectDetailedSearchStats()) {
             logSearchStateStats(isDXZMode() ? "dxz" : "dxd", mainSearchState);
@@ -1517,10 +1543,24 @@ void DanceDNNF::startDXD() {
         }
 
         if (isDXZMode()) {
-            size_t zdd_size = countZDDSize();
-            logger.logLine("ZDD Size: " + std::to_string(zdd_size));
+            logger.logLine("ZDD Size: " + std::to_string(zddSize));
         } else if (!skipDNNFSize) {
             logger.logLine("DNNF Size: " + std::to_string(countDNNFNodes()));
+        }
+        return;
+    } catch (const std::bad_alloc&) {
+        memoryLimitReached = true;
+        taskScheduler_.reset();
+        timer.markStopTime();
+        searchTime = timer.getElapsedTime();
+        logger.logLine("Time: " + std::to_string(searchTime) + " s");
+        logCCExperimentStats(false);
+        logSearchStateStats(isDXZMode() ? "dxz" : "dxd", mainSearchState);
+        logger.logLine("Max Blocks: " + std::to_string(MAX_B_COUNT.load()));
+        if (isDXDMode()) {
+            logger.logLine("DXD BFS Calls: " + std::to_string(dxdBfsCalls.load()));
+            logger.logLine("DXD Multi Splits: " + std::to_string(dxdMultiSplits.load()));
+            logger.logLine("DXD Threshold Stops: " + std::to_string(dxdThresholdStops.load()));
         }
         return;
     } catch (std::runtime_error &e) {
@@ -1540,7 +1580,7 @@ void DanceDNNF::startDXD() {
             logger.logLine("DXZ搜索超时: " + message);
         } else {
             if (collectCCTime || collectCCExperimentStats) {
-                logger.logLine("DXD BFS CC Time: " + std::to_string(ticksToSeconds(ccBfsCpuTicks + coverCpuTicks)) + " s");
+                logger.logLine("DXD BFS CC Time: " + std::to_string(ticksToSeconds(ccBfsCpuTicks)) + " s");
             }
             logger.logLine("DXD搜索超时: " + message);
         }
@@ -1975,7 +2015,7 @@ static void enumerateDFS(
 // ─────────────────────────────────────────────────────────────────────────────
 void DanceDNNF::printAllSolutions(ostream& out, size_t max_sols) const {
  
-    if (!rootDNNF) {
+    if (!rootDNNF && zddRoot < 0) {
         out << "[printAllSolutions] rootDNNF is not set."
                " Run startDXD() or startMultiThreadDXD() first.\n";
         return;
@@ -1990,20 +2030,32 @@ void DanceDNNF::printAllSolutions(ostream& out, size_t max_sols) const {
  
     size_t count = 0;
     vector<int> hi_path;
-    // memo caches Decomposed-node solution lists; a Decomposed node that is
-    // shared by multiple Decision nodes is enumerated only once.
-    unordered_map<size_t, vector<vector<int>>> memo;
- 
-    enumerateDFS(
-        rootDNNF, hi_path, count, max_sols,
-        [&](const vector<int>& rows, size_t idx) {
-            // rows is already sorted; row ids are 0-based internally → print 1-based
-            out << "  [" << idx << "] { ";
-            for (int r : rows) out << (r + 1) << ' ';
-            out << "}\n";
-        },
-        memo);
- 
+    auto printRows = [&](const vector<int>& rows, size_t idx) {
+        out << "  [" << idx << "] { ";
+        for (int r : rows) out << (r + 1) << ' ';
+        out << "}\n";
+    };
+    if (isDXZMode()) {
+        auto visit = [&](auto&& self, int id) -> void {
+            if (id == 0 || (max_sols && count >= max_sols)) return;
+            if (id == 1) {
+                auto rows = hi_path;
+                sort(rows.begin(), rows.end());
+                printRows(rows, ++count);
+                return;
+            }
+            const auto& node = zddNodes[id];
+            self(self, node.lo);
+            hi_path.push_back(node.option);
+            self(self, node.hi);
+            hi_path.pop_back();
+        };
+        visit(visit, zddRoot);
+    } else {
+        unordered_map<size_t, vector<vector<int>>> memo;
+        enumerateDFS(rootDNNF, hi_path, count, max_sols, printRows, memo);
+    }
+
     out << "\n──────────────────────────────────────────\n";
     if (max_sols > 0 && count >= max_sols)
         out << "  Reached limit=" << max_sols

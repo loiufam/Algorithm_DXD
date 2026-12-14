@@ -1,0 +1,2 @@
+experiment_id,instance,rows,cols,dxz_status,dxz_peak_rss_mib,dxz_cache_hits,dxz_cache_queries,dxz_cache_hit_rate,dxz_cache_query_sec,dxz_column_select_sec,dxz_cover_sec,dxz_uncover_sec,dxz_column_select_calls,dxz_cover_calls,dxz_uncover_calls
+20261211_180929_137169,grafo10348.99.txt,20928,474,timeout,25616.938,386625647,403955801,0.957099,194.399417,15.947055,201.403485,244.906211,17330154,698252728,698252728

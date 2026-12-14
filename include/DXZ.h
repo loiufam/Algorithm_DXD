@@ -3,6 +3,7 @@
 
 #include "DancingMatrix.h"
 #include "DXDTime.h"
+#include <array>
 
 using label_t = uint32_t;
 
@@ -32,6 +33,34 @@ struct Simple_ZDDNode {
     int lo, hi;  // low和high分支
 };
 
+// IDs 0 and 1 are the false and true terminals. Slots hold only IDs >= 2.
+class ZDDNodePool {
+public:
+    int makeNode(int option, int lo, int hi,
+                 double* lookupSeconds = nullptr, double* insertSeconds = nullptr);
+    size_t size() const { return nextId_ - 2; }
+    const Simple_ZDDNode& operator[](int id) const {
+        return chunks_[id / chunkSize][id % chunkSize];
+    }
+
+private:
+    // Grow the pool in fixed chunks. Rehash one partition at a time so large
+    // tables never need two full copies inside the process memory limit.
+    static constexpr size_t chunkSize = 1 << 16;
+    struct Partition {
+        vector<int> slots;
+        size_t used = 0;
+    };
+    vector<unique_ptr<Simple_ZDDNode[]>> chunks_;
+    std::array<Partition, 256> partitions_;
+    size_t nextId_ = 2;
+
+    static uint64_t hashNode(const Simple_ZDDNode& node);
+    size_t findSlot(const vector<int>& slots, const Simple_ZDDNode& node,
+                    uint64_t hash) const;
+    void grow(Partition& partition);
+};
+
 class DanceZDD : DancingMatrix{
     public:
         DanceZDD(int rows, int cols, int** matrix, Logger& l) 
@@ -41,8 +70,6 @@ class DanceZDD : DancingMatrix{
            
             T_ZDD = make_shared<ZDDNode>(-1, nullptr, nullptr, true); // ZDD的T节点
             F_ZDD = make_shared<ZDDNode>(-2, nullptr, nullptr, true); // ZDD的F节点
-            zddNodes.push_back({-1, 1, 1});
-            zddNodes.push_back({-1, 0, 0});
             zddRoot = 0;
         }
 
@@ -53,8 +80,6 @@ class DanceZDD : DancingMatrix{
            
             T_ZDD = make_shared<ZDDNode>(-1, nullptr, nullptr, true); // ZDD的T节点
             F_ZDD = make_shared<ZDDNode>(-2, nullptr, nullptr, true); // ZDD的F节点
-            zddNodes.push_back({-1, 1, 1});
-            zddNodes.push_back({-1, 0, 0});
             zddRoot = 0;
         }
         
@@ -157,46 +182,12 @@ class DanceZDD : DancingMatrix{
         unordered_map<size_t, int> Cache;
 
         // ZDD相关
-        vector<Simple_ZDDNode> zddNodes;
+        ZDDNodePool zddNodes;
         int zddRoot;
         
         // Memo Cache
         unordered_map<Signature, int, SignatureHash> memoCache;
 
-
-        struct Key {
-            int r;
-            int lo;
-            int hi;
-            bool operator==(Key const& o) const noexcept {
-                return r==o.r && lo==o.lo && hi==o.hi;
-            }
-        };
-    
-        // splitmix64 for good mixing
-        static uint64_t splitmix64(uint64_t x) {
-            x += 0x9e3779b97f4a7c15ULL;
-            x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
-            x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
-            x = x ^ (x >> 31);
-            return x;
-        }
-
-        struct KeyHash {
-            size_t operator()(Key const& k) const noexcept {
-                // mix three ints into one 64-bit hash
-                uint64_t a = static_cast<uint32_t>(k.r);
-                uint64_t b = static_cast<uint32_t>(k.lo);
-                uint64_t c = static_cast<uint32_t>(k.hi);
-
-                uint64_t h = a;
-                h = h * 0x9e3779b97f4a7c15ULL + (b << 1);
-                h = splitmix64(h ^ (c + 0x9e3779b97f4a7c15ULL));
-                return static_cast<size_t>(h);
-            }
-        };
-    
-        std::unordered_map<Key, int, KeyHash> node_table;
 
 };
 

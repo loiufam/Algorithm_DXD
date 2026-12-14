@@ -1,0 +1,52 @@
+{
+  "run_id": "20261214_222557",
+  "suite": "dxd-versions",
+  "benchmark_set": "custom",
+  "input_dir": "/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/adaptive_blocks_bands",
+  "serial": true,
+  "group": "single-thread",
+  "benchmarks": 6,
+  "variants": [
+    {
+      "solver": "Hybrid",
+      "variant": "Hybrid",
+      "algorithm": "hybrid",
+      "threads": 1,
+      "extra_args": [
+        "--hybrid-engine",
+        "runtime",
+        "--threshold-ratio",
+        "0.5"
+      ],
+      "performance_mode": true,
+      "stats_mode": true,
+      "memory_gb": 24
+    }
+  ],
+  "rounds": 1,
+  "timeout_s": 1500,
+  "memory_gb": 12,
+  "dxz_memory_gb": null,
+  "single_thread_memory_gb": 24,
+  "dxz_stats": false,
+  "stats_mode": true,
+  "solver": "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/bin/main",
+  "result_files": [
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/adaptive_blocks_bands_T1_hybrid_optimized/runs_Hybrid.csv"
+  ],
+  "schedule": {
+    "threads_1": "Hybrid serial, CC stats enabled",
+    "dxd_threshold_ratio": 0.5,
+    "hybrid_engine": "runtime"
+  },
+  "reference": "results/runs/adaptive_blocks_bands_T1",
+  "sha256": "e2d06f9e5f8bc7050959b97d0c45db649e4d3728de67178bc56872375b964703",
+  "inputs_sha256": {
+    "grafo10348.99": "aa27152cdf89ab07c7f7b49b9ad3c71aed1c71d7e05a9ba5111f49849d1b29fb",
+    "grafo10390.95": "5387da904d29275c941c8b61a56127d0ba67429f4669ca77c8850fc167ed5a0a",
+    "grafo10411.98": "5721c465d06b8700c701608e48ef7cac9284ef3d50931593f0a2f52cf764b501",
+    "grafo10561.97": "b517c6f8c9c5b20df7cfc45f549f0a213497da0cc0b6e5d035b34f816c28c7b7",
+    "grafo11174.91": "42b0d1f9ef0336d6af4968b53ba61abb3eddb214372cdb7e747177986bde46dd",
+    "grafo8189.85": "46ef38ac6034720aac12d95bef0156853cb2eb2a1fec35ba17f1c08dd8286347"
+  }
+}

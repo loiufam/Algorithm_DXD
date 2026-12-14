@@ -17,7 +17,6 @@ public:
     enum class SearchMode {
         BfsProbe,
         BfsNext,
-        BfsThreshold,
         DynPath,
         DynQuery,
         EttPath,
@@ -134,6 +133,7 @@ public:
         std::atomic<uint64_t> ettBuildCalls{0};
         std::atomic<uint64_t> ettBuildNanosecondsNew{0};
         std::atomic<uint64_t> splitEvents{0};
+        std::atomic<uint64_t> residualStates{0};
         std::atomic<uint64_t> activeVertexSum{0};
         std::atomic<uint64_t> activeEdgeSum{0};
         std::atomic<uint64_t> activeTreeSum{0};
@@ -189,6 +189,7 @@ public:
             ettBuildCalls.store(0, std::memory_order_relaxed);
             ettBuildNanosecondsNew.store(0, std::memory_order_relaxed);
             splitEvents.store(0, std::memory_order_relaxed);
+            residualStates.store(0, std::memory_order_relaxed);
             activeVertexSum.store(0, std::memory_order_relaxed);
             activeEdgeSum.store(0, std::memory_order_relaxed);
             activeTreeSum.store(0, std::memory_order_relaxed);
@@ -265,9 +266,12 @@ private:
     using EttForestSnapshot =
         std::vector<std::unique_ptr<splaytree::EulerTourTree>>;
 
+    class ResidualSearch;
+    SearchResult searchComponent(
+        Block& block, int depth, const HybridSearchState& state);
     SearchResult hybridSearchRuntime(
         Block& block, int depth,
-        const HybridSearchState& state);
+        const HybridSearchState& state, ResidualSearch* residual);
     SearchResult searchIndependentBlocks(
         vector<Block>& blocks, const vector<HybridSearchState>& states,
         int depth, bool nestedEttParallel);
@@ -275,31 +279,21 @@ private:
         Block& block, const HybridSearchState& state, int depth);
 
     IncidenceBfsResult runIncidenceBfs(Block& block);
-    std::vector<Block> runPlainIncidenceBfs(Block& block);
     std::vector<Block> runDynComponentQuery(Block& block);
     SearchResult searchWithoutHybridDecomposition(Block& block, int depth);
     std::shared_ptr<DynamicSeed> makeDynamicSeed(
         const Block& block, const IncidenceBfsResult& bfs) const;
-    bool usesPerBlockDecomposition() const {
-        return config_.outerParallelThreads <= 1 ||
-               collectCCExperimentStats;
-    }
     std::vector<HybridSearchState> makePerBlockProbeStates(
         const vector<Block>& components,
         const IncidenceBfsResult* bfs) const;
-    std::vector<HybridSearchState> makeNormalSplitStates(
-        const vector<Block>& components) const;
     void updateDecompositionStopThresholdForSplit(
         const vector<Block>& components);
     void recordInitialDynamicSeed(
         size_t componentCount,
         const std::shared_ptr<DynamicSeed>& seed);
     void buildSeedEtt(const std::shared_ptr<DynamicSeed>& seed);
-    void rebuildSeedEttForest(const std::shared_ptr<DynamicSeed>& seed);
     EttForestSnapshot cloneLocalEttForest() const;
-    void restoreLocalEttForest(
-        const std::shared_ptr<DynamicSeed>& seed,
-        const EttForestSnapshot& snapshot);
+    void restoreLocalEttForest(const EttForestSnapshot& snapshot);
     void captureSeedTreeEdges(DynamicSeed& seed) const;
     std::vector<Block> extractIncidenceComponents(
         const set<int>& targetCols) const;
@@ -345,10 +339,7 @@ private:
         const CostDecisionRecord& record,
         const DynUpdateMetrics* update = nullptr);
     void recordBlockTaskTiming(bool seeded, uint64_t nanoseconds);
-    void configureBfsCounting(vector<Block>& blocks) const;
 
-    size_t selectSeedBlock(const vector<Block>& blocks) const;
-    size_t selectMaximumBlock(const vector<Block>& blocks) const;
     void releaseLocalEtt();
     bool hasLocalEttStorage() const;
     static void addElapsedNanoseconds(

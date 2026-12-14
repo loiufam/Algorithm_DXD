@@ -1,0 +1,334 @@
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,stats_mode,inherited_timeout,memory_gb,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+20261214_235243,dxd-versions,old,dominoes,dominoes_10x10,data/benchmarks/dominoes_set/dominoes_10x10.txt,DXD,DXD,1,1,1,0,32,success,0.733408,0.740566,258584046368,,2,,,,,180,100,0,,2026-12-14T23:52:43,"Memory limit (MiB): 32768
+Instance: dominoes_10x10
+启用DXD算法求解: dominoes_10x10
+rows: 180
+cols: 100
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.733408 s
+dxd cache_reads :13794
+dxd cache_hits :3961
+dxd cache_hit_rate :0.287154
+[search-summary] label=dxd cache_reads=13794 cache_hits=3961 cache_hit_rate=0.287154 cache_writes=9833 cache_key_columns=431511 state_hash_calls=13794 choose_col_calls=9833 probe_calls=0 nodes_allocated=13906 state_hash_sec=0.006092 choose_col_sec=0.002666 probe_sec=0.000000 cache_read_sec=0.003404 cache_write_sec=0.003176 node_lookup_sec=0.002909 node_insert_sec=0.003543 cover_sec=0.007893 uncover_sec=0.004954 cover_calls=23681 uncover_calls=23681
+CC Stats Complete: 1
+CC Stats Cache Hits: 3961
+CC Stats Cache Queries: 13794
+CC Stats Cache Hit Rate: 0.287154
+CC Stats Cache Query Time (s): 0.003404
+CC Stats Cache Write Time (s): 0.003176
+CC Stats State Hash Time (s): 0.006092
+CC Stats Column Selection Time (s): 0.002666
+CC Stats Cover Time (s): 0.007893
+CC Stats Uncover Time (s): 0.004954
+CC Stats State Hash Calls: 13794
+CC Stats Column Selection Calls: 9833
+CC Stats Cover Calls: 23681
+CC Stats Uncover Calls: 23681
+CC Stats DXD Vertex Sum: 1139818
+CC Stats DXD Edge Sum: 1416620
+CC Stats DXD BFS CPU: 0.673179
+Solutions: 258584046368
+Max Blocks: 2
+DXD BFS Calls: 9830
+DXD Multi Splits: 38
+DXD Threshold Stops: 0
+Peak RSS (KiB): 10808
+DXD算法求解结束: dominoes_10x10
+"
+20261214_235243,dxd-versions,old,dominoes,dominoes_10x12,data/benchmarks/dominoes_set/dominoes_10x12.txt,DXD,DXD,1,1,1,0,32,success,1.191103,1.200196,6.574e+13,,2,,,,,218,120,0,,2026-12-14T23:52:44,"Memory limit (MiB): 32768
+Instance: dominoes_10x12
+启用DXD算法求解: dominoes_10x12
+rows: 218
+cols: 120
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 1.191103 s
+dxd cache_reads :17843
+dxd cache_hits :5221
+dxd cache_hit_rate :0.292608
+[search-summary] label=dxd cache_reads=17843 cache_hits=5221 cache_hit_rate=0.292608 cache_writes=12622 cache_key_columns=678715 state_hash_calls=17843 choose_col_calls=12622 probe_calls=0 nodes_allocated=17955 state_hash_sec=0.010323 choose_col_sec=0.004213 probe_sec=0.000000 cache_read_sec=0.004656 cache_write_sec=0.005108 node_lookup_sec=0.003925 node_insert_sec=0.006713 cover_sec=0.010932 uncover_sec=0.006655 cover_calls=30519 uncover_calls=30519
+CC Stats Complete: 1
+CC Stats Cache Hits: 5221
+CC Stats Cache Queries: 17843
+CC Stats Cache Hit Rate: 0.292608
+CC Stats Cache Query Time (s): 0.004656
+CC Stats Cache Write Time (s): 0.005108
+CC Stats State Hash Time (s): 0.010323
+CC Stats Column Selection Time (s): 0.004213
+CC Stats Cover Time (s): 0.010932
+CC Stats Uncover Time (s): 0.006655
+CC Stats State Hash Calls: 17843
+CC Stats Column Selection Calls: 12622
+CC Stats Cover Calls: 30519
+CC Stats Uncover Calls: 30519
+CC Stats DXD Vertex Sum: 1822609
+CC Stats DXD Edge Sum: 2287794
+CC Stats DXD BFS CPU: 1.098904
+Solutions (scientific): 6.574e+13
+Max Blocks: 2
+DXD BFS Calls: 12619
+DXD Multi Splits: 38
+DXD Threshold Stops: 0
+Peak RSS (KiB): 13128
+DXD算法求解结束: dominoes_10x12
+"
+20261214_235243,dxd-versions,old,dominoes,dominoes_12x12,data/benchmarks/dominoes_set/dominoes_12x12.txt,DXD,DXD,1,1,1,0,32,success,6.801343,6.830276,5.306e+16,,2,,,,,264,144,0,,2026-12-14T23:52:45,"Memory limit (MiB): 32768
+Instance: dominoes_12x12
+启用DXD算法求解: dominoes_12x12
+rows: 264
+cols: 144
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 6.801343 s
+dxd cache_reads :76324
+dxd cache_hits :21887
+dxd cache_hit_rate :0.286764
+[search-summary] label=dxd cache_reads=76324 cache_hits=21887 cache_hit_rate=0.286764 cache_writes=54437 cache_key_columns=3417323 state_hash_calls=76324 choose_col_calls=54437 probe_calls=0 nodes_allocated=76513 state_hash_sec=0.068417 choose_col_sec=0.022304 probe_sec=0.000000 cache_read_sec=0.022639 cache_write_sec=0.028531 node_lookup_sec=0.019023 node_insert_sec=0.055635 cover_sec=0.055165 uncover_sec=0.030819 cover_calls=130926 uncover_calls=130926
+CC Stats Complete: 1
+CC Stats Cache Hits: 21887
+CC Stats Cache Queries: 76324
+CC Stats Cache Hit Rate: 0.286764
+CC Stats Cache Query Time (s): 0.022639
+CC Stats Cache Write Time (s): 0.028531
+CC Stats State Hash Time (s): 0.068417
+CC Stats Column Selection Time (s): 0.022304
+CC Stats Cover Time (s): 0.055165
+CC Stats Uncover Time (s): 0.030819
+CC Stats State Hash Calls: 76324
+CC Stats Column Selection Calls: 54437
+CC Stats Cover Calls: 130926
+CC Stats Uncover Calls: 130926
+CC Stats DXD Vertex Sum: 9221402
+CC Stats DXD Edge Sum: 11608352
+CC Stats DXD BFS CPU: 6.264209
+Solutions (scientific): 5.306e+16
+Max Blocks: 2
+DXD BFS Calls: 54387
+DXD Multi Splits: 223
+DXD Threshold Stops: 0
+Peak RSS (KiB): 40692
+DXD算法求解结束: dominoes_12x12
+"
+20261214_235243,dxd-versions,old,dominoes,dominoes_8x10,data/benchmarks/dominoes_set/dominoes_8x10.txt,DXD,DXD,1,1,1,0,32,success,0.135050,0.138086,1031151241,,2,,,,,142,80,0,,2026-12-14T23:52:52,"Memory limit (MiB): 32768
+Instance: dominoes_8x10
+启用DXD算法求解: dominoes_8x10
+rows: 142
+cols: 80
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.135050 s
+dxd cache_reads :3213
+dxd cache_hits :944
+dxd cache_hit_rate :0.293806
+[search-summary] label=dxd cache_reads=3213 cache_hits=944 cache_hit_rate=0.293806 cache_writes=2269 cache_key_columns=81950 state_hash_calls=3213 choose_col_calls=2269 probe_calls=0 nodes_allocated=3245 state_hash_sec=0.001048 choose_col_sec=0.000487 probe_sec=0.000000 cache_read_sec=0.000546 cache_write_sec=0.000519 node_lookup_sec=0.000481 node_insert_sec=0.000441 cover_sec=0.001619 uncover_sec=0.001073 cover_calls=5504 uncover_calls=5504
+CC Stats Complete: 1
+CC Stats Cache Hits: 944
+CC Stats Cache Queries: 3213
+CC Stats Cache Hit Rate: 0.293806
+CC Stats Cache Query Time (s): 0.000546
+CC Stats Cache Write Time (s): 0.000519
+CC Stats State Hash Time (s): 0.001048
+CC Stats Column Selection Time (s): 0.000487
+CC Stats Cover Time (s): 0.001619
+CC Stats Uncover Time (s): 0.001073
+CC Stats State Hash Calls: 3213
+CC Stats Column Selection Calls: 2269
+CC Stats Cover Calls: 5504
+CC Stats Uncover Calls: 5504
+CC Stats DXD Vertex Sum: 214786
+CC Stats DXD Edge Sum: 265672
+CC Stats DXD BFS CPU: 0.124055
+Solutions: 1031151241
+Max Blocks: 2
+DXD BFS Calls: 2269
+DXD Multi Splits: 5
+DXD Threshold Stops: 0
+Peak RSS (KiB): 6624
+DXD算法求解结束: dominoes_8x10
+"
+20261214_235243,dxd-versions,old,dominoes,dominoes_8x8,data/benchmarks/dominoes_set/dominoes_8x8.txt,DXD,DXD,1,1,1,0,32,success,0.075507,0.078115,12988816,,2,,,,,112,64,0,,2026-12-14T23:52:52,"Memory limit (MiB): 32768
+Instance: dominoes_8x8
+启用DXD算法求解: dominoes_8x8
+rows: 112
+cols: 64
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.075507 s
+dxd cache_reads :2320
+dxd cache_hits :664
+dxd cache_hit_rate :0.286207
+[search-summary] label=dxd cache_reads=2320 cache_hits=664 cache_hit_rate=0.286207 cache_writes=1656 cache_key_columns=46852 state_hash_calls=2320 choose_col_calls=1656 probe_calls=0 nodes_allocated=2352 state_hash_sec=0.000542 choose_col_sec=0.000282 probe_sec=0.000000 cache_read_sec=0.000375 cache_write_sec=0.000363 node_lookup_sec=0.000346 node_insert_sec=0.000260 cover_sec=0.001088 uncover_sec=0.000748 cover_calls=3998 uncover_calls=3998
+CC Stats Complete: 1
+CC Stats Cache Hits: 664
+CC Stats Cache Queries: 2320
+CC Stats Cache Hit Rate: 0.286207
+CC Stats Cache Query Time (s): 0.000375
+CC Stats Cache Write Time (s): 0.000363
+CC Stats State Hash Time (s): 0.000542
+CC Stats Column Selection Time (s): 0.000282
+CC Stats Cover Time (s): 0.001088
+CC Stats Uncover Time (s): 0.000748
+CC Stats State Hash Calls: 2320
+CC Stats Column Selection Calls: 1656
+CC Stats Cover Calls: 3998
+CC Stats Uncover Calls: 3998
+CC Stats DXD Vertex Sum: 119871
+CC Stats DXD Edge Sum: 146038
+CC Stats DXD BFS CPU: 0.068597
+Solutions: 12988816
+Max Blocks: 2
+DXD BFS Calls: 1656
+DXD Multi Splits: 5
+DXD Threshold Stops: 0
+Peak RSS (KiB): 6116
+DXD算法求解结束: dominoes_8x8
+"
+20261214_235243,dxd-versions,old,dominoes,tetrominoes_4x5,data/benchmarks/dominoes_set/tetrominoes_4x5.txt,DXD,DXD,1,1,1,0,32,success,0.008873,0.011327,454,,1,,,,,161,20,0,,2026-12-14T23:52:52,"Memory limit (MiB): 32768
+Instance: tetrominoes_4x5
+启用DXD算法求解: tetrominoes_4x5
+rows: 161
+cols: 20
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.008873 s
+dxd cache_reads :563
+dxd cache_hits :210
+dxd cache_hit_rate :0.373002
+[search-summary] label=dxd cache_reads=563 cache_hits=210 cache_hit_rate=0.373002 cache_writes=353 cache_key_columns=2520 state_hash_calls=563 choose_col_calls=353 probe_calls=0 nodes_allocated=462 state_hash_sec=0.000045 choose_col_sec=0.000027 probe_sec=0.000000 cache_read_sec=0.000050 cache_write_sec=0.000058 node_lookup_sec=0.000030 node_insert_sec=0.000047 cover_sec=0.001438 uncover_sec=0.000885 cover_calls=2120 uncover_calls=2120
+CC Stats Complete: 1
+CC Stats Cache Hits: 210
+CC Stats Cache Queries: 563
+CC Stats Cache Hit Rate: 0.373002
+CC Stats Cache Query Time (s): 0.000050
+CC Stats Cache Write Time (s): 0.000058
+CC Stats State Hash Time (s): 0.000045
+CC Stats Column Selection Time (s): 0.000027
+CC Stats Cover Time (s): 0.001438
+CC Stats Uncover Time (s): 0.000885
+CC Stats State Hash Calls: 563
+CC Stats Column Selection Calls: 353
+CC Stats Cover Calls: 2120
+CC Stats Uncover Calls: 2120
+CC Stats DXD Vertex Sum: 6536
+CC Stats DXD Edge Sum: 19168
+CC Stats DXD BFS CPU: 0.005616
+Solutions: 454
+Max Blocks: 1
+DXD BFS Calls: 218
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+Peak RSS (KiB): 5476
+DXD算法求解结束: tetrominoes_4x5
+"
+20261214_235243,dxd-versions,old,dominoes,tetrominoes_4x7,data/benchmarks/dominoes_set/tetrominoes_4x7.txt,DXD,DXD,1,1,1,0,32,success,0.034146,0.036799,9157,,1,,,,,257,28,0,,2026-12-14T23:52:52,"Memory limit (MiB): 32768
+Instance: tetrominoes_4x7
+启用DXD算法求解: tetrominoes_4x7
+rows: 257
+cols: 28
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 0.034146 s
+dxd cache_reads :1376
+dxd cache_hits :606
+dxd cache_hit_rate :0.440407
+[search-summary] label=dxd cache_reads=1376 cache_hits=606 cache_hit_rate=0.440407 cache_writes=770 cache_key_columns=7716 state_hash_calls=1376 choose_col_calls=770 probe_calls=0 nodes_allocated=1118 state_hash_sec=0.000154 choose_col_sec=0.000073 probe_sec=0.000000 cache_read_sec=0.000170 cache_write_sec=0.000146 node_lookup_sec=0.000118 node_insert_sec=0.000163 cover_sec=0.004447 uncover_sec=0.002714 cover_calls=4914 uncover_calls=4914
+CC Stats Complete: 1
+CC Stats Cache Hits: 606
+CC Stats Cache Queries: 1376
+CC Stats Cache Hit Rate: 0.440407
+CC Stats Cache Query Time (s): 0.000170
+CC Stats Cache Write Time (s): 0.000146
+CC Stats State Hash Time (s): 0.000154
+CC Stats Column Selection Time (s): 0.000073
+CC Stats Cover Time (s): 0.004447
+CC Stats Uncover Time (s): 0.002714
+CC Stats State Hash Calls: 1376
+CC Stats Column Selection Calls: 770
+CC Stats Cover Calls: 4914
+CC Stats Uncover Calls: 4914
+CC Stats DXD Vertex Sum: 27463
+CC Stats DXD Edge Sum: 88796
+CC Stats DXD BFS CPU: 0.024267
+Solutions: 9157
+Max Blocks: 1
+DXD BFS Calls: 483
+DXD Multi Splits: 0
+DXD Threshold Stops: 0
+Peak RSS (KiB): 5800
+DXD算法求解结束: tetrominoes_4x7
+"
+20261214_235243,dxd-versions,old,dominoes,tetrominoes_6x6,data/benchmarks/dominoes_set/tetrominoes_6x6.txt,DXD,DXD,1,1,1,0,32,success,1.033966,1.048438,178939,,2,,,,,381,36,0,,2026-12-14T23:52:52,"Memory limit (MiB): 32768
+Instance: tetrominoes_6x6
+启用DXD算法求解: tetrominoes_6x6
+rows: 381
+cols: 36
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 1.033966 s
+dxd cache_reads :38720
+dxd cache_hits :17972
+dxd cache_hit_rate :0.464153
+[search-summary] label=dxd cache_reads=38720 cache_hits=17972 cache_hit_rate=0.464153 cache_writes=20748 cache_key_columns=232543 state_hash_calls=38720 choose_col_calls=20748 probe_calls=0 nodes_allocated=26412 state_hash_sec=0.005141 choose_col_sec=0.002353 probe_sec=0.000000 cache_read_sec=0.010130 cache_write_sec=0.005757 node_lookup_sec=0.006175 node_insert_sec=0.005110 cover_sec=0.139871 uncover_sec=0.084907 cover_calls=129009 uncover_calls=129009
+CC Stats Complete: 1
+CC Stats Cache Hits: 17972
+CC Stats Cache Queries: 38720
+CC Stats Cache Hit Rate: 0.464153
+CC Stats Cache Query Time (s): 0.010130
+CC Stats Cache Write Time (s): 0.005757
+CC Stats State Hash Time (s): 0.005141
+CC Stats Column Selection Time (s): 0.002353
+CC Stats Cover Time (s): 0.139871
+CC Stats Uncover Time (s): 0.084907
+CC Stats State Hash Calls: 38720
+CC Stats Column Selection Calls: 20748
+CC Stats Cover Calls: 129009
+CC Stats Uncover Calls: 129009
+CC Stats DXD Vertex Sum: 783823
+CC Stats DXD Edge Sum: 2542852
+CC Stats DXD BFS CPU: 0.718728
+Solutions: 178939
+Max Blocks: 2
+DXD BFS Calls: 11849
+DXD Multi Splits: 194
+DXD Threshold Stops: 0
+Peak RSS (KiB): 14228
+DXD算法求解结束: tetrominoes_6x6
+"
+20261214_235243,dxd-versions,old,dominoes,tetrominoes_6x8,data/benchmarks/dominoes_set/tetrominoes_6x8.txt,DXD,DXD,1,1,1,0,32,success,13.453957,13.624774,22483347,,2,,,,,553,48,0,,2026-12-14T23:52:53,"Memory limit (MiB): 32768
+Instance: tetrominoes_6x8
+启用DXD算法求解: tetrominoes_6x8
+rows: 553
+cols: 48
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 13.453957 s
+dxd cache_reads :380049
+dxd cache_hits :167345
+dxd cache_hit_rate :0.440325
+[search-summary] label=dxd cache_reads=380049 cache_hits=167345 cache_hit_rate=0.440325 cache_writes=212704 cache_key_columns=2806375 state_hash_calls=380049 choose_col_calls=212704 probe_calls=0 nodes_allocated=238473 state_hash_sec=0.110342 choose_col_sec=0.026864 probe_sec=0.000000 cache_read_sec=0.120109 cache_write_sec=0.082203 node_lookup_sec=0.071994 node_insert_sec=0.073747 cover_sec=1.458889 uncover_sec=0.878169 cover_calls=1263550 uncover_calls=1263550
+CC Stats Complete: 1
+CC Stats Cache Hits: 167345
+CC Stats Cache Queries: 380049
+CC Stats Cache Hit Rate: 0.440325
+CC Stats Cache Query Time (s): 0.120109
+CC Stats Cache Write Time (s): 0.082203
+CC Stats State Hash Time (s): 0.110342
+CC Stats Column Selection Time (s): 0.026864
+CC Stats Cover Time (s): 1.458889
+CC Stats Uncover Time (s): 0.878169
+CC Stats State Hash Calls: 380049
+CC Stats Column Selection Calls: 212704
+CC Stats Cover Calls: 1263550
+CC Stats Uncover Calls: 1263550
+CC Stats DXD Vertex Sum: 10258381
+CC Stats DXD Edge Sum: 34253040
+CC Stats DXD BFS CPU: 9.990848
+Solutions: 22483347
+Max Blocks: 2
+DXD BFS Calls: 114754
+DXD Multi Splits: 2808
+DXD Threshold Stops: 0
+Peak RSS (KiB): 83980
+DXD算法求解结束: tetrominoes_6x8
+"

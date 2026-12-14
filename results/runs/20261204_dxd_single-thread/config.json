@@ -1,0 +1,66 @@
+{
+  "run_id": "20261204_133227",
+  "suite": "dxd-versions",
+  "benchmark_set": "all",
+  "group": "single-thread",
+  "benchmarks": 716,
+  "variants": [
+    {
+      "solver": "DXD",
+      "variant": "DXD",
+      "algorithm": "dxd",
+      "threads": 1,
+      "extra_args": [],
+      "performance_mode": true,
+      "stats_mode": true,
+      "memory_gb": 24
+    },
+    {
+      "solver": "DXD-Threshold",
+      "variant": "DXD-Threshold",
+      "algorithm": "dxd",
+      "threads": 1,
+      "extra_args": [
+        "--dxd-threshold",
+        "--threshold-ratio",
+        "0.5"
+      ],
+      "performance_mode": true,
+      "stats_mode": true,
+      "memory_gb": 24
+    },
+    {
+      "solver": "Hybrid",
+      "variant": "Hybrid",
+      "algorithm": "hybrid",
+      "threads": 1,
+      "extra_args": [
+        "--hybrid-engine",
+        "runtime"
+      ],
+      "performance_mode": true,
+      "stats_mode": true,
+      "memory_gb": 24
+    }
+  ],
+  "rounds": 1,
+  "timeout_s": 1500,
+  "memory_gb": 12,
+  "dxz_memory_gb": null,
+  "single_thread_memory_gb": 24,
+  "dxz_stats": false,
+  "stats_mode": true,
+  "solver": "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/bin/main",
+  "result_files": [
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/20261204_dxd_single-thread/runs_DXD.csv",
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/20261204_dxd_single-thread/runs_DXD-Threshold.csv",
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/20261204_dxd_single-thread/runs_Hybrid.csv"
+  ],
+  "schedule": {
+    "selected_group": "single-thread",
+    "threads_1": "DXD,DXD-Threshold,Hybrid_workers_concurrent;cc_stats=enabled",
+    "threads_8": "not_selected",
+    "dxd_threshold_ratio": 0.5,
+    "hybrid_engine": "runtime"
+  }
+}

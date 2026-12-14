@@ -1,0 +1,45 @@
+{
+  "run_id": "20261204_131851",
+  "suite": "exact",
+  "benchmark_set": "new",
+  "group": "all",
+  "benchmarks": 350,
+  "variants": [
+    {
+      "solver": "DLX",
+      "variant": "DLX",
+      "algorithm": "dlx",
+      "threads": null,
+      "extra_args": [],
+      "performance_mode": false,
+      "stats_mode": false,
+      "memory_gb": null
+    },
+    {
+      "solver": "DXZ",
+      "variant": "DXZ",
+      "algorithm": "dxz",
+      "threads": null,
+      "extra_args": [],
+      "performance_mode": false,
+      "stats_mode": true,
+      "memory_gb": 24
+    }
+  ],
+  "rounds": 1,
+  "timeout_s": 1500,
+  "memory_gb": 12,
+  "dxz_memory_gb": 24,
+  "single_thread_memory_gb": null,
+  "dxz_stats": true,
+  "stats_mode": true,
+  "solver": "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/bin/main",
+  "result_files": [
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/20261204_exact_new/runs_DLX.csv",
+    "/home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD/results/runs/20261204_exact_new/runs_DXZ.csv"
+  ],
+  "schedule": {
+    "execution": "DLX_and_DXZ_concurrent",
+    "result_files": "one_csv_per_algorithm"
+  }
+}

@@ -3,6 +3,61 @@
 #include "../include/LegacyHybridDXD.h"
 
 #include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <new>
+#include <sys/resource.h>
+
+namespace {
+// Leave room for unwinding the search and writing statistics after a failed new.
+std::atomic<void*> reportingReserve{nullptr};
+
+void setProcessMemoryLimit(int limitMiB) {
+    rlimit limit{};
+    if (getrlimit(RLIMIT_AS, &limit) != 0) {
+        throw std::runtime_error("Cannot read process address-space limit");
+    }
+    const rlim_t requested = static_cast<rlim_t>(limitMiB) * 1024 * 1024;
+    limit.rlim_cur = std::min(limit.rlim_cur, requested);
+    if (setrlimit(RLIMIT_AS, &limit) != 0) {
+        throw std::runtime_error("Cannot set process address-space limit");
+    }
+    std::cout << "Memory limit (MiB): " << limit.rlim_cur / (1024 * 1024) << std::endl;
+    reportingReserve = std::malloc(2 * 1024 * 1024);
+    if (!reportingReserve.load()) throw std::bad_alloc();
+    std::set_new_handler([] {
+        std::free(reportingReserve.exchange(nullptr));
+        throw std::bad_alloc();
+    });
+}
+
+void reportMemory(bool exceeded) {
+    std::free(reportingReserve.exchange(nullptr));
+    if (exceeded) std::cout << "Status: memory_limit" << std::endl;
+#ifdef __linux__
+    // ru_maxrss may include the Python launcher's RSS before exec.
+    if (FILE* status = std::fopen("/proc/self/status", "r")) {
+        char line[256];
+        long peakKiB = 0;
+        while (std::fgets(line, sizeof(line), status)) {
+            if (std::sscanf(line, "VmHWM: %ld", &peakKiB) == 1) break;
+        }
+        std::fclose(status);
+        if (peakKiB > 0) {
+            std::cout << "Peak RSS (KiB): " << peakKiB << std::endl;
+            return;
+        }
+    }
+#endif
+    rusage usage{};
+    if (getrusage(RUSAGE_SELF, &usage) == 0) {
+#ifdef __APPLE__
+        usage.ru_maxrss /= 1024;
+#endif
+        std::cout << "Peak RSS (KiB): " << usage.ru_maxrss << std::endl;
+    }
+}
+}  // namespace
 
 static Logger logger("");  // 全局日志
 // const string muti_thread_dxd_log_file = "../muti_thread_dxd_log.csv";
@@ -64,9 +119,12 @@ int main(int argc, char *argv[]){
     const std::string filename  = fs::path(args.input).stem().string();
     const AlgorithmMode algorithmMode =
         toAlgorithmMode(args.alg, args.dep_mode);
+    const bool limitMemory = algorithmMode == AlgorithmMode::DXZ ||
+                             algorithmMode == AlgorithmMode::DXD;
 
     try
     {
+        if (limitMemory) setProcessMemoryLimit(args.memory_limit_mib);
         switch (algorithmMode) {
             case AlgorithmMode::DLX:
                 {
@@ -86,7 +144,10 @@ int main(int argc, char *argv[]){
                     if (args.enable_cc_stats) {
                         danceDNNF.enableCCStatistics();
                     }
+                    danceDNNF.setTimeLimit(args.time_limit);
                     danceDNNF.runDXZ();
+                    reportMemory(danceDNNF.memoryLimitReached);
+                    if (danceDNNF.memoryLimitReached) return 3;
                     logger.logLine("DXZ算法求解结束: " + filename);
                     break;
                 }
@@ -109,6 +170,8 @@ int main(int argc, char *argv[]){
                     danceDNNF.setSkipDNNFSize(args.skip_dnnf_size);
                     danceDNNF.setTimeLimit(args.time_limit);
                     danceDNNF.startDXD();
+                    reportMemory(danceDNNF.memoryLimitReached);
+                    if (danceDNNF.memoryLimitReached) return 3;
                     logger.logLine("DXD算法求解结束: " + filename);
                     break;
                 }
@@ -213,6 +276,14 @@ int main(int argc, char *argv[]){
                 std::cout << "Unknowed algorithm type" << std::endl;
                 return 1;
         }
+    }
+    catch (const std::bad_alloc& e) {
+        if (limitMemory) {
+            reportMemory(true);
+            return 3;
+        }
+        std::cerr << "错误：" << e.what() << '\n';
+        return 1;
     }
     catch (const std::exception& e) {
         std::cerr << "错误：" << e.what() << '\n';

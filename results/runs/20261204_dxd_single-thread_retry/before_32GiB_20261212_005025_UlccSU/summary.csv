@@ -1,0 +1,4 @@
+solver,variant,threads,runs,success,timeout,inherited_timeouts,errors,min_time_s,median_time_s,max_time_s
+DXD,DXD,1,716,643,73,0,0,0.000728,304.114962,1486.961853
+DXD-Threshold,DXD-Threshold,1,716,669,17,0,30,0.000564,155.706301,1251.637731
+Hybrid,Hybrid,1,716,658,57,0,1,0.000642,255.320187,1454.561026

@@ -1,4 +1,5 @@
 #include "../include/DXZ.h"
+#include <limits>
 
 Result DanceZDD::DLX(std::vector<label_t>& solution)
 {
@@ -124,34 +125,76 @@ shared_ptr<ZDDNode> DanceZDD::unique(int r, shared_ptr<ZDDNode> x, shared_ptr<ZD
     return zdd_node;
 }
 
-int DanceZDD::makeZDDNode(int r, int lo, int hi) {
-        
-    // 如果hi分支指向false，则整个节点等价于lo
-    if (hi == 0) return lo;
-    
-    // 查找是否已存在相同的节点（节点共享）
-    // for (size_t i = 2; i < zddNodes.size(); i++) {
-    //     if (zddNodes[i].option == r && 
-    //         zddNodes[i].lo == lo && 
-    //         zddNodes[i].hi == hi) {
-    //         return i;
-    //     }
-    // }
+uint64_t ZDDNodePool::hashNode(const Simple_ZDDNode& node) {
+    uint64_t h = static_cast<uint32_t>(node.option);
+    h = h * 0x9e3779b97f4a7c15ULL + (uint64_t(node.lo) << 1);
+    h ^= uint64_t(node.hi) + 0x9e3779b97f4a7c15ULL;
+    h = (h ^ (h >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    h = (h ^ (h >> 27)) * 0x94d049bb133111ebULL;
+    return h ^ (h >> 31);
+}
 
-    Key k{r, lo, hi};
-    auto it = node_table.find(k);
-    if (it != node_table.end()) return it->second;
-    
-    // 创建新节点
-    Simple_ZDDNode node;
-    node.option = r;
-    node.lo = lo;
-    node.hi = hi;
-    zddNodes.push_back(node);
-    int idx = static_cast<int>(zddNodes.size() - 1);
-    node_table.emplace(k, idx);
-    
-    return idx;
+size_t ZDDNodePool::findSlot(const vector<int>& slots,
+                             const Simple_ZDDNode& node, uint64_t hash) const {
+    const size_t mask = slots.size() - 1;
+    size_t slot = hash & mask;
+    while (slots[slot] != 0) {
+        const auto& other = (*this)[slots[slot]];
+        if (other.option == node.option && other.lo == node.lo &&
+            other.hi == node.hi) break;
+        slot = (slot + 1) & mask;
+    }
+    return slot;
+}
+
+void ZDDNodePool::grow(Partition& partition) {
+    vector<int> larger(partition.slots.empty() ? 16 : partition.slots.size() * 2);
+    for (int id : partition.slots) {
+        if (id == 0) continue;
+        const auto& node = (*this)[id];
+        larger[findSlot(larger, node, hashNode(node))] = id;
+    }
+    partition.slots.swap(larger);
+}
+
+int ZDDNodePool::makeNode(int option, int lo, int hi,
+                          double* lookupSeconds, double* insertSeconds) {
+    if (hi == 0) return lo;
+    using Clock = std::chrono::steady_clock;
+    const auto start = lookupSeconds ? Clock::now() : Clock::time_point{};
+    const Simple_ZDDNode node{option, lo, hi};
+    const uint64_t hash = hashNode(node);
+    auto& partition = partitions_[hash >> 56];
+    if (partition.slots.empty()) grow(partition);
+    size_t slot = findSlot(partition.slots, node, hash);
+    if (lookupSeconds) {
+        *lookupSeconds += std::chrono::duration<double>(Clock::now() - start).count();
+    }
+    if (partition.slots[slot]) return partition.slots[slot];
+
+    const auto insertStart = insertSeconds ? Clock::now() : Clock::time_point{};
+    if (nextId_ > static_cast<size_t>(std::numeric_limits<int>::max())) {
+        throw std::overflow_error("ZDD node ID space exhausted");
+    }
+    if (partition.used * 4 >= partition.slots.size() * 3) {
+        grow(partition);
+        slot = findSlot(partition.slots, node, hash);
+    }
+    if (nextId_ / chunkSize == chunks_.size()) {
+        chunks_.push_back(std::make_unique<Simple_ZDDNode[]>(chunkSize));
+    }
+    const int id = static_cast<int>(nextId_++);
+    chunks_[id / chunkSize][id % chunkSize] = node;
+    partition.slots[slot] = id;
+    ++partition.used;
+    if (insertSeconds) {
+        *insertSeconds += std::chrono::duration<double>(Clock::now() - insertStart).count();
+    }
+    return id;
+}
+
+int DanceZDD::makeZDDNode(int r, int lo, int hi) {
+    return zddNodes.makeNode(r, lo, hi);
 }
 
 shared_ptr<ZDDNode> DanceZDD::DXZ()

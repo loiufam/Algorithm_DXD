@@ -7,6 +7,7 @@ import csv
 import re
 import subprocess
 import tempfile
+from itertools import combinations
 from pathlib import Path
 
 
@@ -145,7 +146,63 @@ def expected_stop_threshold(minimum_block_area: int, ratio: float) -> int:
     return int(minimum_block_area * ratio)
 
 
+def check_dxz_pool_growth() -> None:
+    # Partitions of 15 columns into sets of size 1, 2 or 3. The original DXZ
+    # search builds 106,095 decisions, crossing the 65,536-node chunk boundary.
+    rows = [
+        row for width in (1, 2, 3) for row in combinations(range(1, 16), width)
+    ]
+    with tempfile.TemporaryDirectory() as temp_dir:
+        case = Path(temp_dir) / "dxz_pool_growth.txt"
+        case.write_text(
+            f"15 {len(rows)}\n"
+            + "".join(f"{len(row)} {' '.join(map(str, row))}\n" for row in rows),
+            encoding="utf-8",
+        )
+        output = run("dxz", str(case), ["--enable-cc-stats"])
+    assert SOLUTIONS.search(output).group(1) == "341185496", output
+    assert re.search(r"^ZDD Size: 106095$", output, re.MULTILINE), output
+    assert "nodes_allocated=106095 " in output, output
+    assert_cache_statistics(output, "dxz_pool_growth")
+
+
+def check_dense_residual() -> None:
+    # Choosing column 1 disconnects two interleaved sets of five columns.
+    # Duplicate rows are distinct decisions, including the two bridge rows.
+    rows = [(1,), (1, 2, 11), (1, 2, 11)]
+    for group in (range(2, 12, 2), range(3, 12, 2)):
+        for width in (1, 2, 3):
+            rows.extend(combinations(group, width))
+    rows.extend([(2,), (3,)] * 6)
+    with tempfile.TemporaryDirectory() as temp_dir:
+        case = Path(temp_dir) / "dense_bridge.txt"
+        case.write_text(
+            f"11 {len(rows)}\n"
+            + "".join(f"{len(row)} {' '.join(map(str, row))}\n" for row in rows),
+            encoding="utf-8",
+        )
+        reference = run("dxd", str(case), ["--dxd-threshold"])
+        assert SOLUTIONS.search(reference).group(1) == "18132"
+        for threads in (1, 4):
+            for ratio in ("0", "0.5", "1"):
+                output = run(
+                    "hybrid", str(case),
+                    ["--enable-cc-stats", "--threshold-ratio", ratio],
+                    threads=threads,
+                )
+                assert SOLUTIONS.search(output).group(1) == "18132"
+                assert int(HYBRID_DYN_QUERIES.search(output).group(1)) > 0
+                assert int(HYBRID_INITIAL_BLOCKS.search(output).group(1)) == 1
+                assert int(re.search(r"Hybrid Split Events: (\d+)", output)[1]) > 0
+                states = int(re.search(r"Hybrid Residual Mask States: (\d+)", output)[1])
+                assert (states > 0) == (ratio != "0")
+                assert_cache_statistics(output, str(case))
+    print("PASS dynamic splits and dense residuals")
+
+
 def main() -> int:
+    check_dense_residual()
+    check_dxz_pool_growth()
     for case in CASES:
         dxd_output = run("dxd", case, [])
         dxd_parallel_output = run("dxd", case, [], threads=8)
@@ -398,6 +455,7 @@ def main() -> int:
                         dxd_stats_parallel_output,
                         threshold_stats_serial_output,
                         threshold_stats_parallel_output,
+                        dxd_normal_parallel_output,
                     )
                 }
                 == {counts[0]}
@@ -423,14 +481,17 @@ def main() -> int:
                     dxd_normal_parallel_output
                 ).group(1)
             )
-            assert normal_parallel_calls < threshold_serial_calls, case
+            assert normal_parallel_calls == threshold_serial_calls, case
             for output in (
                 threshold_stats_serial_output,
                 threshold_stats_parallel_output,
+                dxd_normal_parallel_output,
             ):
                 initial_blocks = int(
                     DXD_INITIAL_BLOCKS.search(output).group(1)
                 )
+                # The initial scan plus at least one probe per eligible block.
+                assert initial_blocks == 8 and normal_parallel_calls >= 1 + initial_blocks
                 stop_threshold = int(
                     DXD_STOP_THRESHOLD.search(output).group(1)
                 )
@@ -462,45 +523,32 @@ def main() -> int:
             else:
                 assert case == "test/parallel_components.ec", case
             with tempfile.TemporaryDirectory() as temp_dir:
-                normal_log = Path(temp_dir) / "normal.log"
-                stats_log = Path(temp_dir) / "stats.log"
-                normal_output = run(
-                    "hybrid",
-                    case,
-                    [
-                        "--threshold-ratio",
-                        "0.125",
-                        "--hybrid-decision-log",
-                        str(normal_log),
-                    ],
-                    threads=8,
-                )
-                stats_output = run(
-                    "hybrid",
-                    case,
-                    [
-                        "--threshold-ratio",
-                        "0.125",
-                        "--enable-cc-stats",
-                        "--hybrid-decision-log",
-                        str(stats_log),
-                    ],
-                    threads=8,
-                )
-                with normal_log.open(
-                    encoding="utf-8", newline=""
-                ) as stream:
-                    normal_decisions = list(csv.DictReader(stream))
-                with stats_log.open(
-                    encoding="utf-8", newline=""
-                ) as stream:
-                    stats_decisions = list(csv.DictReader(stream))
-            assert normal_decisions, case
-            assert len(stats_decisions) > len(normal_decisions), case
-            assert (
-                SOLUTIONS.search(normal_output).group(1)
-                == SOLUTIONS.search(stats_output).group(1)
-            ), case
+                reference = None
+                for threads, stats in ((1, False), (8, False), (8, True)):
+                    log = Path(temp_dir) / f"decisions-{threads}-{stats}.csv"
+                    extra = [
+                        "--threshold-ratio", "0.125",
+                        "--hybrid-decision-log", str(log),
+                    ]
+                    if stats:
+                        extra.append("--enable-cc-stats")
+                    output = run("hybrid", case, extra, threads=threads)
+                    assert SOLUTIONS.search(output).group(1) == "256", case
+                    with log.open(encoding="utf-8", newline="") as stream:
+                        rows = list(csv.DictReader(stream))
+                    # All eight 4x4 blocks decide independently. Area 2 is
+                    # exactly the threshold and must still be considered.
+                    assert sum(row["depth"] == "2" for row in rows) == 8, case
+                    assert any(row["area_before_cover"] == "2" for row in rows), case
+                    # Task ordering and decision IDs can differ across threads.
+                    decisions_by_cost = sorted(
+                        (row["depth"], row["area_before_cover"], row["area_after_cover"],
+                         row["stop_area"], row["C_dyn"], row["C_bfs"], row["choice"])
+                        for row in rows
+                    )
+                    if reference is None:
+                        reference = decisions_by_cost
+                    assert decisions_by_cost == reference, (case, threads, stats)
         if case == "data/benchmarks/dominoes_set/dominoes_8x8.txt":
             no_threshold_stats = run(
                 "dxd",

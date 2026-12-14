@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <ctime>
+#include <limits>
 #include <stdexcept>
 #include <thread>
 
@@ -184,8 +185,6 @@ private:
                 return "BfsProbe";
             case HybridDXD::SearchMode::BfsNext:
                 return "BfsNext";
-            case HybridDXD::SearchMode::BfsThreshold:
-                return "BfsThreshold";
             case HybridDXD::SearchMode::DynPath:
                 return "DynPath";
             case HybridDXD::SearchMode::DynQuery:
@@ -325,12 +324,16 @@ HybridDXD::makePerBlockProbeStates(
     vector<HybridSearchState> states;
     states.reserve(components.size());
     for (const Block& component : components) {
+        const uint64_t area =
+            static_cast<uint64_t>(component.rows.size()) * component.cols.size();
+        if (isBelowDecompositionStopThreshold(area)) {
+            states.push_back(HybridSearchState{SearchMode::NoDecomposition});
+            continue;
+        }
         HybridSearchState state;
         state.mode = SearchMode::BfsProbe;
         state.probeContext = std::make_shared<ProbeContext>();
-        state.probeContext->initialArea =
-            static_cast<uint64_t>(component.rows.size()) *
-            static_cast<uint64_t>(component.cols.size());
+        state.probeContext->initialArea = area;
         state.probeContext->stopRatio = config_.thresholdRatio;
         if (bfs) {
             state.seed = makeDynamicSeed(component, *bfs);
@@ -341,55 +344,17 @@ HybridDXD::makePerBlockProbeStates(
     return states;
 }
 
-std::vector<HybridDXD::HybridSearchState>
-HybridDXD::makeNormalSplitStates(
-    const vector<Block>& components) const {
-    vector<HybridSearchState> states(
-        components.size(),
-        HybridSearchState{SearchMode::NoDecomposition});
-    if (components.empty()) return states;
-
-    const uint64_t stopThreshold =
-        decompositionStopThresholdValue();
-    const size_t minimum = selectSeedBlock(components);
-    size_t maximum = selectMaximumBlock(components);
-    if (maximum == minimum && components.size() > 1) {
-        maximum = minimum == 0 ? 1 : 0;
-    }
-    const auto area = [](const Block& block) {
-        return static_cast<uint64_t>(block.rows.size()) *
-               static_cast<uint64_t>(block.cols.size());
-    };
-    if (area(components[minimum]) > stopThreshold) {
-        states[minimum].mode = SearchMode::BfsProbe;
-        states[minimum].probeContext =
-            std::make_shared<ProbeContext>();
-        states[minimum].probeContext->initialArea =
-            area(components[minimum]);
-        states[minimum].probeContext->stopRatio =
-            config_.thresholdRatio;
-    }
-    if (area(components[maximum]) > stopThreshold) {
-        states[maximum].mode = SearchMode::BfsThreshold;
-        states[maximum].probeContext =
-            std::make_shared<ProbeContext>();
-        states[maximum].probeContext->initialArea =
-            area(components[maximum]);
-        states[maximum].probeContext->stopRatio =
-            config_.thresholdRatio;
-    }
-    return states;
-}
-
 void HybridDXD::updateDecompositionStopThresholdForSplit(
     const vector<Block>& components) {
     if (components.empty()) return;
-    const Block& minimum =
-        components[selectSeedBlock(components)];
+    uint64_t minimumArea = std::numeric_limits<uint64_t>::max();
+    for (const auto& block : components) {
+        const uint64_t area =
+            static_cast<uint64_t>(block.rows.size()) * block.cols.size();
+        minimumArea = std::min(minimumArea, area);
+    }
     initializeDecompositionStopThresholdFromSplit(
-        static_cast<uint64_t>(minimum.rows.size()) *
-            static_cast<uint64_t>(minimum.cols.size()),
-        config_.thresholdRatio);
+        minimumArea, config_.thresholdRatio);
 }
 
 void HybridDXD::buildSeedEtt(
@@ -404,76 +369,13 @@ void HybridDXD::buildSeedEtt(
         : std::clock_t{0};
     releaseThreadLocalDynamicCCStorage();
 
-    auto context = std::make_shared<TreeGraphContext>();
-    // Matrix column ids are not guaranteed to be zero-based in every input
-    // format, so reserve one extra slot for the bipartite column namespace.
-    context->graph = std::make_unique<Graph>(ROWS + COLS + 2);
-    context->graph->setNeighborProvider(
-        [this, seed](int vertex) {
-            std::vector<int> neighbors;
-            if (vertex < ROWS) {
-                if (!seed->activeRows.count(vertex)) return neighbors;
-                auto it = row_to_cols.find(vertex);
-                if (it == row_to_cols.end()) return neighbors;
-                for (int column : it->second) {
-                    if (seed->activeCols.count(column)) {
-                        neighbors.push_back(ROWS + column);
-                    }
-                }
-                return neighbors;
-            }
-            const int column = vertex - ROWS;
-            if (!seed->activeCols.count(column)) return neighbors;
-            auto it = col_to_rows.find(column);
-            if (it == col_to_rows.end()) return neighbors;
-            for (int row : it->second) {
-                if (seed->activeRows.count(row)) {
-                    neighbors.push_back(row);
-                }
-            }
-            return neighbors;
-        });
-    tlsState->graphContext = context;
-
-    std::unordered_map<int, int> parent;
-    std::unordered_map<int, unsigned char> rank;
-    auto ensure = [&](int vertex) { parent.emplace(vertex, vertex); };
-    std::function<int(int)> find = [&](int vertex) -> int {
-        ensure(vertex);
-        int root = vertex;
-        while (parent[root] != root) root = parent[root];
-        while (parent[vertex] != vertex) {
-            const int next = parent[vertex];
-            parent[vertex] = root;
-            vertex = next;
-        }
-        return root;
-    };
-    auto unite = [&](int lhs, int rhs) {
-        lhs = find(lhs);
-        rhs = find(rhs);
-        if (lhs == rhs) return false;
-        if (rank[lhs] < rank[rhs]) std::swap(lhs, rhs);
-        parent[rhs] = lhs;
-        if (rank[lhs] == rank[rhs]) ++rank[lhs];
-        return true;
-    };
-
-    for (int row : seed->activeRows) ensure(row);
-    for (int column : seed->activeCols) {
-        ensure(ROWS + column);
-    }
-    for (const IncidenceEdge& edge : seed->treeEdges) {
-        unite(edge.row, ROWS + edge.column);
-    }
-
-    std::unordered_map<int, std::vector<
-        std::pair<int, IncidenceEdge>>> adjacency;
-    for (const IncidenceEdge& edge : seed->treeEdges) {
-        const int row = edge.row;
+    // The incidence scan has already selected a spanning forest. Only the
+    // component's tree edges are needed to construct its Euler tours.
+    std::unordered_map<int, vector<int>> adjacency;
+    for (const auto& edge : seed->treeEdges) {
         const int column = ROWS + edge.column;
-        adjacency[row].push_back({column, edge});
-        adjacency[column].push_back({row, edge});
+        adjacency[edge.row].push_back(column);
+        adjacency[column].push_back(edge.row);
     }
 
     std::unordered_set<int> visited;
@@ -488,8 +390,7 @@ void HybridDXD::buildSeedEtt(
         while (!pending.empty()) {
             const int vertex = pending.front();
             pending.pop();
-            for (const auto& [neighbor, edge] : adjacency[vertex]) {
-                (void)edge;
+            for (int neighbor : adjacency[vertex]) {
                 if (!visited.insert(neighbor).second) continue;
                 auto other =
                     std::make_unique<splaytree::EulerTourTree>(
@@ -511,49 +412,7 @@ void HybridDXD::buildSeedEtt(
         }
     }
 
-    for (auto& tree : tlsState->components) {
-        if (!tree) continue;
-        tree->setReplacementNeighborProvider(
-            [this, seed](int vertex,
-                         std::unordered_set<int>& neighbors) {
-                if (vertex < ROWS) {
-                    auto it = row_to_cols.find(vertex);
-                    if (it == row_to_cols.end()) return;
-                    for (int column : it->second) {
-                        if (seed->activeCols.count(column) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(vertex, column))) {
-                            neighbors.insert(ROWS + column);
-                        }
-                    }
-                } else {
-                    const int column = vertex - ROWS;
-                    auto it = col_to_rows.find(column);
-                    if (it == col_to_rows.end()) return;
-                    for (int row : it->second) {
-                        if (seed->activeRows.count(row) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(row, column))) {
-                            neighbors.insert(row);
-                        }
-                    }
-                }
-            });
-    }
-    for (const auto& tree : tlsState->components) {
-        if (!tree || tree->isEmpty()) continue;
-        context->graph->registerComponent(
-            tree->getTreeId(), tree->getVertices());
-    }
-    if (!tlsState->components.empty()) {
-        const int anyVertex =
-            tlsState->components.front()->getAnyVertex();
-        if (anyVertex >= 0) {
-            tlsState->subgraph =
-                context->graph->subgraphOf(anyVertex);
-            tlsState->activeSubgraph = tlsState->subgraph;
-        }
-    }
+    tlsState->nextTreeId = nextTreeId;
     seed->ettBuilt = true;
     if (collectStats) {
         hybridStats_.ettBuildCalls.fetch_add(
@@ -569,148 +428,6 @@ void HybridDXD::buildSeedEtt(
     }
 }
 
-void HybridDXD::rebuildSeedEttForest(
-    const std::shared_ptr<DynamicSeed>& seed) {
-    if (!seed || !tlsState) return;
-
-    std::unordered_set<splaytree::Node*> ownedRoots;
-    for (auto& tree : tlsState->components) {
-        if (!tree || !tree->root) continue;
-        if (!ownedRoots.insert(tree->root).second) {
-            tree->root = nullptr;
-        }
-    }
-    tlsState->components.clear();
-
-    auto context = std::make_shared<TreeGraphContext>();
-    context->graph = std::make_unique<Graph>(ROWS + COLS + 2);
-    context->graph->setNeighborProvider(
-        [this, seed](int vertex) {
-            std::vector<int> neighbors;
-            if (vertex < ROWS) {
-                if (!seed->activeRows.count(vertex)) return neighbors;
-                auto it = row_to_cols.find(vertex);
-                if (it == row_to_cols.end()) return neighbors;
-                for (int column : it->second) {
-                    if (seed->activeCols.count(column)) {
-                        neighbors.push_back(ROWS + column);
-                    }
-                }
-                return neighbors;
-            }
-            const int column = vertex - ROWS;
-            if (!seed->activeCols.count(column)) return neighbors;
-            auto it = col_to_rows.find(column);
-            if (it == col_to_rows.end()) return neighbors;
-            for (int row : it->second) {
-                if (seed->activeRows.count(row)) {
-                    neighbors.push_back(row);
-                }
-            }
-            return neighbors;
-        });
-    tlsState->graphContext = context;
-    tlsState->nextTreeId = 0;
-    tlsState->subgraph = nullptr;
-    tlsState->activeSubgraph = nullptr;
-
-    seed->treeEdges.clear();
-    seed->treeEdgeSet.clear();
-    std::unordered_set<int> visited;
-    auto graphNeighbors = [&](int vertex) {
-        return context->graph->getNeighbors(vertex);
-    };
-    auto visitComponent = [&](int start) {
-        if (visited.count(start)) return;
-        auto tree = std::make_unique<splaytree::EulerTourTree>(
-            tlsState->nextTreeId++);
-        tree->addVertex(start);
-        visited.insert(start);
-        std::queue<int> pending;
-        pending.push(start);
-        while (!pending.empty()) {
-            const int vertex = pending.front();
-            pending.pop();
-            for (int neighbor : graphNeighbors(vertex)) {
-                if (!visited.insert(neighbor).second) continue;
-                auto other = std::make_unique<splaytree::EulerTourTree>(
-                    tlsState->nextTreeId++);
-                other->addVertex(neighbor);
-                tree->link(vertex, neighbor, other.get());
-                if (vertex < ROWS) {
-                    seed->treeEdges.push_back({vertex, neighbor - ROWS});
-                } else {
-                    seed->treeEdges.push_back({neighbor, vertex - ROWS});
-                }
-                seed->treeEdgeSet.insert(
-                    incidenceEdgeCode(
-                        seed->treeEdges.back().row,
-                        seed->treeEdges.back().column));
-                pending.push(neighbor);
-            }
-        }
-        tlsState->components.push_back(std::move(tree));
-    };
-
-    for (int row : seed->activeRows) visitComponent(row);
-    for (int column : seed->activeCols) visitComponent(ROWS + column);
-
-    for (auto& tree : tlsState->components) {
-        if (!tree) continue;
-        tree->setReplacementNeighborProvider(
-            [this, seed](int vertex,
-                         std::unordered_set<int>& neighbors) {
-                if (vertex < ROWS) {
-                    auto it = row_to_cols.find(vertex);
-                    if (it == row_to_cols.end()) return;
-                    for (int column : it->second) {
-                        if (seed->activeCols.count(column) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(vertex, column))) {
-                            neighbors.insert(ROWS + column);
-                        }
-                    }
-                } else {
-                    const int column = vertex - ROWS;
-                    auto it = col_to_rows.find(column);
-                    if (it == col_to_rows.end()) return;
-                    for (int row : it->second) {
-                        if (seed->activeRows.count(row) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(row, column))) {
-                            neighbors.insert(row);
-                        }
-                    }
-                }
-            });
-        context->graph->registerComponent(
-            tree->getTreeId(), tree->getVertices());
-    }
-    if (!tlsState->components.empty()) {
-        const int anyVertex =
-            tlsState->components.front()->getAnyVertex();
-        if (anyVertex >= 0) {
-            tlsState->subgraph =
-                context->graph->subgraphOf(anyVertex);
-            tlsState->activeSubgraph = tlsState->subgraph;
-        }
-    }
-    seed->nonTreeEdgeSet.clear();
-    for (int row : seed->activeRows) {
-        auto it = row_to_cols.find(row);
-        if (it == row_to_cols.end()) continue;
-        for (int column : it->second) {
-            if (!seed->activeCols.count(column)) continue;
-            const uint64_t code = incidenceEdgeCode(row, column);
-            if (!seed->treeEdgeSet.count(code)) {
-                seed->nonTreeEdgeSet.insert(code);
-            }
-        }
-    }
-    seed->nonTreeEntries = seed->nonTreeEdgeSet.size();
-    seed->ettBuilt = true;
-}
-
 HybridDXD::EttForestSnapshot HybridDXD::cloneLocalEttForest() const {
     EttForestSnapshot snapshot;
     if (!tlsState) return snapshot;
@@ -721,86 +438,12 @@ HybridDXD::EttForestSnapshot HybridDXD::cloneLocalEttForest() const {
     return snapshot;
 }
 
-void HybridDXD::restoreLocalEttForest(
-    const std::shared_ptr<DynamicSeed>& seed,
-    const EttForestSnapshot& snapshot) {
-    if (!seed || !tlsState) return;
-
+void HybridDXD::restoreLocalEttForest(const EttForestSnapshot& snapshot) {
     releaseThreadLocalDynamicCCStorage();
-    auto context = std::make_shared<TreeGraphContext>();
-    context->graph = std::make_unique<Graph>(ROWS + COLS + 2);
-    context->graph->setNeighborProvider(
-        [this, seed](int vertex) {
-            std::vector<int> neighbors;
-            if (vertex < ROWS) {
-                if (!seed->activeRows.count(vertex)) return neighbors;
-                auto it = row_to_cols.find(vertex);
-                if (it == row_to_cols.end()) return neighbors;
-                for (int column : it->second) {
-                    if (seed->activeCols.count(column)) {
-                        neighbors.push_back(ROWS + column);
-                    }
-                }
-                return neighbors;
-            }
-            const int column = vertex - ROWS;
-            if (!seed->activeCols.count(column)) return neighbors;
-            auto it = col_to_rows.find(column);
-            if (it == col_to_rows.end()) return neighbors;
-            for (int row : it->second) {
-                if (seed->activeRows.count(row)) {
-                    neighbors.push_back(row);
-                }
-            }
-            return neighbors;
-        });
-    tlsState->graphContext = context;
-    tlsState->nextTreeId = 0;
-
     for (const auto& source : snapshot) {
-        if (!source) continue;
-        auto tree = source->clone();
-        tree->setReplacementNeighborProvider(
-            [this, seed](int vertex,
-                         std::unordered_set<int>& neighbors) {
-                if (vertex < ROWS) {
-                    auto it = row_to_cols.find(vertex);
-                    if (it == row_to_cols.end()) return;
-                    for (int column : it->second) {
-                        if (seed->activeCols.count(column) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(vertex, column))) {
-                            neighbors.insert(ROWS + column);
-                        }
-                    }
-                } else {
-                    const int column = vertex - ROWS;
-                    auto it = col_to_rows.find(column);
-                    if (it == col_to_rows.end()) return;
-                    for (int row : it->second) {
-                        if (seed->activeRows.count(row) &&
-                            seed->nonTreeEdgeSet.count(
-                                incidenceEdgeCode(row, column))) {
-                            neighbors.insert(row);
-                        }
-                    }
-                }
-            });
-        const auto vertices = tree->getVertices();
-        context->graph->registerComponent(tree->getTreeId(), vertices);
-        tlsState->nextTreeId =
-            std::max(tlsState->nextTreeId, tree->getTreeId() + 1);
-        tlsState->components.push_back(std::move(tree));
-    }
-
-    if (!tlsState->components.empty()) {
-        const int anyVertex =
-            tlsState->components.front()->getAnyVertex();
-        if (anyVertex >= 0) {
-            tlsState->subgraph =
-                context->graph->subgraphOf(anyVertex);
-            tlsState->activeSubgraph = tlsState->subgraph;
-        }
+        tlsState->nextTreeId = std::max(
+            tlsState->nextTreeId, source->getTreeId() + 1);
+        tlsState->components.push_back(source->clone());
     }
 }
 
@@ -961,46 +604,17 @@ HybridDXD::IncidenceBfsResult HybridDXD::runIncidenceBfs(Block& block) {
     return result;
 }
 
-std::vector<Block> HybridDXD::runPlainIncidenceBfs(Block& block) {
-    const bool collectStats = statisticsEnabled();
-    const auto start = collectStats
-        ? std::chrono::steady_clock::now()
-        : std::chrono::steady_clock::time_point{};
-    const std::clock_t cpuStart = collectStats
-        ? std::clock()
-        : std::clock_t{0};
-
-    vector<Block> components = getComponentsByBFS(block.cols);
-    updateMaxBlockCount(components.size());
-
-    if (!collectStats) return components;
-
-    const uint64_t elapsed = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now() - start).count());
-    const uint64_t cpuElapsed = static_cast<uint64_t>(
-        static_cast<long double>(std::clock() - cpuStart) *
-        1e9L / static_cast<long double>(CLOCKS_PER_SEC));
-    hybridStats_.bfsCalls.fetch_add(1, std::memory_order_relaxed);
-    hybridStats_.bfsQueries.fetch_add(1, std::memory_order_relaxed);
-    hybridStats_.bfsNanosecondsNew.fetch_add(elapsed, std::memory_order_relaxed);
-    hybridStats_.componentQueryCalls.fetch_add(1, std::memory_order_relaxed);
-    hybridStats_.componentQueryNanoseconds.fetch_add(
-        elapsed, std::memory_order_relaxed);
-    hybridStats_.componentQueryCpuNanoseconds.fetch_add(
-        cpuElapsed, std::memory_order_relaxed);
-    hybridStats_.bfsCpuNanoseconds.fetch_add(
-        cpuElapsed, std::memory_order_relaxed);
-    return components;
-}
-
 std::vector<Block> HybridDXD::runDynComponentQuery(Block& block) {
     const bool collectStats = statisticsEnabled();
     const auto start = collectStats ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
     const std::clock_t cpuStart = collectStats ? std::clock() : std::clock_t{0};
 
-    vector<Block> components = extractIncidenceComponents(block.cols);
-    updateMaxBlockCount(components.size());
+    // A connected forest needs no materialization of row/column sets.
+    vector<Block> components;
+    if (tlsState && tlsState->components.size() > 1) {
+        components = extractIncidenceComponents(block.cols);
+        updateMaxBlockCount(components.size());
+    }
 
     if (!collectStats) return components;
 
@@ -1106,7 +720,7 @@ HybridDXD::CostDecisionRecord HybridDXD::evaluateCostDecision(
         decision.dynAvailable &&
         decision.dynCost < decision.bfsCost;
     decision.thresholdStop =
-        static_cast<long double>(areaAfterCover) <= stopArea;
+        static_cast<long double>(areaAfterCover) < stopArea;
     return decision;
 }
 
@@ -1272,6 +886,26 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
     for (uint64_t code : deletedEdges) {
         seed->nonTreeEdgeSet.erase(code);
     }
+    // Clones inherit their parent's provider. Rebind to this branch AFTER
+    // excluding all deleted edges, or a cut can reconnect a deleted vertex.
+    auto neighbors = [this, seed](int v, std::unordered_set<int>& out) {
+        if (v < ROWS) {
+            for (int c : row_to_cols.at(v)) {
+                if (seed->nonTreeEdgeSet.count(incidenceEdgeCode(v, c))) {
+                    out.insert(ROWS + c);
+                }
+            }
+        } else {
+            for (int r : col_to_rows.at(v - ROWS)) {
+                if (seed->nonTreeEdgeSet.count(incidenceEdgeCode(r, v - ROWS))) {
+                    out.insert(r);
+                }
+            }
+        }
+    };
+    for (auto& tree : tlsState->components) {
+        tree->setReplacementNeighborProvider(neighbors);
+    }
     for (uint64_t code : deletedEdges) {
         const int row = static_cast<int>(code >> 32);
         const int column = static_cast<int>(code & 0xffffffffULL);
@@ -1301,6 +935,13 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
                         replacementRow, replacementColumn);
                 seed->treeEdgeSet.insert(replacementCode);
                 seed->nonTreeEdgeSet.erase(replacementCode);
+            }
+            if (splitTree && splitTree->vertices.size() == 1) {
+                // A detached deleted leaf has no further incident edges.
+                const int v = splitTree->getAnyVertex();
+                if (v < ROWS ? deletedRows.count(v) : deletedCols.count(v - ROWS)) {
+                    break;
+                }
             }
             if (splitTree) {
                 bool duplicateRoot = false;
@@ -1353,16 +994,6 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
                 return !tree || tree->isEmpty();
             }),
         tlsState->components.end());
-    if (!tlsState->components.empty()) {
-        const int anyVertex =
-            tlsState->components.front()->getAnyVertex();
-        if (anyVertex >= 0 && tlsState->graphContext &&
-            tlsState->graphContext->graph) {
-            tlsState->subgraph =
-                tlsState->graphContext->graph->subgraphOf(anyVertex);
-            tlsState->activeSubgraph = tlsState->subgraph;
-        }
-    }
     captureSeedTreeEdges(*seed);
     seed->nonTreeEntries = seed->nonTreeEdgeSet.size();
     uint64_t elapsed = 0;
@@ -1407,14 +1038,182 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
     return metrics;
 }
 
+// After decomposition stops, the uncovered columns determine all legal rows.
+// Keep one index per independent component so siblings share the same memo.
+class HybridDXD::ResidualSearch {
+    struct Row {
+        int id;
+        uint32_t mask;
+    };
+    struct Entry {
+        mpz_class count;
+        shared_ptr<DNNFNode> node;
+    };
+
+    HybridDXD& owner;
+    SearchState& stats;
+    vector<int> columns;
+    vector<vector<Row>> candidates;
+    vector<uint32_t> rowCounts;
+    vector<Entry> memo;
+    uint64_t queries = 0;
+    uint64_t hits = 0;
+    uint64_t nodes = 0;
+
+public:
+    uint32_t maskOf(const set<int>& cols) const {
+        uint32_t mask = 0;
+        for (int col : cols) {
+            auto it = std::lower_bound(columns.begin(), columns.end(), col);
+            mask |= 1u << (it - columns.begin());
+        }
+        return mask;
+    }
+
+private:
+    void initialize() {
+        const uint32_t size = 1u << columns.size();
+        memo.resize(size);
+        memo[0] = {1, owner.T};
+        rowCounts.resize(size);
+        for (size_t i = 0; i < candidates.size(); ++i) {
+            for (const Row& row : candidates[i]) {
+                // Count a row just once, at its lowest set bit.
+                if ((row.mask & -row.mask) == (1u << i)) {
+                    ++rowCounts[row.mask];
+                }
+            }
+        }
+        // Subset sums give the number of rows contained in each mask.
+        for (uint32_t bit = 1; bit < size; bit <<= 1) {
+            for (uint32_t base = 0; base < size; base += bit * 2) {
+                for (uint32_t j = base; j < base + bit; ++j) {
+                    rowCounts[j + bit] += rowCounts[j];
+                }
+            }
+        }
+    }
+
+    const Entry& solve(uint32_t mask) {
+        Entry& result = memo[mask];
+        if (!mask) return result;
+        ++queries;
+        if (result.node) {
+            ++hits;
+            return result;
+        }
+        if (owner.timer.timeBoundBroken()) {
+            throw std::runtime_error("Time bound broken");
+        }
+        // Same minimum-column heuristic and tie order as selectOptimalColumn.
+        uint32_t best = 0;
+        uint32_t fewest = rowCounts[mask] + 1;
+        for (uint32_t bits = mask; bits; bits &= bits - 1) {
+            const uint32_t bit = bits & -bits;
+            const uint32_t count = rowCounts[mask] - rowCounts[mask ^ bit];
+            if (count < fewest) {
+                best = bit;
+                fewest = count;
+            }
+        }
+        result.node = owner.F;
+        if (!fewest) return result;
+        for (const Row& row : candidates[__builtin_ctz(best)]) {
+            if ((row.mask & mask) != row.mask) continue;
+            const auto& child = solve(mask ^ row.mask);
+            if (child.count == 0) continue;
+            result.count += child.count;
+            // A successful high child covers precisely mask minus this row.
+            // Thus (row, high) identifies the parent mask, compiled only once.
+            // No second hash table is needed to intern these decisions.
+            result.node = std::make_shared<DNNFNode>(
+                stats.allocateNodeId(), NodeType::Decision, result.node, child.node);
+            result.node->label = row.id;
+            ++nodes;
+        }
+        return result;
+    }
+
+public:
+    ResidualSearch(HybridDXD& solver, const Block& block)
+        : owner(solver), stats(solver.currentSearchState()),
+          columns(block.cols.begin(), block.cols.end()), candidates(columns.size()) {
+        // Capture rows before the first cover. Preserve the column traversal
+        // order and keep distinct row IDs even for identical incidence masks.
+        for (int id : block.rows) {
+            const uint32_t mask = maskOf(owner.row_to_cols.at(id));
+            for (uint32_t bits = mask; bits; bits &= bits - 1) {
+                candidates[__builtin_ctz(bits)].push_back({id, mask});
+            }
+        }
+    }
+
+    SearchResult run(const Block& block) {
+        if (memo.empty()) initialize();
+        const auto& result = solve(maskOf(block.cols));
+        return {DNNFResult(result.count), result.node};
+    }
+
+    // Below the same global threshold, both the area and the answer are
+    // available without editing the dancing links or copying the ETT.
+    std::optional<SearchResult> tryBranch(uint32_t remaining, int row) {
+        const uint64_t threshold = owner.decompositionStopThresholdValue();
+        if (!threshold) return std::nullopt;
+        if (memo.empty()) initialize();
+        const uint32_t child = remaining & ~maskOf(owner.row_to_cols.at(row));
+        const uint64_t area = uint64_t(rowCounts[child]) * __builtin_popcount(child);
+        if (area >= threshold) return std::nullopt;
+        const auto& result = solve(child);
+        return SearchResult{DNNFResult(result.count), result.node};
+    }
+
+    ~ResidualSearch() {
+        if (owner.statisticsEnabled()) {
+            owner.hybridStats_.residualStates.fetch_add(
+                queries - hits, std::memory_order_relaxed);
+        }
+        if (owner.collectCCExperimentStats) {
+            owner.cacheQueries.fetch_add(queries, std::memory_order_relaxed);
+            owner.cacheHits.fetch_add(hits, std::memory_order_relaxed);
+        }
+        if (!owner.skipDNNFSize) {
+            owner.createdDNNFNodes.fetch_add(nodes, std::memory_order_relaxed);
+        }
+        if (stats.collectStats) {
+            stats.cacheReads += queries;
+            stats.cacheHits += hits;
+            stats.cacheWrites += queries - hits;
+        }
+    }
+};
+
+HybridDXD::SearchResult HybridDXD::searchComponent(
+    Block& block, int depth, const HybridSearchState& state) {
+    // Bound the direct table to 2^20 entries and avoid its setup on sparse
+    // components. Wider blocks retain the dancing-links residual solver.
+    if (block.cols.size() <= 20 && block.rows.size() >= 4 * block.cols.size()) {
+        ResidualSearch residual(*this, block);
+        return hybridSearchRuntime(block, depth, state, &residual);
+    }
+    return hybridSearchRuntime(block, depth, state, nullptr);
+}
+
 HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
     Block& block, int depth,
-    const HybridSearchState& initialState) {
+    const HybridSearchState& initialState, ResidualSearch* residual) {
     if (timer.timeBoundBroken()) {
         throw std::runtime_error("Time bound broken");
     }
     if (block.cols.empty()) return {DNNFResult(1), T};
     if (block.rows.empty()) return {DNNFResult(0), F};
+
+    const uint64_t currentArea =
+        static_cast<uint64_t>(block.rows.size()) * block.cols.size();
+    if (isBelowDecompositionStopThreshold(currentArea) ||
+        initialState.mode == SearchMode::NoDecomposition) {
+        return residual ? residual->run(block)
+                        : searchWithoutHybridDecomposition(block, depth);
+    }
 
     HybridSearchState state = initialState;
     vector<int> stateCols;
@@ -1426,182 +1225,65 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         return {cachedCount, cachedNode};
     }
 
-    const uint64_t currentArea =
-        static_cast<uint64_t>(block.rows.size()) *
-        static_cast<uint64_t>(block.cols.size());
-    if (isBelowDecompositionStopThreshold(currentArea)) {
-        return searchWithoutHybridDecomposition(block, depth);
-    }
-
-    if (state.mode == SearchMode::NoDecomposition) {
-        return searchWithoutHybridDecomposition(block, depth);
-    }
-    if (state.mode == SearchMode::BfsNext) {
-        IncidenceBfsResult bfs = runIncidenceBfs(block);
-        if (bfs.components.empty()) {
-            setCachedResult(stateKey, DNNFResult(0), F);
-            return {DNNFResult(0), F};
-        }
-        if (bfs.components.size() > 1) {
-            if (statisticsEnabled()) {
-                hybridStats_.splitEvents.fetch_add(1, std::memory_order_relaxed);
+    // All splits use the same block policy. Only a BFS split can reuse its
+    // traversal to seed each child without another component scan.
+    auto searchSplit = [&](vector<Block>& components, const IncidenceBfsResult* bfs) {
+        if (statisticsEnabled()) {
+            hybridStats_.splitEvents.fetch_add(1, std::memory_order_relaxed);
+            if (state.mode == SearchMode::BfsProbe) {
+                hybridStats_.initialBfsMultiSplits.fetch_add(1, std::memory_order_relaxed);
             }
-            updateDecompositionStopThresholdForSplit(bfs.components);
-            configureBfsCounting(bfs.components);
-            vector<HybridSearchState> states;
-            if (usesPerBlockDecomposition()) {
-                states = makePerBlockProbeStates(
-                    bfs.components, &bfs);
-            } else {
-                states = makeNormalSplitStates(bfs.components);
-                const size_t minimum =
-                    selectSeedBlock(bfs.components);
-                if (states[minimum].mode ==
-                    SearchMode::BfsProbe) {
-                    states[minimum].seed = makeDynamicSeed(
-                        bfs.components[minimum], bfs);
-                    states[minimum].skipInitialDecomposition =
-                        true;
-                }
-            }
-            auto result = searchIndependentBlocks(
-                bfs.components, states, depth, false);
-            setCachedResult(stateKey, result.first, result.second);
-            return result;
         }
-        if (state.stopAfterQuery) {
-            return searchWithoutHybridDecomposition(block, depth);
+        updateDecompositionStopThresholdForSplit(components);
+        auto states = makePerBlockProbeStates(components, bfs);
+        if (depth == 1 && bfs) {
+            recordInitialDynamicSeed(components.size(), states.front().seed);
         }
-        state.seed = makeDynamicSeed(bfs.components.front(), bfs);
-        state.skipInitialDecomposition = true;
-        state.mode = SearchMode::BfsProbe;
-    }
-
-    if (state.mode == SearchMode::BfsThreshold) {
-        vector<Block> components = runPlainIncidenceBfs(block);
-        if (components.empty()) {
-            setCachedResult(stateKey, DNNFResult(0), F);
-            return {DNNFResult(0), F};
-        }
-        if (components.size() > 1) {
-            if (statisticsEnabled()) {
-                hybridStats_.splitEvents.fetch_add(
-                    1, std::memory_order_relaxed);
-            }
-            updateDecompositionStopThresholdForSplit(components);
-            configureBfsCounting(components);
-            vector<HybridSearchState> states;
-            if (usesPerBlockDecomposition()) {
-                states = makePerBlockProbeStates(components, nullptr);
-            } else {
-                states = makeNormalSplitStates(components);
-            }
-            auto result = searchIndependentBlocks(
-                components, states, depth, false);
-            setCachedResult(stateKey, result.first, result.second);
-            return result;
-        }
-    }
+        auto result = searchIndependentBlocks(
+            components, states, depth, state.mode == SearchMode::DynQuery);
+        setCachedResult(stateKey, result.first, result.second);
+        return result;
+    };
 
     if (state.mode == SearchMode::DynQuery) {
         vector<Block> components = runDynComponentQuery(block);
         if (components.size() > 1) {
-            if (statisticsEnabled()) {
-                hybridStats_.splitEvents.fetch_add(1, std::memory_order_relaxed);
-            }
-            updateDecompositionStopThresholdForSplit(components);
-            vector<HybridSearchState> states;
-            if (usesPerBlockDecomposition()) {
-                states = makePerBlockProbeStates(components, nullptr);
-            } else {
-                states = makeNormalSplitStates(components);
-            }
-            auto result = searchIndependentBlocks(components, states, depth, true);
-            setCachedResult(stateKey, result.first, result.second);
-            return result;
+            return searchSplit(components, nullptr);
         }
         if (state.stopAfterQuery) {
             return searchWithoutHybridDecomposition(block, depth);
         }
         state.mode = SearchMode::DynPath;
         state.skipInitialDecomposition = false;
-    }
-
-    if (state.mode == SearchMode::BfsProbe) {
-        if (state.skipInitialDecomposition) {
-            state.skipInitialDecomposition = false;
-        } else {
-            IncidenceBfsResult bfs = runIncidenceBfs(block);
-            if (bfs.components.empty()) {
-                setCachedResult(stateKey, DNNFResult(0), F);
-                return {DNNFResult(0), F};
-            }
-            if (depth == 1) {
-                recordInitialDecompositionBlockCount(
-                    bfs.components.size());
-                if (bfs.components.size() == 1 &&
-                    !decompositionStopThresholdReady.load(
-                        std::memory_order_acquire)) {
-                    initializeSingleBlockStopThreshold(
-                        currentArea);
-                }
-            }
-            if (bfs.components.size() > 1) {
-                if (statisticsEnabled()) {
-                    hybridStats_.splitEvents.fetch_add(1, std::memory_order_relaxed);
-                    hybridStats_.initialBfsMultiSplits.fetch_add(1, std::memory_order_relaxed);
-                }
-                updateDecompositionStopThresholdForSplit(
-                    bfs.components);
-                configureBfsCounting(bfs.components);
-                if (usesPerBlockDecomposition()) {
-                    vector<HybridSearchState> states =
-                        makePerBlockProbeStates(
-                            bfs.components, &bfs);
-                    if (depth == 1 && !states.empty()) {
-                        recordInitialDynamicSeed(
-                            bfs.components.size(), states.front().seed);
-                    }
-                    auto result = searchIndependentBlocks(
-                        bfs.components, states, depth, false);
-                    setCachedResult(
-                        stateKey, result.first, result.second);
-                    return result;
-                }
-                vector<HybridSearchState> states =
-                    makeNormalSplitStates(bfs.components);
-                const size_t selected =
-                    selectSeedBlock(bfs.components);
-                if (states[selected].mode ==
-                    SearchMode::BfsProbe) {
-                    auto selectedSeed =
-                        makeDynamicSeed(
-                            bfs.components[selected], bfs);
-                    if (depth == 1) {
-                        recordInitialDynamicSeed(
-                            bfs.components.size(),
-                            selectedSeed);
-                    }
-                    states[selected].seed =
-                        std::move(selectedSeed);
-                    states[selected].skipInitialDecomposition =
-                        true;
-                }
-                auto result = searchIndependentBlocks(
-                    bfs.components, states, depth, false);
-                setCachedResult(stateKey, result.first, result.second);
-                return result;
-            }
-            state.seed = makeDynamicSeed(bfs.components.front(), bfs);
-            if (depth == 1) {
-                recordInitialDynamicSeed(1, state.seed);
-            }
-            state.skipInitialDecomposition = true;
+    } else if (state.mode == SearchMode::BfsNext ||
+               (state.mode == SearchMode::BfsProbe && !state.skipInitialDecomposition)) {
+        IncidenceBfsResult bfs = runIncidenceBfs(block);
+        if (bfs.components.empty()) {
+            setCachedResult(stateKey, DNNFResult(0), F);
+            return {DNNFResult(0), F};
         }
+        if (depth == 1) {
+            recordInitialDecompositionBlockCount(bfs.components.size());
+            if (bfs.components.size() == 1 &&
+                !decompositionStopThresholdReady.load(std::memory_order_acquire)) {
+                initializeSingleBlockStopThreshold(currentArea);
+            }
+        }
+        if (bfs.components.size() > 1) {
+            return searchSplit(bfs.components, &bfs);
+        }
+        if (state.stopAfterQuery) {
+            return searchWithoutHybridDecomposition(block, depth);
+        }
+        state.seed = makeDynamicSeed(bfs.components.front(), bfs);
+        if (depth == 1) {
+            recordInitialDynamicSeed(1, state.seed);
+        }
+        state.mode = SearchMode::BfsProbe;
+        state.skipInitialDecomposition = false;
     }
 
-    const bool boundedBfs = state.mode == SearchMode::BfsThreshold;
-    if (!state.seed && !boundedBfs) {
+    if (!state.seed) {
         return searchWithoutHybridDecomposition(block, depth);
     }
 
@@ -1620,9 +1302,9 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
     coverInBlock(choose->col, block, commonDeletedRows, commonMaintainRows);
 
     const bool enteredWithDyn =
-        state.seed && state.seed->ettBuilt &&
+        state.seed->ettBuilt &&
         hasLocalEttStorage();
-    if (!boundedBfs && state.seed && !state.probeContext) {
+    if (!state.probeContext) {
         state.probeContext = std::make_shared<ProbeContext>();
         state.probeContext->initialArea =
             state.seed->selectedBlockInitialArea;
@@ -1631,28 +1313,23 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
     }
     const long double frameStopArea =
         static_cast<long double>(decompositionStopThresholdValue());
-    CostDecisionRecord frameDecision;
-    bool frameDecisionEvaluated = false;
-    if (!boundedBfs && state.seed) {
-        const uint64_t areaAfterCommonCover =
-            static_cast<uint64_t>(block.rows.size()) *
-            static_cast<uint64_t>(block.cols.size());
-        frameDecision = evaluateCostDecision(
-            depth,
-            decisionAreaBeforeCover,
-            areaAfterCommonCover,
-            frameStopArea,
-            *state.seed,
-            commonDeletedRows,
-            commonDeletedCols);
-        frameDecisionEvaluated = true;
-        recordCostDecision(frameDecision);
-    }
+    const uint64_t areaAfterCommonCover =
+        static_cast<uint64_t>(block.rows.size()) * block.cols.size();
+    const auto frameDecision = evaluateCostDecision(
+        depth, decisionAreaBeforeCover, areaAfterCommonCover, frameStopArea,
+        *state.seed, commonDeletedRows, commonDeletedCols);
+    recordCostDecision(frameDecision);
 
     DNNFResult totalResult(0);
     shared_ptr<DNNFNode> rootNode = F;
     EttForestSnapshot dynamicForestBaseline;
     bool dynamicBranchStarted = false;
+    const uint32_t remaining = residual ? residual->maskOf(block.cols) : 0;
+    auto addBranch = [&](int row, const SearchResult& branch) {
+        if (branch.first.isZero()) return;
+        rootNode = buildDecisionNode(row, rootNode, branch.second);
+        totalResult.count += branch.first.count;
+    };
     Node* curC = choose->down;
     while (curC != choose) {
         set<int> branchDeletedRows;
@@ -1660,6 +1337,13 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         vector<int> coveredCols;
         const bool branchMaintainRows = true;
         try {
+            if (residual) {
+                if (auto result = residual->tryBranch(remaining, curC->row)) {
+                    addBranch(curC->row, *result);
+                    curC = curC->down;
+                    continue;
+                }
+            }
             for (Node* curR = curC->right; curR != curC;
                  curR = curR->right) {
                 branchDeletedCols.insert(curR->col);
@@ -1670,20 +1354,13 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
             }
 
             SearchResult branchResult;
-            const set<int> deletedRows =
-                mergedSet(commonDeletedRows, branchDeletedRows);
-            const set<int> deletedCols =
-                mergedSet(commonDeletedCols, branchDeletedCols);
             const uint64_t areaAfterCover =
                 static_cast<uint64_t>(block.rows.size()) *
                 static_cast<uint64_t>(block.cols.size());
             const bool thresholdStop =
-                !boundedBfs &&
                 isBelowDecompositionStopThreshold(areaAfterCover);
 
             HybridSearchState childState = state;
-            const bool chooseDyn =
-                frameDecisionEvaluated && frameDecision.chooseDyn;
 
             if (thresholdStop) {
                 releaseLocalEtt();
@@ -1691,7 +1368,7 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                 childState.mode = SearchMode::NoDecomposition;
                 childState.stopAfterQuery = false;
                 childState.skipInitialDecomposition = false;
-            } else if (chooseDyn) {
+            } else if (frameDecision.chooseDyn) {
                 auto branchSeed =
                     std::make_shared<DynamicSeed>(*state.seed);
                 if (statisticsEnabled()) {
@@ -1699,10 +1376,9 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                         1, std::memory_order_relaxed);
                 }
                 if (dynamicBranchStarted) {
-                    restoreLocalEttForest(
-                        state.seed, dynamicForestBaseline);
+                    restoreLocalEttForest(dynamicForestBaseline);
                     branchSeed->ettBuilt = true;
-                } else if (enteredWithDyn) {
+                } else if (enteredWithDyn && hasLocalEttStorage()) {
                     dynamicForestBaseline =
                         cloneLocalEttForest();
                 } else {
@@ -1712,28 +1388,27 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                         cloneLocalEttForest();
                 }
                 dynamicBranchStarted = true;
-                updateSeedEtt(branchSeed, deletedRows, deletedCols);
+                updateSeedEtt(branchSeed,
+                              mergedSet(commonDeletedRows, branchDeletedRows),
+                              mergedSet(commonDeletedCols, branchDeletedCols));
                 childState.seed = std::move(branchSeed);
                 childState.mode = SearchMode::DynQuery;
                 childState.stopAfterQuery = false;
                 childState.skipInitialDecomposition = false;
             } else {
                 releaseLocalEtt();
+                if (statisticsEnabled()) {
+                    hybridStats_.bfsStrategySelections.fetch_add(
+                        1, std::memory_order_relaxed);
+                }
                 childState.seed.reset();
-                childState.mode = boundedBfs
-                    ? SearchMode::BfsThreshold
-                    : SearchMode::BfsNext;
+                childState.mode = SearchMode::BfsNext;
                 childState.stopAfterQuery = false;
                 childState.skipInitialDecomposition = false;
             }
-            branchResult = hybridSearchRuntime(block, depth + 1, childState);
+            branchResult = hybridSearchRuntime(block, depth + 1, childState, residual);
             releaseLocalEtt();
-            auto& [branchCount, branchNode] = branchResult;
-            if (!branchCount.isZero()) {
-                rootNode = buildDecisionNode(
-                    curC->row, rootNode, branchNode);
-                totalResult = totalResult + branchCount;
-            }
+            addBranch(curC->row, branchResult);
         } catch (...) {
             releaseLocalEtt();
             for (auto it = coveredCols.rbegin();
@@ -1767,8 +1442,6 @@ void HybridDXD::startHybridDXD() {
     ccDecrementCpuTicks.store(0, std::memory_order_relaxed);
     ccIncrementCpuTicks.store(0, std::memory_order_relaxed);
     hybridStats_.reset();
-    bfsCallCounter = &hybridStats_.bfsCalls;
-    componentQueryCallCounter = &hybridStats_.componentQueryCalls;
     if (collectCCExperimentStats) ccExperimentStats.reset();
     resetCCCacheStatistics();
     resetDecompositionStopThreshold();
@@ -1810,8 +1483,11 @@ void HybridDXD::startHybridDXD() {
             std::max(1, std::min(
                 config_.innerParallelThreads,
                 config_.outerParallelThreads));
-        sharedDNNCache =
-            std::make_shared<LockFreeDNNCache>();
+        // At T1 each component already has a local memo table. A global
+        // table would retain disjoint components and repeat every insertion.
+        if (config_.outerParallelThreads > 1) {
+            sharedDNNCache = std::make_shared<LockFreeDNNCache>();
+        }
         taskScheduler_ = std::make_unique<TaskScheduler>(
             *this, config_.outerParallelThreads);
         initThreadLocalState(InitBlock, nullptr);
@@ -1821,7 +1497,7 @@ void HybridDXD::startHybridDXD() {
         const auto start = std::chrono::high_resolution_clock::now();
 
         auto [result, compiledRoot] =
-            hybridSearchRuntime(InitBlock, 1, HybridSearchState{});
+            searchComponent(InitBlock, 1, HybridSearchState{});
         rootDNNF = compiledRoot;
 
         const auto end = std::chrono::high_resolution_clock::now();
@@ -1846,6 +1522,9 @@ void HybridDXD::startHybridDXD() {
         if (solutionCount.size() > 12) {
             logger.logLine("Solutions (scientific): " +
                            result.toScientificString(3));
+            if (collectCCExperimentStats) {
+                logger.logLine("Hybrid Exact Solutions: " + solutionCount);
+            }
         } else {
             logger.logLine("Solutions: " + solutionCount);
         }
@@ -1957,7 +1636,7 @@ HybridDXD::SearchResult HybridDXD::searchOneIndependentBlock(
     activeSearchState = &childState;
 
     try {
-        SearchResult result = hybridSearchRuntime(block, depth, state);
+        SearchResult result = searchComponent(block, depth, state);
         releaseLocalEtt();
         if (debug) {
             DanceDNNF::SearchState& aggregate =
@@ -1971,60 +1650,6 @@ HybridDXD::SearchResult HybridDXD::searchOneIndependentBlock(
         activeSearchState = previousState;
         throw;
     }
-}
-
-void HybridDXD::configureBfsCounting(vector<Block>& blocks) const {
-    const uint64_t stopThreshold =
-        decompositionStopThresholdValue();
-    for (Block& block : blocks) {
-        block.bfsStopArea = stopThreshold;
-        block.activeRowCount =
-            static_cast<uint64_t>(block.rows.size());
-        block.trackBfsRows = true;
-        block.rowCoverCounts.clear();
-    }
-}
-
-size_t HybridDXD::selectSeedBlock(const vector<Block>& blocks) const {
-    size_t best = 0;
-    for (size_t i = 1; i < blocks.size(); ++i) {
-        const uint64_t area =
-            static_cast<uint64_t>(blocks[i].rows.size()) *
-            blocks[i].cols.size();
-        const uint64_t bestArea =
-            static_cast<uint64_t>(blocks[best].rows.size()) *
-            blocks[best].cols.size();
-        const bool tieBreak =
-            area == bestArea &&
-            (blocks[i].rows.size() < blocks[best].rows.size() ||
-             (blocks[i].rows.size() == blocks[best].rows.size() &&
-              blocks[i].cols.size() < blocks[best].cols.size()));
-        if (area < bestArea || tieBreak) {
-            best = i;
-        }
-    }
-    return best;
-}
-
-size_t HybridDXD::selectMaximumBlock(const vector<Block>& blocks) const {
-    size_t best = 0;
-    for (size_t i = 1; i < blocks.size(); ++i) {
-        const uint64_t area =
-            static_cast<uint64_t>(blocks[i].rows.size()) *
-            blocks[i].cols.size();
-        const uint64_t bestArea =
-            static_cast<uint64_t>(blocks[best].rows.size()) *
-            blocks[best].cols.size();
-        const bool tieBreak =
-            area == bestArea &&
-            (blocks[i].rows.size() > blocks[best].rows.size() ||
-             (blocks[i].rows.size() == blocks[best].rows.size() &&
-              blocks[i].cols.size() > blocks[best].cols.size()));
-        if (area > bestArea || tieBreak) {
-            best = i;
-        }
-    }
-    return best;
 }
 
 void HybridDXD::releaseLocalEtt() {
@@ -2086,14 +1711,10 @@ void HybridDXD::logSummary() const {
         static_cast<double>(hybridStats_.dynCpuNanoseconds.load(
             std::memory_order_relaxed)) / 1e9;
     logMetric("Runtime Policy", config_.runtimePolicy ? 1 : 0);
-    logger.logLine(
-        usesPerBlockDecomposition()
-            ? "Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost"
-            : "Hybrid Decomposition Strategy: min-area-dyn/max-area-bfs");
-    logger.logLine(
-        usesPerBlockDecomposition()
-            ? "Hybrid Seed Policy: per-block-dynamic-seed"
-            : "Hybrid Seed Policy: min-area-dyn/max-area-bfs");
+    logMetric("Split Events", hybridStats_.splitEvents.load(std::memory_order_relaxed));
+    logMetric("Residual Mask States", hybridStats_.residualStates.load(std::memory_order_relaxed));
+    logger.logLine("Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost");
+    logger.logLine("Hybrid Seed Policy: per-block-dynamic-seed");
     logMetric(
         "Threshold Ratio",
         static_cast<double>(config_.thresholdRatio));

@@ -1784,11 +1784,6 @@ void DancingMatrix::coverInBlock(int c, Block& block, set<int>& removed_rows,
         if (maintainRows) {
             block.rows.erase(row_id);
             removed_rows.insert(row_id);
-        } else if (block.trackBfsRows) {
-            uint32_t& coverCount = block.rowCoverCounts[row_id];
-            if (coverCount++ == 0 && block.activeRowCount > 0) {
-                --block.activeRowCount;
-            }
         }
 
         curR = curC->right;  
@@ -1823,14 +1818,6 @@ void DancingMatrix::uncoverInBlock(int c, Block& block, bool maintainRows) {
 
         if (maintainRows) {
             block.rows.insert(row_id);
-        } else if (block.trackBfsRows) {
-            auto countIt = block.rowCoverCounts.find(row_id);
-            if (countIt != block.rowCoverCounts.end() &&
-                countIt->second > 0 &&
-                --countIt->second == 0) {
-                block.rowCoverCounts.erase(countIt);
-                ++block.activeRowCount;
-            }
         }
 
         curC = curC->up;  

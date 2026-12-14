@@ -45,7 +45,17 @@ DXZ_CACHE_HIT_RATE_RE = re.compile(
     r"^dxz cache_hit_rate\s*:\s*([\d.eE+-]+)\s*$", re.MULTILINE
 )
 INTERNAL_TIMEOUT_MARKERS = ("搜索超时", "Time bound", "timeout")
-MEMORY_MARKERS = ("bad_alloc", "Memory", "out of memory", "内存")
+# The solver also prints the configured memory limit on successful runs.
+MEMORY_MARKERS = (
+    "bad_alloc",
+    "status: memory_limit",
+    "out of memory",
+    "cannot allocate memory",
+    "not enough memory",
+    "memory limit exceeded",
+    "内存不足",
+    "内存超限",
+)
 THREAD_COMPARE_ALGORITHMS = ("Hybrid", "DXD-Threshold", "DXD")
 THREAD_COMPARE_THREADS = (8, 4, 2, 1)
 DEFAULT_THREAD_COMPARE_ROUNDS = 5
@@ -97,6 +107,12 @@ class Benchmark:
     instance: str
     path: Path
 
+    @property
+    def result_input(self) -> str:
+        if self.path.is_relative_to(ROOT):
+            return str(self.path.relative_to(ROOT))
+        return str(self.path)
+
 
 @dataclass(frozen=True)
 class Variant:
@@ -126,6 +142,19 @@ def read_manifest() -> list[Benchmark]:
                     path=(ROOT / row["path"]).resolve(),
                 )
             )
+    return entries
+
+
+def read_input_dir(directory: Path) -> list[Benchmark]:
+    if not directory.is_dir():
+        raise ValueError(f"not an input directory: {directory}")
+    entries = [
+        Benchmark("custom", directory.name, path.stem, path)
+        for path in directory.iterdir()
+        if path.suffix == ".txt" and path.is_file()
+    ]
+    if not entries:
+        raise ValueError(f"no .txt inputs found in {directory}")
     return entries
 
 
@@ -482,7 +511,7 @@ def run_variant(
         "dataset": benchmark.dataset,
         "category": benchmark.category,
         "instance": benchmark.instance,
-        "input": str(benchmark.path.relative_to(ROOT)),
+        "input": benchmark.result_input,
         "solver": variant.solver,
         "variant": variant.variant,
         "threads": variant.threads if variant.threads is not None else "",
@@ -673,7 +702,7 @@ def migrate_legacy_exact_results(
             writer.writerows([*existing_rows, *matching_rows])
 
 
-def run_parallel_variants(
+def run_variant_group(
     benchmarks: list[Benchmark],
     variants: list[Variant],
     output_dir: Path,
@@ -684,11 +713,12 @@ def run_parallel_variants(
     memory_gb: int,
     resume: bool,
     save_logs: bool,
+    serial: bool,
 ) -> list[Path]:
     raw_paths = [
         variant_result_path(output_dir, variant) for variant in variants
     ]
-    with ThreadPoolExecutor(max_workers=len(variants)) as executor:
+    with ThreadPoolExecutor(max_workers=1 if serial else len(variants)) as executor:
         futures = {
             executor.submit(
                 run_variant_benchmarks,
@@ -726,7 +756,7 @@ def run_parallel_variants(
                 )
     if failures:
         raise RuntimeError(
-            f"{len(failures)} parallel worker(s) failed"
+            f"{len(failures)} variant worker(s) failed"
         ) from failures[0]
     return raw_paths
 
@@ -740,7 +770,7 @@ def run_exact(
 ) -> list[Path]:
     if args.resume:
         migrate_legacy_exact_results(output_dir, variants)
-    return run_parallel_variants(
+    return run_variant_group(
         benchmarks,
         variants,
         output_dir,
@@ -751,6 +781,7 @@ def run_exact(
         args.memory_gb,
         args.resume,
         args.save_logs,
+        args.serial,
     )
 
 
@@ -765,7 +796,7 @@ def run_dxd_versions(
     thread_8_variants = [variant for variant in variants if variant.threads == 8]
 
     if thread_1_variants:
-        run_parallel_variants(
+        run_variant_group(
             benchmarks,
             thread_1_variants,
             output_dir,
@@ -776,6 +807,7 @@ def run_dxd_versions(
             args.memory_gb,
             args.resume,
             args.save_logs,
+            args.serial,
         )
 
     truncate_thread_8_files = not thread_1_variants
@@ -891,7 +923,7 @@ def inherited_timeout_row(
         "dataset": benchmark.dataset,
         "category": benchmark.category,
         "instance": benchmark.instance,
-        "input": str(benchmark.path.relative_to(ROOT)),
+        "input": benchmark.result_input,
         "solver": variant.solver,
         "variant": variant.variant,
         "threads": variant.threads if variant.threads is not None else "",
@@ -1165,12 +1197,22 @@ def main() -> int:
         default="all",
     )
     parser.add_argument(
+        "--input-dir",
+        type=Path,
+        help="Use .txt files directly in this directory instead of the benchmark manifest.",
+    )
+    parser.add_argument(
+        "--serial",
+        action="store_true",
+        help="Run one solver process at a time without changing solver thread counts.",
+    )
+    parser.add_argument(
         "--group",
         choices=("single-thread", "multi-thread", "all"),
         default="all",
         help=(
-            "DXD thread group; all runs the concurrent single-thread group "
-            "first, then the serial multi-thread (T8) group"
+            "DXD thread group; all runs T1 first (concurrent by default), "
+            "then T8 (serial)"
         ),
     )
     parser.add_argument("--case-list", type=Path)
@@ -1249,6 +1291,8 @@ def main() -> int:
         )
     if args.rounds < 1:
         parser.error("--rounds must be >= 1")
+    if args.input_dir is not None and args.benchmark_set != "all":
+        parser.error("--benchmark-set old/new applies only to the manifest, not --input-dir")
     if args.suite == "exact" and args.benchmark_set == "old":
         parser.error("the exact suite is intentionally limited to the new ROME set")
     if args.group != "all" and args.suite != "dxd-versions":
@@ -1259,12 +1303,17 @@ def main() -> int:
         parser.error(f"solver executable not found: {MAIN_EXECUTABLE}")
 
     try:
+        if args.input_dir is not None:
+            args.input_dir = args.input_dir.expanduser().resolve()
+            entries = read_input_dir(args.input_dir)
+        else:
+            entries = read_manifest()
         benchmarks = select_benchmarks(
-            read_manifest(), args.benchmark_set, args.case_list
+            entries, args.benchmark_set, args.case_list
         )
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    if args.suite == "exact":
+    if args.suite == "exact" and args.input_dir is None:
         benchmarks = [entry for entry in benchmarks if entry.dataset == "new"]
         if not benchmarks:
             parser.error("the exact suite requires at least one new ROME instance")
@@ -1298,9 +1347,10 @@ def main() -> int:
         ]
 
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    dataset_label = args.input_dir.name if args.input_dir else args.benchmark_set
     if args.output_dir is None:
         output_dir = DEFAULT_RESULTS_ROOT / (
-            f"{run_id}_{args.suite}_{args.benchmark_set}"
+            f"{run_id}_{args.suite}_{dataset_label}"
         )
     else:
         output_dir = args.output_dir.resolve()
@@ -1308,6 +1358,7 @@ def main() -> int:
     log_dir = output_dir / "logs"
 
     planned = len(benchmarks) * len(variants) * args.rounds
+    execution = "serial" if args.serial else "concurrent"
     print(
         f"suite={args.suite} benchmarks={len(benchmarks)} "
         f"variants={len(variants)} rounds={args.rounds} planned_runs={planned}"
@@ -1317,6 +1368,7 @@ def main() -> int:
             f"memory_gb=DLX:{args.memory_gb} "
             f"DXZ:{args.dxz_memory_gb}"
         )
+        print(f"schedule=DLX_and_DXZ_{execution}")
     elif args.suite == "dxd-versions":
         print(
             f"memory_gb=T1:{args.single_thread_memory_gb} "
@@ -1325,7 +1377,9 @@ def main() -> int:
     if args.suite == "dxd-versions":
         schedules = []
         if args.group in ("single-thread", "all"):
-            schedules.append("threads_1_three_workers_concurrent")
+            schedules.append(
+                "threads_1_serial" if args.serial else "threads_1_three_workers_concurrent"
+            )
         if args.group in ("multi-thread", "all"):
             schedules.append("threads_8_three_workers_serial")
         print(f"schedule={';'.join(schedules)}")
@@ -1413,7 +1467,9 @@ def main() -> int:
     config = {
         "run_id": run_id,
         "suite": args.suite,
-        "benchmark_set": args.benchmark_set,
+        "benchmark_set": "custom" if args.input_dir else args.benchmark_set,
+        "input_dir": str(args.input_dir) if args.input_dir else None,
+        "serial": args.serial,
         "group": args.group,
         "benchmarks": len(benchmarks),
         "variants": [variant.__dict__ for variant in variants],
@@ -1435,14 +1491,14 @@ def main() -> int:
     }
     if args.suite == "exact":
         config["schedule"] = {
-            "execution": "DLX_and_DXZ_concurrent",
+            "execution": f"DLX_and_DXZ_{execution}",
             "result_files": "one_csv_per_algorithm",
         }
     elif args.suite == "dxd-versions":
         config["schedule"] = {
             "selected_group": args.group,
             "threads_1": (
-                "DXD,DXD-Threshold,Hybrid_workers_concurrent;"
+                f"DXD,DXD-Threshold,Hybrid_workers_{execution};"
                 "cc_stats="
                 + ("enabled" if not args.no_stats else "disabled")
                 if args.group in ("single-thread", "all")

@@ -300,7 +300,8 @@ python3 bin/batch_runner.py \
   --group single-thread \
   --benchmark-set all \
   --timeout 1500 \
-  --output-dir results/runs/20261204_dxd_single-thread
+  --output-dir results/runs/20261214_dxd_single-thread \
+  --single-thread-memory-gb 32
 ```
 
 该分组启动三个并发 worker：
@@ -317,6 +318,22 @@ python3 bin/batch_runner.py \
 `--single-thread-memory-gb` 覆盖。本分组使用一个 Python 父进程和
 `ThreadPoolExecutor` 的三个组内线程，不创建 Python 子 worker；Ctrl+C 会由
 父进程终止三个 solver 进程及其后代。本分组预期 716 × 3 = 2,148 次。
+
+单线程串行实验命令
+在项目根目录 Alg_DXD 下执行：
+```bash
+python3 Algorithm_DXD/bin/batch_runner.py \
+    --suite dxd-versions \
+    --group single-thread \
+    --input-dir GMLToMat/experiments/test/adaptive_blocks_bands \
+    --serial \
+    --timeout 1500 \
+    --single-thread-memory-gb 24 \
+    --rounds 1 \
+    --save-logs \
+    --output-dir Algorithm_DXD/results/runs/adaptive_blocks_bands_T1
+```
+如需关闭统计，追加 --no-stats。如需断点续跑，追加 --resume
 
 ### 7.2 多线程分组（串行）
 

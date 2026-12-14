@@ -1,0 +1,148 @@
+run_id,suite,dataset,category,instance,input,solver,variant,threads,repeat,stats_mode,inherited_timeout,memory_gb,status,time_s,wall_time_s,solutions,solutions_match,max_blocks,dnnf_size,cache_reads,cache_hits,cache_hit_rate,rows,cols,exit_code,error,started_at,stdout_tail
+crosscheck,dxd-versions,custom,adaptive_blocks_bands,grafo8189.85,/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/adaptive_blocks_bands/grafo8189.85.txt,DXD-Threshold,DXD-Threshold,1,1,1,0,24,success,93.507239,94.635651,4.295e+129,,16,,,,,28194,258,0,,2026-12-14T22:28:30,"Memory limit (MiB): 24576
+Instance: grafo8189.85
+启用DXD算法求解: grafo8189.85
+rows: 28194
+cols: 258
+设置并行线程数为: 1
+开始DXD搜索...
+Time: 93.507239 s
+dxd cache_reads :27176461
+dxd cache_hits :26122215
+dxd cache_hit_rate :0.961207
+[search-summary] label=dxd cache_reads=27176461 cache_hits=26122215 cache_hit_rate=0.961207 cache_writes=1054246 cache_key_columns=8625014 state_hash_calls=27176461 choose_col_calls=1054246 probe_calls=0 nodes_allocated=27045326 state_hash_sec=2.544817 choose_col_sec=0.086039 probe_sec=0.000000 cache_read_sec=9.754860 cache_write_sec=0.572539 node_lookup_sec=9.367721 node_insert_sec=9.277277 cover_sec=12.708959 uncover_sec=14.238465 cover_calls=48781095 uncover_calls=48781095
+CC Stats Complete: 1
+CC Stats Cache Hits: 26122215
+CC Stats Cache Queries: 27176461
+CC Stats Cache Hit Rate: 0.961207
+CC Stats Cache Query Time (s): 9.754860
+CC Stats Cache Write Time (s): 0.572539
+CC Stats State Hash Time (s): 2.544817
+CC Stats Column Selection Time (s): 0.086039
+CC Stats Cover Time (s): 12.708959
+CC Stats Uncover Time (s): 14.238465
+CC Stats State Hash Calls: 27176461
+CC Stats Column Selection Calls: 1054246
+CC Stats Cover Calls: 48781095
+CC Stats Uncover Calls: 48781095
+CC Stats DXD Vertex Sum: 70370
+CC Stats DXD Edge Sum: 315114
+CC Stats DXD BFS CPU: 1.634317
+Solutions (scientific): 4.295e+129
+Max Blocks: 16
+DXD BFS Calls: 53
+DXD Multi Splits: 1
+DXD Threshold Stops: 16
+DXD Initial Blocks: 16
+DXD Minimum Block Area: 16207
+DXD Stop Threshold: 8103
+Peak RSS (KiB): 3331620
+DXD算法求解结束: grafo8189.85
+"
+crosscheck,dxd-versions,custom,adaptive_blocks_bands,grafo8189.85,/home/lyh/projects/lyh/Alg_DXD/GMLToMat/experiments/test/adaptive_blocks_bands/grafo8189.85.txt,Hybrid,Hybrid,1,1,1,0,24,success,6.724944,7.782499,4.295e+129,,16,,,,,28194,258,0,,2026-12-14T22:30:05,"fsProbe seed=1 ran=1 seconds=0.012896
+[hybrid-task] group_depth=1 index=9 rows=864 cols=19 mode=BfsProbe seed=1 ran=1 seconds=0.567702
+[hybrid-task] group_depth=1 index=10 rows=871 cols=20 mode=BfsProbe seed=1 ran=1 seconds=1.226156
+[hybrid-task] group_depth=1 index=11 rows=2631 cols=13 mode=BfsProbe seed=1 ran=1 seconds=0.095581
+[hybrid-task] group_depth=1 index=12 rows=888 cols=19 mode=BfsProbe seed=1 ran=1 seconds=0.489897
+[hybrid-task] group_depth=1 index=13 rows=900 cols=19 mode=BfsProbe seed=1 ran=1 seconds=0.593916
+[hybrid-task] group_depth=1 index=14 rows=853 cols=19 mode=BfsProbe seed=1 ran=1 seconds=0.482151
+[hybrid-task] group_depth=1 index=15 rows=880 cols=20 mode=BfsProbe seed=1 ran=1 seconds=1.276542
+[hybrid-task-group] depth=1 tasks=16 executed=16 cpu=6.552204 max=1.276542 timed_out=0 failed=0
+Time: 6.724944 s
+Solutions (scientific): 4.295e+129
+Hybrid Exact Solutions: 4295000906840690932143442937789832942400566507839660521573198635622498815178171679509254949696167139204720602714872733004800000000
+Max Blocks: 16
+CC Stats Complete: 1
+CC Stats Cache Hits: 26122215
+CC Stats Cache Queries: 27176461
+CC Stats Cache Hit Rate: 0.961207
+CC Stats Cache Query Time (s): 0.000000
+CC Stats Cache Write Time (s): 0.000000
+CC Stats State Hash Time (s): 0.000000
+CC Stats Column Selection Time (s): 0.000000
+CC Stats Cover Time (s): 0.000000
+CC Stats Uncover Time (s): 0.000000
+CC Stats State Hash Calls: 0
+CC Stats Column Selection Calls: 0
+CC Stats Cover Calls: 0
+CC Stats Uncover Calls: 0
+CC Stats Dyn Dec Calls: 0
+CC Stats Dyn Deleted Edges: 0
+CC Stats Dyn Deleted Tree Edges: 0
+CC Stats Dyn Deleted Non Tree Edges: 0
+CC Stats Dyn Tree Edge Cuts: 0
+CC Stats Dyn Tree Edge Links: 0
+CC Stats Dyn Deleted Vertices: 0
+CC Stats Dyn Active Vertex Sum: 0
+CC Stats Dyn Active Edge Sum: 0
+CC Stats Dyn Replacement Scan Steps: 0
+CC Stats Dyn V Sum: 0
+CC Stats Dyn E Sum: 0
+CC Stats Dyn Ed Sum: 0
+CC Stats Dyn ETd Sum: 0
+CC Stats Dyn ENd Sum: 0
+CC Stats Dyn Vd Sum: 0
+CC Stats Dyn Er Sum: 0
+CC Stats Dyn Er/E Ratio: 0.000000
+CC Stats Dyn Avg Vertices: 0.000000
+CC Stats Dyn Avg Replacement Checks: 0.000000
+CC Stats Dyn Dec CPU: 0.000000
+CC Stats Dyn Inc CPU: 0.000000
+Hybrid Runtime Policy: 1
+Hybrid Split Events: 1
+Hybrid Residual Mask States: 1053702
+Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost
+Hybrid Seed Policy: per-block-dynamic-seed
+Hybrid Threshold Ratio: 0.500000
+Hybrid Initial Blocks: 16
+Hybrid Minimum Block Area: 16207
+Hybrid Stop Threshold: 8103
+Hybrid Initial BFS Components: 16
+Hybrid Initial BFS Multi Splits: 1
+Hybrid Initial Dynamic Rows: 2675
+Hybrid Initial Dynamic Cols: 14
+Hybrid Initial Dynamic Entries: 15013
+Hybrid Initial Dynamic Tree Edges: 2688
+Hybrid Initial Dynamic Non Tree Edges: 12325
+Hybrid Block Task Calls: 16
+Hybrid Seed Block Task Calls: 16
+Hybrid Seed Block Task Time: 6.552204 s
+Hybrid Ordinary Block Task Calls: 0
+Hybrid Ordinary Block Task Time: 0.000000 s
+Hybrid Component Query Calls: 528
+Hybrid Component Query Time: 0.148955 s
+Hybrid Component Query CPU: 0.148892 s
+Hybrid Dyn Decrement Calls: 517
+Hybrid Dyn Increment Calls: 0
+Hybrid Dyn Query Calls: 476
+Hybrid ETT Calls: 476
+Hybrid Dyn Time: 0.632224 s
+Hybrid BFS Calls: 52
+Hybrid BFS Time: 0.148704 s
+Hybrid BFS CPU: 0.148703 s
+Hybrid Dyn CPU: 0.657543 s
+Hybrid BFS+Dyn CPU: 0.806246 s
+Hybrid ETT Build Calls: 8
+Hybrid ETT Build Time: 0.025416 s
+Hybrid V Before Sum: 451628
+Hybrid E Before Sum: 1236923
+Hybrid ET Before Sum: 451111
+Hybrid EN Before Sum: 785812
+Hybrid Vd Sum: 149481
+Hybrid Ed Sum: 422186
+Hybrid ETd Sum: 151015
+Hybrid ENd Sum: 271171
+Hybrid Er Sum: 2066
+Hybrid Tree Edge Cuts: 151015
+Hybrid Tree Edge Links: 1534
+Hybrid Strategy: runtime-bipartite-dyn-bfs
+Hybrid Max BFS Stop Ratio: 0.500000
+Hybrid Outer Parallel Launches: 1
+Hybrid Inner Parallel Launches: 0
+Hybrid ETT Releases: 494
+Hybrid Adaptive Comparisons: 0
+Hybrid BFS Strategy Selections: 51
+Hybrid Dyn Strategy Selections: 517
+Hybrid ETT Release Time: 0.093490 s
+HybridDXD算法求解结束: grafo8189.85
+"

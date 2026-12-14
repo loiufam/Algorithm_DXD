@@ -21,10 +21,6 @@ struct Block {
     bool activeEntriesValid = false;
     uint64_t decompositionThreshold = 0;
     bool decompositionStopped = false;
-    uint64_t bfsStopArea = 0;
-    uint64_t activeRowCount = 0;
-    bool trackBfsRows = false;
-    std::unordered_map<int, uint32_t> rowCoverCounts;
     
     Block() = default;
 
@@ -44,10 +40,6 @@ struct Block {
         activeEntriesValid = other.activeEntriesValid;
         decompositionThreshold = other.decompositionThreshold;
         decompositionStopped = other.decompositionStopped;
-        bfsStopArea = other.bfsStopArea;
-        activeRowCount = other.activeRowCount;
-        trackBfsRows = other.trackBfsRows;
-        rowCoverCounts = other.rowCoverCounts;
     };
 
     void printBlock(int block_id) {
