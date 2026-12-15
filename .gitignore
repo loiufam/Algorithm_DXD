@@ -22,17 +22,22 @@ utils
 visualize
 proc_tools
 
-# Keep the standalone improved-BFS design and tests visible.
+# Keep local Python caches and live boxplot data out of the deployment.
+__pycache__/
+*.pyc
+/results/runs/20261216_boxplot_5r/
+
+# CMake configures the test targets even when only main is built.
 !test/
 test/*
 !test/improved_bfs.h
 !test/improved_bfs.cpp
 !test/test_improved_bfs.cpp
+!test/test_ett_invariants.cpp
 !test/test_hybrid_runtime.py
 !test/IMPROVED_BFS_REPORT.md
 
-# Keep the experiment runbook and benchmark manifests visible while the
-# benchmark inputs and generated outputs remain ignored.
+# Track the manifest and the input directories used by the deployment.
 data/*
 !data/benchmarks/
 data/benchmarks/*

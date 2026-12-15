@@ -421,13 +421,18 @@ python3 bin/run_cc_dynamics_experiment.py \
 
 ## 9. DXD/DXD-Threshold/Hybrid 箱线图数据
 
+**2026-12-16 四机五轮实验** 请使用[四机部署与合并手册](../deploy/boxplot_5r/README.md)，其中包含本机十轮数据迁移、三台新机器的启动命令和最终验收步骤。不要将旧十轮目录直接用作五轮输出目录。
+
+以下仅演示另起一次单机全量实验，在项目根目录运行。四机实验请跳过本节的单机命令。
+
 ```bash
-cd /home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD
 python3 bin/batch_runner.py \
   --suite thread-compare \
   --benchmark-set all \
   --timeout 1500 \
-  --output-dir results/runs/20261204_boxplot
+  --output-dir results/runs/boxplot_5r_standalone \
+  --rounds 5 \
+  --memory-gb 24
 ```
 
 `thread-compare` 默认每配置运行 5 次。每个测例严格按以下顺序执行：
@@ -466,15 +471,14 @@ python3 bin/batch_runner.py \
 - 按 `variant × threads` 分组；
 - 使用 `instance` 和 `repeat` 保留配对关系。
 
-断点续跑：
+上述单机示例的断点续跑命令如下。
 
 ```bash
-cd /home/lyh/projects/lyh/Alg_DXD/Algorithm_DXD
 python3 bin/batch_runner.py \
   --suite thread-compare \
   --benchmark-set all \
-  --timeout 1500 \
-  --output-dir results/runs/20261204_boxplot \
+  --timeout 1500 --rounds 5 --memory-gb 24 \
+  --output-dir results/runs/boxplot_5r_standalone \
   --resume
 ```
 
