@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Compare 8-thread DXD with adaptive Hybrid DynDXD.
+"""Compare exact-cover solvers on a directory or the benchmark manifest.
 
-DXD always decomposes connected components with BFS. Hybrid DynDXD keeps the
-minimum-block probe on BFS and switches that probe to ETT decremental updates
-when its configured residual-area condition is met. Results and per-run logs
-are flushed after every instance under ``results/ec_solver_experiments``.
+Statistics mode collects cumulative metrics. Per-decision Hybrid CSVs are
+opt-in through --hybrid-decision-log-dir.
 """
 
 from __future__ import annotations
@@ -13,6 +11,7 @@ import argparse
 import csv
 import os
 import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -24,6 +23,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
+BENCHMARK_MANIFEST = ROOT.parent / "data" / "benchmarks" / "benchmark_manifest.csv"
 DEFAULT_SOLVER = ROOT / "main"
 DEFAULT_INPUT_DIR = (
     ROOT / "experiments" / "rome_graphs_to_matrices_1108" / "matrices"
@@ -50,6 +50,9 @@ CC_CACHE_STAT_RE = re.compile(
     r"(?:[eE][+-]?\d+)?|nan|inf)\s*$",
     re.MULTILINE | re.IGNORECASE,
 )
+DXD_METRIC_RE = re.compile(
+    r"^DXD ([^:\n]+):\s*([0-9.eE+-]+)(?:\s*s)?\s*$", re.MULTILINE
+)
 HYBRID_METRIC_RE = re.compile(
     r"^Hybrid ([^:]+):\s*([0-9.eE+-]+)(?:\s*s)?\s*$", re.MULTILINE
 )
@@ -74,6 +77,15 @@ DISPLAY_NAMES = {
     "ddxd": "DynDXD",
     "pure_dyndxd": "DynDXD",
     "hybrid": "HybridDXD",
+}
+
+SEARCH_LABELS = {
+    "dxz": "DXZ",
+    "dxd": "DXD",
+    "dxd_threshold": "DXD-Threshold",
+    "ddxd": "DynDXD",
+    "pure_dyndxd": "DynDXD-pure",
+    "hybrid": "Hybrid",
 }
 
 DECISION_FIELDS = [
@@ -109,33 +121,47 @@ DECISION_FIELDS = [
     "threshold_stop",
 ]
 
-HYBRID_SUM_FIELDS = [
-    "component_query_calls",
-    "component_query_time_s",
-    "component_query_cpu_s",
-    "bfs_calls",
-    "bfs_time_s",
-    "bfs_cpu_s",
-    "dyn_query_calls",
-    "dyn_decrement_calls",
-    "dyn_increment_calls",
-    "dyn_time_s",
-    "dyn_cpu_s",
-    "bfs_dyn_cpu_s",
-    "ett_build_calls",
-    "ett_build_time_s",
-    "V_before_sum",
-    "E_before_sum",
-    "ET_before_sum",
-    "EN_before_sum",
-    "Vd_sum",
-    "Ed_sum",
-    "ETd_sum",
-    "ENd_sum",
-    "Er_sum",
-    "tree_edge_cuts",
-    "tree_edge_links",
-]
+# Per-instance measurements that can be summed across cases. Use the solver's
+# labels verbatim so the same mapping drives both CSVs.
+HYBRID_SUM_FIELDS = {
+    "component_query_calls": "Component Query Calls",
+    "component_query_time_s": "Component Query Time",
+    "component_query_cpu_s": "Component Query CPU",
+    "bfs_calls": "BFS Calls",
+    "bfs_time_s": "BFS Time",
+    "bfs_cpu_s": "BFS CPU",
+    "dyn_query_calls": "Dyn Query Calls",
+    "dyn_decrement_calls": "Dyn Decrement Calls",
+    "dyn_increment_calls": "Dyn Increment Calls",
+    "dyn_time_s": "Dyn Time",
+    "dyn_cpu_s": "Dyn CPU",
+    "bfs_dyn_cpu_s": "BFS+Dyn CPU",
+    "ett_build_calls": "ETT Build Calls",
+    "ett_build_time_s": "ETT Build Time",
+    "V_before_sum": "V Before Sum",
+    "E_before_sum": "E Before Sum",
+    "ET_before_sum": "ET Before Sum",
+    "EN_before_sum": "EN Before Sum",
+    "Vd_sum": "Vd Sum",
+    "Ed_sum": "Ed Sum",
+    "ETd_sum": "ETd Sum",
+    "ENd_sum": "ENd Sum",
+    "Er_sum": "Er Sum",
+    "tree_edge_cuts": "Tree Edge Cuts",
+    "tree_edge_links": "Tree Edge Links",
+    "ett_releases": "ETT Releases",
+    "ett_release_time_s": "ETT Release Time",
+    "adaptive_comparisons": "Adaptive Comparisons",
+    "bfs_strategy_selections": "BFS Strategy Selections",
+    "dyn_strategy_selections": "Dyn Strategy Selections",
+    "split_events": "Split Events",
+    "residual_mask_states": "Residual Mask States",
+    "block_task_calls": "Block Task Calls",
+    "seed_block_task_calls": "Seed Block Task Calls",
+    "seed_block_task_time_s": "Seed Block Task Time",
+    "ordinary_block_task_calls": "Ordinary Block Task Calls",
+    "ordinary_block_task_time_s": "Ordinary Block Task Time",
+}
 
 HYBRID_STATS_FIELDS = [
     "experiment_id",
@@ -175,30 +201,6 @@ class RunResult:
     cc_stats: dict[str, str]
     hybrid_stats: dict[str, str]
     peak_rss_mib: float | None = None
-
-
-class DisjointSet:
-    def __init__(self, size: int) -> None:
-        self.parent = list(range(size))
-        self.rank = [0] * size
-
-    def find(self, value: int) -> int:
-        parent = self.parent
-        while parent[value] != value:
-            parent[value] = parent[parent[value]]
-            value = parent[value]
-        return value
-
-    def union(self, left: int, right: int) -> None:
-        root_left = self.find(left)
-        root_right = self.find(right)
-        if root_left == root_right:
-            return
-        if self.rank[root_left] < self.rank[root_right]:
-            root_left, root_right = root_right, root_left
-        self.parent[root_right] = root_left
-        if self.rank[root_left] == self.rank[root_right]:
-            self.rank[root_left] += 1
 
 
 def parse_number(text: str) -> float | None:
@@ -278,7 +280,9 @@ def parse_output(
         )
     )
 
-    if "Status: memory_limit" in output.splitlines():
+    if "Status: memory_limit" in output.splitlines() or (
+        exit_code not in (0, None) and "std::bad_alloc" in output
+    ):
         status = "memory_limit"
     elif process_timeout or (exit_code == 0 and internal_timeout):
         status = "timeout"
@@ -338,68 +342,15 @@ def parse_output(
     )
 
 
-def read_matrix_components(path: Path) -> tuple[int, int, list[int], list[int], list[int]]:
-    """Return matrix dimensions and initial row-projection components.
-
-    Generated matrices use: first line ``cols rows``, then one line per row as
-    ``count col1 col2 ...``.
-    """
+def read_matrix_size(path: Path) -> tuple[int, int]:
+    """Read rows and columns from either matrix or exact-cover headers."""
     with path.open("r", encoding="utf-8") as stream:
-        header = stream.readline().split()
-        if len(header) < 2:
-            raise ValueError(f"{path}: invalid matrix header")
-        cols, rows = int(header[0]), int(header[1])
-
-        row_cols: list[list[int]] = []
-        column_rows: dict[int, list[int]] = {}
-        for row_id, line in enumerate(stream):
-            tokens = [int(token) for token in line.split()]
-            if not tokens:
-                row_cols.append([])
-                continue
-            count = tokens[0]
-            values = tokens[1:]
-            if len(values) != count:
-                raise ValueError(
-                    f"{path}:{row_id + 2}: expected {count} columns, got {len(values)}"
-                )
-            row_cols.append(values)
-            for col in values:
-                column_rows.setdefault(col, []).append(row_id)
-
-    if len(row_cols) < rows:
-        row_cols.extend([] for _ in range(rows - len(row_cols)))
-    row_cols = row_cols[:rows]
-
-    dsu = DisjointSet(rows)
-    for row_ids in column_rows.values():
-        if len(row_ids) < 2:
-            continue
-        first = row_ids[0]
-        for row_id in row_ids[1:]:
-            dsu.union(first, row_id)
-
-    component_rows: dict[int, int] = {}
-    component_cols: dict[int, set[int]] = {}
-    for row_id, values in enumerate(row_cols):
-        if not values:
-            continue
-        root = dsu.find(row_id)
-        component_rows[root] = component_rows.get(root, 0) + 1
-        component_cols.setdefault(root, set()).update(values)
-
-    rows_per_component = sorted(component_rows.values(), reverse=True)
-    cols_per_component = sorted(
-        (len(values) for values in component_cols.values()), reverse=True
-    )
-    areas = sorted(
-        (
-            component_rows[root] * len(values)
-            for root, values in component_cols.items()
-        ),
-        reverse=True,
-    )
-    return rows, cols, rows_per_component, cols_per_component, areas
+        header = stream.readline()
+    match = re.match(r"c\s+n\s*=\s*(\d+),\s*m\s*=\s*(\d+)", header)
+    if match:
+        return int(match[2]), int(match[1])
+    cols, rows = header.split()[:2]
+    return int(rows), int(cols)
 
 
 def read_graph_size(path: Path) -> tuple[int, int]:
@@ -507,6 +458,10 @@ def run_solver(
             command.extend(
                 ["--hybrid-decision-log", str(hybrid_decision_log)]
             )
+    if solver_algorithm == "hybrid":
+        # Hybrid does not apply --memory-limit-mib in main.cpp. Set RLIMIT_AS
+        # before exec without a preexec_fn in the worker threads.
+        command = ["prlimit", f"--as={memory_limit_mib * 1024**2}", "--", *command]
     if collect_cc_stats and algorithm in (
         "dxz",
         "dxd",
@@ -638,6 +593,7 @@ CSV_FIELDS = [
     "hybrid_threads",
     "hybrid_engine",
     "hybrid_status",
+    "hybrid_peak_rss_mib",
     "hybrid_solver_time_sec",
     "hybrid_solutions",
     "hybrid_max_blocks",
@@ -853,6 +809,8 @@ def make_algorithm_output_row(
         if name.lower().startswith("cache "):
             continue
         row[statistic_field_name("cc", name)] = value
+    for name, value in DXD_METRIC_RE.findall(result.output):
+        row[statistic_field_name("dxd", name)] = value
     for name, value in result.hybrid_stats.items():
         row[statistic_field_name("hybrid", name)] = value
     return {
@@ -1075,11 +1033,34 @@ def read_csv_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(stream))
 
 
+def benchmark_instances(benchmark_set: str) -> list[Path]:
+    """Follow the benchmark catalog, including .ec files outside the .txt glob."""
+    with BENCHMARK_MANIFEST.open(encoding="utf-8", newline="") as stream:
+        rows = [
+            row for row in csv.DictReader(stream)
+            if benchmark_set == "all" or row["dataset"] == benchmark_set
+        ]
+    rows.sort(key=lambda row: (row["category"], row["instance"]))
+    instances = [ROOT.parent / row["path"] for row in rows]
+    # Raw logs are keyed by stem, while CSV rows are keyed by file name.
+    if len({path.stem for path in instances}) != len(instances):
+        raise ValueError(f"duplicate instance stems in {BENCHMARK_MANIFEST}")
+    for path in instances:
+        if not path.is_file():
+            raise FileNotFoundError(f"benchmark not found: {path}")
+    return instances
+
+
+def decision_log_path(args: argparse.Namespace, instance: Path) -> Path | None:
+    if args.hybrid_decision_log_dir is None:
+        return None
+    return args.hybrid_decision_log_dir / f"{instance.stem}.decisions.csv"
+
+
 def algorithm_jobs(
     args: argparse.Namespace,
     instance: Path,
     log_dir: Path,
-    decision_log_dir: Path,
     algorithms: tuple[str, ...],
 ) -> list[tuple[str, str, dict[str, object]]]:
     dxz_log = log_dir / f"{instance.stem}.dxz.log"
@@ -1088,9 +1069,6 @@ def algorithm_jobs(
     ddxd_log = log_dir / f"{instance.stem}.dyndxd.log"
     pure_dyndxd_log = log_dir / f"{instance.stem}.pure_dyndxd.log"
     hybrid_log = log_dir / f"{instance.stem}.hybrid.log"
-    hybrid_decision_log = (
-        decision_log_dir / f"{instance.stem}.decisions.csv"
-    )
 
     jobs: list[tuple[str, str, dict[str, object]]] = []
     if "dxz" in algorithms:
@@ -1185,11 +1163,7 @@ def algorithm_jobs(
                     "threshold_ratio": args.threshold_ratio,
                     "hybrid_runtime_policy": True,
                     "hybrid_engine": args.hybrid_engine,
-                    "hybrid_decision_log": (
-                        hybrid_decision_log
-                        if args.stats_mode
-                        else None
-                    ),
+                    "hybrid_decision_log": decision_log_path(args, instance),
                 },
             )
         )
@@ -1408,8 +1382,14 @@ def make_hybrid_stats_row(
     experiment_id: str,
     instance: str,
     threads: int,
-    decision_log: Path,
+    decision_log: Path | None,
 ) -> dict[str, object]:
+    metrics = {
+        field: result_hybrid_or_cc_stat(result, label)
+        for field, label in HYBRID_SUM_FIELDS.items()
+    }
+    if not metrics["dyn_query_calls"]:
+        metrics["dyn_query_calls"] = result_hybrid_or_cc_stat(result, "ETT Calls")
     return {
         "experiment_id": experiment_id,
         "instance": instance,
@@ -1426,63 +1406,8 @@ def make_hybrid_stats_row(
         "cache_hits": result_cc_stat(result, "Cache Hits"),
         "cache_queries": result_cc_stat(result, "Cache Queries"),
         "cache_hit_rate": result_cc_stat(result, "Cache Hit Rate"),
-        "component_query_calls": result_hybrid_or_cc_stat(
-            result, "Component Query Calls"
-        ),
-        "component_query_time_s": result_hybrid_or_cc_stat(
-            result, "Component Query Time"
-        ),
-        "component_query_cpu_s": result_hybrid_or_cc_stat(
-            result, "Component Query CPU"
-        ),
-        "bfs_calls": result_hybrid_or_cc_stat(result, "BFS Calls"),
-        "bfs_time_s": result_hybrid_or_cc_stat(result, "BFS Time"),
-        "bfs_cpu_s": result_hybrid_or_cc_stat(result, "BFS CPU"),
-        "dyn_decrement_calls": result_hybrid_or_cc_stat(
-            result, "Dyn Decrement Calls"
-        ),
-        "dyn_increment_calls": result_hybrid_or_cc_stat(
-            result, "Dyn Increment Calls"
-        ),
-        "dyn_query_calls": (
-            result_hybrid_or_cc_stat(result, "Dyn Query Calls")
-            or result_hybrid_or_cc_stat(result, "ETT Calls")
-        ),
-        "dyn_time_s": result_hybrid_or_cc_stat(result, "Dyn Time"),
-        "dyn_cpu_s": result_hybrid_or_cc_stat(result, "Dyn CPU"),
-        "bfs_dyn_cpu_s": result_hybrid_or_cc_stat(
-            result, "BFS+Dyn CPU"
-        ),
-        "ett_build_calls": result_hybrid_or_cc_stat(
-            result, "ETT Build Calls"
-        ),
-        "ett_build_time_s": result_hybrid_or_cc_stat(
-            result, "ETT Build Time"
-        ),
-        "V_before_sum": result_hybrid_or_cc_stat(
-            result, "V Before Sum"
-        ),
-        "E_before_sum": result_hybrid_or_cc_stat(
-            result, "E Before Sum"
-        ),
-        "ET_before_sum": result_hybrid_or_cc_stat(
-            result, "ET Before Sum"
-        ),
-        "EN_before_sum": result_hybrid_or_cc_stat(
-            result, "EN Before Sum"
-        ),
-        "Vd_sum": result_hybrid_or_cc_stat(result, "Vd Sum"),
-        "Ed_sum": result_hybrid_or_cc_stat(result, "Ed Sum"),
-        "ETd_sum": result_hybrid_or_cc_stat(result, "ETd Sum"),
-        "ENd_sum": result_hybrid_or_cc_stat(result, "ENd Sum"),
-        "Er_sum": result_hybrid_or_cc_stat(result, "Er Sum"),
-        "tree_edge_cuts": result_hybrid_or_cc_stat(
-            result, "Tree Edge Cuts"
-        ),
-        "tree_edge_links": result_hybrid_or_cc_stat(
-            result, "Tree Edge Links"
-        ),
-        "decision_log": str(decision_log),
+        **metrics,
+        "decision_log": str(decision_log) if decision_log else "",
     }
 
 
@@ -1521,11 +1446,6 @@ def resume_timeout_experiment(
     hybrid_decisions_path = run_dir / "hybrid_decisions.csv"
     thread_stats_path = run_dir / "thread_stats.csv"
     search_stats_path = run_dir / "search_stats.csv"
-    decision_log_dir = (
-        args.hybrid_decision_log_dir.resolve()
-        if args.hybrid_decision_log_dir is not None
-        else run_dir / "hybrid_decisions"
-    )
 
     result_rows = read_csv_rows(csv_path)
     if not result_rows:
@@ -1572,7 +1492,6 @@ def resume_timeout_experiment(
     print(f"Workers:          {args.workers}")
     print("CC stats:         enabled")
     print(f"CSV:              {csv_path}")
-    decision_log_dir.mkdir(parents=True, exist_ok=True)
 
     replacement_rows: dict[str, dict[str, object]] = {}
     rerun_algorithm_rows: dict[
@@ -1593,16 +1512,10 @@ def resume_timeout_experiment(
             flush=True,
         )
         try:
-            (
-                matrix_rows,
-                matrix_cols,
-                _component_rows,
-                _component_cols,
-                _areas,
-            ) = read_matrix_components(instance)
+            matrix_rows, matrix_cols = read_matrix_size(instance)
         except (OSError, ValueError) as exc:
             print(
-                f"  component scan failed: {exc}",
+                f"  matrix header scan failed: {exc}",
                 file=sys.stderr,
                 flush=True,
             )
@@ -1625,7 +1538,6 @@ def resume_timeout_experiment(
             args,
             instance,
             log_dir,
-            decision_log_dir,
             timeout_algorithms,
         )
         for _, message, _ in jobs:
@@ -1644,13 +1556,6 @@ def resume_timeout_experiment(
         if graph_edges is not None:
             updated_row["graph_edges"] = graph_edges
 
-        search_labels = {
-            "dxz": "DXZ",
-            "dxd": "DXD",
-            "ddxd": "DynDXD",
-            "pure_dyndxd": "DynDXD-pure",
-            "hybrid": "Hybrid",
-        }
         for algorithm in timeout_algorithms:
             result = algorithm_results[algorithm]
             apply_algorithm_result(updated_row, algorithm, result, args)
@@ -1692,10 +1597,10 @@ def resume_timeout_experiment(
                 flush=True,
             )
 
-            if algorithm in search_labels:
+            if algorithm in SEARCH_LABELS:
                 search_key = (
                     instance.name,
-                    search_labels[algorithm],
+                    SEARCH_LABELS[algorithm],
                 )
                 rerun_search_keys.add(search_key)
                 if result.search_stats:
@@ -1703,7 +1608,7 @@ def resume_timeout_experiment(
                         {
                             "experiment_id": experiment_id,
                             "instance": instance.name,
-                            "algorithm": search_labels[algorithm],
+                            "algorithm": SEARCH_LABELS[algorithm],
                             **stats,
                         }
                         for stats in result.search_stats
@@ -1719,9 +1624,7 @@ def resume_timeout_experiment(
                 ]
 
             if algorithm == "hybrid":
-                hybrid_decision_log = (
-                    decision_log_dir / f"{instance.stem}.decisions.csv"
-                )
+                hybrid_decision_log = decision_log_path(args, instance)
                 rerun_hybrid_stats[instance.name] = make_hybrid_stats_row(
                     result=result,
                     experiment_id=experiment_id,
@@ -1729,7 +1632,7 @@ def resume_timeout_experiment(
                     threads=args.hybrid_threads,
                     decision_log=hybrid_decision_log,
                 )
-                if args.stats_mode:
+                if hybrid_decision_log is not None:
                     rerun_hybrid_decisions[instance.name] = [
                         {
                             "experiment_id": experiment_id,
@@ -1882,19 +1785,20 @@ def resume_timeout_experiment(
     if hybrid_stats_path.exists():
         print(f"Hybrid statistics: {hybrid_stats_path}")
         print(f"Hybrid totals:     {hybrid_totals_path}")
+    if args.hybrid_decision_log_dir and hybrid_decisions_path.exists():
         print(f"Hybrid decisions:  {hybrid_decisions_path}")
     return 0
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Compare 8-thread DXD (BFS decomposition) with adaptive "
-            "Hybrid DynDXD (conditional ETT decremental updates)."
-        )
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--solver", type=Path, default=DEFAULT_SOLVER)
-    parser.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT_DIR)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT_DIR)
+    source.add_argument(
+        "--benchmark-set", choices=("all", "new", "old"),
+        help="Select cases from data/benchmarks/benchmark_manifest.csv.",
+    )
     parser.add_argument(
         "--graph-dir",
         type=Path,
@@ -1904,8 +1808,8 @@ def parse_args() -> argparse.Namespace:
             "Defaults to <input-dir>/../inputs when it exists."
         ),
     )
-    parser.add_argument("--pattern", default="*.txt")
-    parser.add_argument("--result-dir", type=Path, default=DEFAULT_RESULT_DIR)
+    parser.add_argument("--pattern", default="*.txt", help="Glob for directory input only.")
+    parser.add_argument("--result-dir", type=Path)
     parser.add_argument(
         "--algorithms",
         nargs="+",
@@ -2021,9 +1925,8 @@ def parse_args() -> argparse.Namespace:
         dest="stats_mode",
         action="store_true",
         help=(
-            "Enable statistics for every selected algorithm. Single-thread "
-            "DXZ/DXD record detailed cumulative operation timings, and a "
-            "decision log is written when Hybrid is selected."
+            "Collect cumulative CC statistics and model sizes, including "
+            "Hybrid totals. Does not request per-decision logs."
         ),
     )
     parser.add_argument(
@@ -2040,8 +1943,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         help=(
-            "Directory for per-instance Hybrid decision CSVs. Defaults to "
-            "<run-dir>/hybrid_decisions in stats mode."
+            "Explicitly enable per-instance Hybrid decision CSVs in this directory."
         ),
     )
     parser.add_argument(
@@ -2057,7 +1959,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--solver-time-limit", type=int, default=1500)
     parser.add_argument(
         "--memory-limit-mib", type=int, default=32768,
-        help="Address-space limit per DXZ/DXD process in MiB (default: 32768).",
+        help="Address-space limit per DXZ, DXD or Hybrid process in MiB (default: 32768).",
     )
     parser.add_argument(
         "--process-timeout",
@@ -2124,6 +2026,11 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     args = parser.parse_args()
+    if args.result_dir is None:
+        args.result_dir = (
+            ROOT.parent / "results" / "ec_solver_experiments"
+            if args.benchmark_set else DEFAULT_RESULT_DIR
+        )
     if not 1 <= args.memory_limit_mib <= 2147483647:
         parser.error("--memory-limit-mib must be a positive 32-bit integer")
     args.algorithms = tuple(
@@ -2132,6 +2039,9 @@ def parse_args() -> argparse.Namespace:
             for algorithm in args.algorithms
         )
     )
+    if args.hybrid_decision_log_dir is not None:
+        args.hybrid_decision_log_dir = args.hybrid_decision_log_dir.resolve()
+        args.stats_mode = True
     if args.resume_timeout:
         args.enable_cc_stats = True
     if args.stats_mode:
@@ -2193,17 +2103,29 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    selected_algorithms = set(args.algorithms)
     solver = args.solver.resolve()
-    input_dir = args.input_dir.resolve()
     if not solver.is_file():
         print(f"[error] solver not found: {solver}", file=sys.stderr)
         return 2
-    if not input_dir.is_dir():
-        print(f"[error] input directory not found: {input_dir}", file=sys.stderr)
+    if "hybrid" in args.algorithms and not shutil.which("prlimit"):
+        print("[error] Hybrid memory limiting requires prlimit", file=sys.stderr)
         return 2
 
-    inferred_graph_dir = input_dir.parent / "inputs"
+    if args.benchmark_set:
+        source = f"{BENCHMARK_MANIFEST} ({args.benchmark_set})"
+        try:
+            instances = benchmark_instances(args.benchmark_set)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"[error] cannot load {source}: {exc}", file=sys.stderr)
+            return 2
+    else:
+        input_dir = args.input_dir.resolve()
+        if not input_dir.is_dir():
+            print(f"[error] input directory not found: {input_dir}", file=sys.stderr)
+            return 2
+        source = str(input_dir / args.pattern)
+        instances = sorted(input_dir.glob(args.pattern))
+
     graph_dir = (
         args.graph_dir.resolve()
         if args.graph_dir is not None
@@ -2213,20 +2135,15 @@ def main() -> int:
         print(f"[error] graph directory not found: {graph_dir}", file=sys.stderr)
         return 2
 
-    instances = sorted(input_dir.glob(args.pattern))
     if args.limit > 0 and not args.resume_timeout:
         instances = instances[: args.limit]
     if not instances:
-        print(f"[error] no instances matched {input_dir / args.pattern}", file=sys.stderr)
+        print(f"[error] no instances matched {source}", file=sys.stderr)
         return 2
-    if graph_dir is None and inferred_graph_dir.is_dir():
-        inferred_matches = sum(
-            (inferred_graph_dir / f"{instance.stem}.in").is_file()
-            for instance in instances
-        )
-        if inferred_matches == len(instances):
-            graph_dir = inferred_graph_dir.resolve()
-    graph_matches = 0
+    if graph_dir is None and not args.benchmark_set:
+        inferred_graph_dir = input_dir.parent / "inputs"
+        if all((inferred_graph_dir / f"{path.stem}.in").is_file() for path in instances):
+            graph_dir = inferred_graph_dir
     if graph_dir is not None:
         graph_matches = sum(
             (graph_dir / f"{instance.stem}.in").is_file()
@@ -2260,24 +2177,18 @@ def main() -> int:
     hybrid_decisions_path = run_dir / "hybrid_decisions.csv"
     thread_stats_path = run_dir / "thread_stats.csv"
     search_stats_path = run_dir / "search_stats.csv"
-    decision_log_dir = (
-        args.hybrid_decision_log_dir.resolve()
-        if args.hybrid_decision_log_dir is not None
-        else run_dir / "hybrid_decisions"
-    )
     algorithm_csv_paths = {
         algorithm: run_dir / f"{algorithm}.csv"
         for algorithm in args.algorithms
     }
-    if args.stats_mode:
-        decision_log_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"Experiment: {experiment_id}")
     print(f"Solver:     {solver}")
-    print(f"Instances:  {len(instances)} from {input_dir}")
+    print(f"Instances:  {len(instances)} from {source}")
     print(f"Graphs:     {graph_dir if graph_dir is not None else 'not found'}")
     print(f"Algorithms: {' '.join(args.algorithms)}")
     print(f"Workers:    {args.workers}")
+    print(f"DXZ/DXD/Hybrid address-space limit: {args.memory_limit_mib} MiB per process")
     print(f"Mode:       {'statistics' if args.stats_mode else 'normal'}")
     print(f"CC stats:   {'enabled' if args.collect_cc_stats else 'disabled'}")
     print(
@@ -2300,13 +2211,10 @@ def main() -> int:
         for index, instance in enumerate(instances, start=1):
             print(f"[{index}/{len(instances)}] {instance.name}", flush=True)
             try:
-                matrix_rows, matrix_cols, component_rows, component_cols, areas = (
-                    read_matrix_components(instance)
-                )
+                matrix_rows, matrix_cols = read_matrix_size(instance)
             except (OSError, ValueError) as exc:
-                print(f"  component scan failed: {exc}", file=sys.stderr, flush=True)
+                print(f"  matrix header scan failed: {exc}", file=sys.stderr, flush=True)
                 matrix_rows = matrix_cols = None
-                component_rows = component_cols = areas = []
 
             graph_vertices = graph_edges = None
             if graph_dir is not None:
@@ -2323,129 +2231,7 @@ def main() -> int:
                             flush=True,
                         )
 
-            dxz_log = log_dir / f"{instance.stem}.dxz.log"
-            dxd_log = log_dir / f"{instance.stem}.dxd.log"
-            dxd_threshold_log = (
-                log_dir / f"{instance.stem}.dxd_threshold.log"
-            )
-            ddxd_log = log_dir / f"{instance.stem}.dyndxd.log"
-            pure_dyndxd_log = log_dir / f"{instance.stem}.pure_dyndxd.log"
-            hybrid_log = log_dir / f"{instance.stem}.hybrid.log"
-            hybrid_decision_log = (
-                decision_log_dir / f"{instance.stem}.decisions.csv"
-            )
-
-            jobs: list[
-                tuple[str, str, dict[str, object]]
-            ] = []
-            if "dxz" in selected_algorithms:
-                jobs.append(
-                    (
-                        "dxz",
-                        f"  DXZ ({args.dxz_threads} thread)",
-                        {
-                            "algorithm": "dxz",
-                            "threads": args.dxz_threads,
-                            "process_timeout": args.dxz_process_timeout,
-                            "log_path": dxz_log,
-                        },
-                    )
-                )
-
-            if "dxd" in selected_algorithms:
-                jobs.append(
-                    (
-                        "dxd",
-                        f"  DXD ({args.dxd_threads} threads)",
-                        {
-                            "algorithm": "dxd",
-                            "threads": args.dxd_threads,
-                            "process_timeout": args.dxd_process_timeout,
-                            "log_path": dxd_log,
-                        },
-                    )
-                )
-
-            if "dxd_threshold" in selected_algorithms:
-                jobs.append(
-                    (
-                        "dxd_threshold",
-                        "  DXD-threshold "
-                        f"({args.dxd_threshold_threads} threads, "
-                        f"ratio={args.threshold_ratio:g})",
-                        {
-                            "algorithm": "dxd_threshold",
-                            "threads": args.dxd_threshold_threads,
-                            "process_timeout": args.dxd_process_timeout,
-                            "log_path": dxd_threshold_log,
-                            "threshold_ratio": args.threshold_ratio,
-                        },
-                    )
-                )
-
-            if "ddxd" in selected_algorithms:
-                dyndxd_mode = (
-                    "pure" if args.pure_dyndxd else "adaptive"
-                )
-                jobs.append(
-                    (
-                        "ddxd",
-                        f"  DynDXD ({args.dyndxd_threads} threads, "
-                        f"{dyndxd_mode})",
-                        {
-                            "algorithm": "ddxd",
-                            "threads": args.dyndxd_threads,
-                            "process_timeout": args.dyndxd_process_timeout,
-                            "log_path": ddxd_log,
-                            "debug": args.debug,
-                            "pure_dyndxd": args.pure_dyndxd,
-                        },
-                    )
-                )
-
-            if "pure_dyndxd" in selected_algorithms:
-                jobs.append(
-                    (
-                        "pure_dyndxd",
-                        f"  DynDXD-pure ({args.dyndxd_threads} threads)",
-                        {
-                            "algorithm": "pure_dyndxd",
-                            "threads": args.dyndxd_threads,
-                            "cc_ett_max_calls": 0,
-                            "cc_bfs_max_calls": 0,
-                            "process_timeout": args.dyndxd_process_timeout,
-                            "log_path": pure_dyndxd_log,
-                            "debug": args.debug,
-                        },
-                    )
-                )
-
-            if "hybrid" in selected_algorithms:
-                jobs.append(
-                    (
-                        "hybrid",
-                        f"  Hybrid-{args.hybrid_engine} "
-                        f"({args.hybrid_threads} threads)",
-                        {
-                            "algorithm": "hybrid",
-                            "threads": args.hybrid_threads,
-                            "process_timeout": args.hybrid_process_timeout,
-                            "log_path": hybrid_log,
-                            "debug": args.debug,
-                            "hybrid_ett_area_divisor":
-                                args.hybrid_ett_area_divisor,
-                            "threshold_ratio": args.threshold_ratio,
-                            "hybrid_runtime_policy": True,
-                            "hybrid_engine": args.hybrid_engine,
-                            "hybrid_decision_log": (
-                                hybrid_decision_log
-                                if args.stats_mode
-                                else None
-                            ),
-                        },
-                    )
-                )
-
+            jobs = algorithm_jobs(args, instance, log_dir, args.algorithms)
             for _, message, _ in jobs:
                 print(message, flush=True)
 
@@ -2915,7 +2701,7 @@ def main() -> int:
                     "all_solutions_match": all_solutions_match,
                     "target": target_met,
             }
-            for algorithm in ("dxz", "dxd", "dxd_threshold"):
+            for algorithm in ("dxz", "dxd", "dxd_threshold", "hybrid"):
                 result = algorithm_results.get(algorithm)
                 if result is not None:
                     result_row[f"{algorithm}_peak_rss_mib"] = result.peak_rss_mib
@@ -2923,125 +2709,27 @@ def main() -> int:
             result_rows.append(result_row)
             stream.flush()
 
-            if args.stats_mode and hybrid is not None:
-                decision_rows = read_decision_rows(hybrid_decision_log)
-                append_csv_rows(
-                    hybrid_decisions_path,
-                    DECISION_FIELDS,
-                    [
-                        {
-                            "experiment_id": experiment_id,
-                            "instance": instance.name,
-                            **decision,
-                        }
-                        for decision in decision_rows
-                    ],
+            if args.collect_cc_stats and hybrid is not None:
+                decision_log = decision_log_path(args, instance)
+                if decision_log is not None:
+                    append_csv_rows(
+                        hybrid_decisions_path,
+                        DECISION_FIELDS,
+                        [
+                            {
+                                "experiment_id": experiment_id,
+                                "instance": instance.name,
+                                **decision,
+                            }
+                            for decision in read_decision_rows(decision_log)
+                        ],
+                    )
+                hybrid_stats_row = make_hybrid_stats_row(
+                    hybrid, experiment_id, instance.name, args.hybrid_threads,
+                    decision_log,
                 )
-                hybrid_stats_row = {
-                    "experiment_id": experiment_id,
-                    "instance": instance.name,
-                    "threads": args.hybrid_threads,
-                    "status": hybrid.status,
-                    "solver_time_sec": hybrid.solver_time_sec,
-                    "wall_time_sec": f"{hybrid.wall_time_sec:.6f}",
-                    "solutions": hybrid.solutions,
-                    "max_blocks": hybrid.max_blocks,
-                    "model_size": hybrid.graph_size,
-                    "runtime_policy": result_hybrid_or_cc_stat(
-                        hybrid, "Runtime Policy"
-                    ),
-                    "cache_hits": result_cc_stat(
-                        hybrid, "Cache Hits"
-                    ),
-                    "cache_queries": result_cc_stat(
-                        hybrid, "Cache Queries"
-                    ),
-                    "cache_hit_rate": result_cc_stat(
-                        hybrid, "Cache Hit Rate"
-                    ),
-                    "component_query_calls": result_hybrid_or_cc_stat(
-                        hybrid, "Component Query Calls"
-                    ),
-                    "component_query_time_s": result_hybrid_or_cc_stat(
-                        hybrid, "Component Query Time"
-                    ),
-                    "component_query_cpu_s": result_hybrid_or_cc_stat(
-                        hybrid, "Component Query CPU"
-                    ),
-                    "bfs_calls": result_hybrid_or_cc_stat(
-                        hybrid, "BFS Calls"
-                    ),
-                    "bfs_time_s": result_hybrid_or_cc_stat(
-                        hybrid, "BFS Time"
-                    ),
-                    "bfs_cpu_s": result_hybrid_or_cc_stat(
-                        hybrid, "BFS CPU"
-                    ),
-                    "dyn_decrement_calls": result_hybrid_or_cc_stat(
-                        hybrid, "Dyn Decrement Calls"
-                    ),
-                    "dyn_increment_calls": result_hybrid_or_cc_stat(
-                        hybrid, "Dyn Increment Calls"
-                    ),
-                    "dyn_query_calls": result_hybrid_or_cc_stat(
-                        hybrid, "Dyn Query Calls"
-                    ) or result_hybrid_or_cc_stat(
-                        hybrid, "ETT Calls"
-                    ),
-                    "dyn_time_s": result_hybrid_or_cc_stat(
-                        hybrid, "Dyn Time"
-                    ),
-                    "dyn_cpu_s": result_hybrid_or_cc_stat(
-                        hybrid, "Dyn CPU"
-                    ),
-                    "bfs_dyn_cpu_s": result_hybrid_or_cc_stat(
-                        hybrid, "BFS+Dyn CPU"
-                    ),
-                    "ett_build_calls": result_hybrid_or_cc_stat(
-                        hybrid, "ETT Build Calls"
-                    ),
-                    "ett_build_time_s": result_hybrid_or_cc_stat(
-                        hybrid, "ETT Build Time"
-                    ),
-                    "V_before_sum": result_hybrid_or_cc_stat(
-                        hybrid, "V Before Sum"
-                    ),
-                    "E_before_sum": result_hybrid_or_cc_stat(
-                        hybrid, "E Before Sum"
-                    ),
-                    "ET_before_sum": result_hybrid_or_cc_stat(
-                        hybrid, "ET Before Sum"
-                    ),
-                    "EN_before_sum": result_hybrid_or_cc_stat(
-                        hybrid, "EN Before Sum"
-                    ),
-                    "Vd_sum": result_hybrid_or_cc_stat(
-                        hybrid, "Vd Sum"
-                    ),
-                    "Ed_sum": result_hybrid_or_cc_stat(
-                        hybrid, "Ed Sum"
-                    ),
-                    "ETd_sum": result_hybrid_or_cc_stat(
-                        hybrid, "ETd Sum"
-                    ),
-                    "ENd_sum": result_hybrid_or_cc_stat(
-                        hybrid, "ENd Sum"
-                    ),
-                    "Er_sum": result_hybrid_or_cc_stat(
-                        hybrid, "Er Sum"
-                    ),
-                    "tree_edge_cuts": result_hybrid_or_cc_stat(
-                        hybrid, "Tree Edge Cuts"
-                    ),
-                    "tree_edge_links": result_hybrid_or_cc_stat(
-                        hybrid, "Tree Edge Links"
-                    ),
-                    "decision_log": str(hybrid_decision_log),
-                }
                 append_csv_rows(
-                    hybrid_stats_path,
-                    HYBRID_STATS_FIELDS,
-                    [hybrid_stats_row],
+                    hybrid_stats_path, HYBRID_STATS_FIELDS, [hybrid_stats_row]
                 )
 
             if dyndxd is not None and dyndxd.thread_stats:
@@ -3064,57 +2752,16 @@ def main() -> int:
                         )
                     thread_stream.flush()
 
-            search_rows = []
-            if dxz is not None:
-                search_rows.extend(
-                    {
-                        "experiment_id": experiment_id,
-                        "instance": instance.name,
-                        "algorithm": "DXZ",
-                        **stats,
-                    }
-                    for stats in dxz.search_stats
-                )
-            if dxd is not None:
-                search_rows.extend(
-                    {
-                        "experiment_id": experiment_id,
-                        "instance": instance.name,
-                        "algorithm": "DXD",
-                        **stats,
-                    }
-                    for stats in dxd.search_stats
-                )
-            if dyndxd is not None:
-                search_rows.extend(
-                    {
-                        "experiment_id": experiment_id,
-                        "instance": instance.name,
-                        "algorithm": "DynDXD",
-                        **stats,
-                    }
-                    for stats in dyndxd.search_stats
-                )
-            if pure_dyndxd is not None:
-                search_rows.extend(
-                    {
-                        "experiment_id": experiment_id,
-                        "instance": instance.name,
-                        "algorithm": "DynDXD-pure",
-                        **stats,
-                    }
-                    for stats in pure_dyndxd.search_stats
-                )
-            if hybrid is not None:
-                search_rows.extend(
-                    {
-                        "experiment_id": experiment_id,
-                        "instance": instance.name,
-                        "algorithm": "Hybrid",
-                        **stats,
-                    }
-                    for stats in hybrid.search_stats
-                )
+            search_rows = [
+                {
+                    "experiment_id": experiment_id,
+                    "instance": instance.name,
+                    "algorithm": SEARCH_LABELS[algorithm],
+                    **stats,
+                }
+                for algorithm, result in algorithm_results.items()
+                for stats in result.search_stats
+            ]
             if search_rows:
                 write_header = not search_stats_path.exists()
                 with search_stats_path.open(
@@ -3220,7 +2867,7 @@ def main() -> int:
             "hybrid": args.hybrid_threads,
         },
     )
-    if args.stats_mode and hybrid_stats_path.exists():
+    if hybrid_stats_path.exists():
         with hybrid_stats_path.open(
             encoding="utf-8", newline=""
         ) as hybrid_stream:
@@ -3243,6 +2890,7 @@ def main() -> int:
     if hybrid_stats_path.exists():
         print(f"Hybrid statistics: {hybrid_stats_path}")
         print(f"Hybrid totals:     {hybrid_totals_path}")
+    if args.hybrid_decision_log_dir and hybrid_decisions_path.exists():
         print(f"Hybrid decisions:  {hybrid_decisions_path}")
     if args.target_policy == "any" and not any(target_results):
         print("[error] no instance met the DXZ-timeout/DynDXD-success target", file=sys.stderr)

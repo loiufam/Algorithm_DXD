@@ -419,6 +419,19 @@ python3 bin/run_cc_dynamics_experiment.py \
 
 每次 716 次，共 1,432 次。结果分别为 `results/cc_metrics_dxd_<时间>.csv` 和 `results/cc_metrics_hybrid_<时间>.csv`。
 
+运行脚本：
+在 Algorithm_DXD 目录下执行：
+```bash
+python3 bin/run_ec_solver_experiment.py \
+  --benchmark-set all \
+  --algorithms dxd_threshold hybrid \
+  --dxd-threshold-threads 1 \
+  --hybrid-threads 1 \
+  --stats-mode \
+  --dxd-process-timeout 1530 \
+  --hybrid-process-timeout 1530
+```
+
 ## 9. DXD/DXD-Threshold/Hybrid 箱线图数据
 
 ```bash
