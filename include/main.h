@@ -450,13 +450,8 @@ private:
             std::cerr << "[error] input file does not exist: " << input << "\n";
             return false;
         }
- 
-        // Thread cap
-        if (threads > 8) {
-            std::cerr << "[warn]  --threads " << threads
-                      << " exceeds recommended maximum 8; clamping to 8.\n";
-            threads = 8;
-        }
+        
+        // Thread count validation
         if (threads < 1) {
             std::cerr << "[warn]  --threads must be >= 1; resetting to 1.\n";
             threads = 1;
