@@ -450,8 +450,7 @@ private:
             std::cerr << "[error] input file does not exist: " << input << "\n";
             return false;
         }
-        
-        // Thread count validation
+ 
         if (threads < 1) {
             std::cerr << "[warn]  --threads must be >= 1; resetting to 1.\n";
             threads = 1;
