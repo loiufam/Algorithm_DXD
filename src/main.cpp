@@ -7,8 +7,32 @@
 #include <cstdlib>
 #include <new>
 #include <sys/resource.h>
+#include <thread>
 
 namespace {
+#ifdef __APPLE__
+// Darwin can reject RLIMIT_AS even for small values. Explicit opt-in only.
+class RssMonitor {
+    std::atomic<bool> stop{false};
+    std::thread worker;
+public:
+    void start(int mib) {
+        std::cout << "macOS sampled RSS limit (MiB): " << mib << std::endl;
+        worker = std::thread([this, mib] {
+            while (!stop.load()) {
+                rusage usage{};
+                if (getrusage(RUSAGE_SELF, &usage) == 0 &&
+                    usage.ru_maxrss > static_cast<long long>(mib) * 1048576) {
+                    std::cerr << "Status: memory_limit" << std::endl;
+                    std::_Exit(3);
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+        });
+    }
+    ~RssMonitor() { stop.store(true); if (worker.joinable()) worker.join(); }
+};
+#endif
 // Leave room for unwinding the search and writing statistics after a failed new.
 std::atomic<void*> reportingReserve{nullptr};
 
@@ -120,10 +144,16 @@ int main(int argc, char *argv[]){
     const AlgorithmMode algorithmMode =
         toAlgorithmMode(args.alg, args.dep_mode);
     const bool limitMemory = algorithmMode == AlgorithmMode::DXZ ||
+                             (args.compact_blocks && algorithmMode == AlgorithmMode::HYBRID_DXD) ||
                              algorithmMode == AlgorithmMode::DXD;
 
     try
     {
+#ifdef __APPLE__
+        RssMonitor monitor;
+        if (std::getenv("DXD_MAC_RSS_MONITOR")) monitor.start(args.memory_limit_mib);
+        else
+#endif
         if (limitMemory) setProcessMemoryLimit(args.memory_limit_mib);
         switch (algorithmMode) {
             case AlgorithmMode::DLX:
@@ -146,6 +176,7 @@ int main(int argc, char *argv[]){
                     }
                     danceDNNF.setTimeLimit(args.time_limit);
                     danceDNNF.runDXZ();
+                    if (!danceDNNF.timeout && !danceDNNF.memoryLimitReached) std::cout << "Exact Solutions: " << danceDNNF.solutionCount << std::endl;
                     reportMemory(danceDNNF.memoryLimitReached);
                     if (danceDNNF.memoryLimitReached) return 3;
                     logger.logLine("DXZ算法求解结束: " + filename);
@@ -169,7 +200,8 @@ int main(int argc, char *argv[]){
                         args.threshold_ratio);
                     danceDNNF.setSkipDNNFSize(args.skip_dnnf_size);
                     danceDNNF.setTimeLimit(args.time_limit);
-                    danceDNNF.startDXD();
+                    if (!args.compact_blocks || !danceDNNF.runCompactBlocks()) danceDNNF.startDXD();
+                    if (!danceDNNF.timeout && !danceDNNF.memoryLimitReached) std::cout << "Exact Solutions: " << danceDNNF.solutionCount << std::endl;
                     reportMemory(danceDNNF.memoryLimitReached);
                     if (danceDNNF.memoryLimitReached) return 3;
                     logger.logLine("DXD算法求解结束: " + filename);
@@ -252,7 +284,8 @@ int main(int argc, char *argv[]){
                         args.hybrid_tree_op_ratio);
                     hybrid.setSkipDNNFSize(args.skip_dnnf_size);
                     hybrid.setTimeLimit(args.time_limit);
-                    hybrid.startHybridDXD();
+                    if (!args.compact_blocks || !hybrid.runCompactBlocks()) hybrid.startHybridDXD();
+                    if (!hybrid.timeout) std::cout << "Exact Solutions: " << hybrid.solutionCount << std::endl;
                     logger.logLine(
                         "HybridDXD算法求解结束: " + filename);
                     break;

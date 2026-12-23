@@ -47,6 +47,7 @@ set(COMMON_SOURCES
     src/DancingMatrix.cpp
     src/DXZSolver.cpp
     src/DXDSolver.cpp
+    src/CompactBlocks.cpp
     src/HybridDXD.cpp
     src/LegacyHybridDXD.cpp
     # DynamicGraph.cpp 通过 #include 在 DancingMatrix.cpp 中引入，故不再单独参与编译
@@ -138,6 +139,11 @@ add_test(
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    add_executable(test_compact test/compact_check.cpp ${COMMON_SOURCES})
+    target_link_libraries(test_compact PRIVATE ${GMPXX_LIB} ${GMP_LIB} OpenMP::OpenMP_CXX)
+    target_compile_definitions(test_compact PRIVATE ALGORITHM_DXD_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+    add_test(NAME compact_blocks COMMAND ${Python3_EXECUTABLE}
+             ${PROJECT_SOURCE_DIR}/test/compact_check.py $<TARGET_FILE:main> $<TARGET_FILE:test_compact>)
     add_test(
         NAME hybrid_runtime_small
         COMMAND ${Python3_EXECUTABLE}

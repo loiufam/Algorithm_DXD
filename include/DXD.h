@@ -107,6 +107,24 @@ class DanceDNNF : protected DancingMatrix {
         }
 
         ~DanceDNNF();
+        bool runCompactBlocks();
+        bool fixedInitialArea = false;
+        // Hybrid residual blocks use local 32-bit handles, just as the DXZ
+        // pool does. Handles 0 and 1 are false and true. A negative label
+        // denotes an AND with an offset and length in the children array.
+        struct BlockCircuit {
+            struct Gate { int label; uint32_t left, right; };
+            vector<Gate> gates;
+            vector<uint32_t> children;
+            uint32_t root = 0;
+            uint32_t append(int label, uint32_t a, uint32_t b) {
+                if (gates.size() >= UINT32_MAX - 1) throw bad_alloc();
+                gates.push_back({label, a, b});
+                return static_cast<uint32_t>(gates.size() + 1);
+            }
+        };
+        // The top-level AND references the roots of these disjoint circuits.
+        vector<BlockCircuit> compactFactors;
 
         CStopWatch timer;
 
@@ -135,8 +153,8 @@ class DanceDNNF : protected DancingMatrix {
         std::atomic<uint64_t> cacheQueries{0};
         std::atomic<uint64_t> cacheHits{0};
         // Global decomposition stop area shared by all recursive search tasks.
-        // A singleton starts at 0.25 * A0; the first split replaces it with
-        // A_min * threshold_ratio.
+        // The compact experiment uses a fixed area, legacy runs keep their
+        // original singleton and minimum-area rules.
         std::atomic<uint64_t> decompositionStopThreshold{0};
         std::atomic<uint64_t> initialDecompositionBlockCount{0};
         std::atomic<uint64_t> minimumDecompositionBlockArea{0};
@@ -348,6 +366,17 @@ class DanceDNNF : protected DancingMatrix {
                 false, std::memory_order_relaxed);
             decompositionStopThresholdFromSplit.store(
                 false, std::memory_order_relaxed);
+            if (fixedInitialArea && ((isDXDMode() && dxdBfsPolicy == DXDBfsPolicy::Threshold) || isHybridDXD())) {
+                if (dxdBfsThresholdRatio != static_cast<long double>(0.025)) {
+                    throw std::invalid_argument("Initial-area release requires --threshold-ratio 0.025");
+                }
+                const uint64_t area = static_cast<uint64_t>(ROWS) * COLS;
+                // Preserve the integer cutoff and strict '<' of the original solver.
+                decompositionStopThreshold.store(area / 40, std::memory_order_relaxed);
+                decompositionStopThresholdReady.store(true, std::memory_order_release);
+                std::cout << "Fixed initial area: " << area << " threshold: "
+                          << decompositionStopThresholdValue() << std::endl;
+            }
         }
 
         void recordInitialDecompositionBlockCount(
@@ -374,6 +403,13 @@ class DanceDNNF : protected DancingMatrix {
         void initializeDecompositionStopThresholdFromSplit(
             uint64_t minimumBlockArea,
             long double thresholdRatio) {
+            // Keep the first split's statistics, without replacing the fixed cutoff.
+            if (fixedInitialArea && (isDXDMode() || isHybridDXD())) {
+                if (!decompositionStopThresholdFromSplit.exchange(true)) {
+                    minimumDecompositionBlockArea.store(minimumBlockArea, std::memory_order_release);
+                }
+                return;
+            }
             if (decompositionStopThresholdFromSplit.load(
                     std::memory_order_acquire)) {
                 return;
