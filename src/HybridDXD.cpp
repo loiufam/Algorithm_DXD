@@ -987,7 +987,7 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
         if (seed->activeCols.count(column)) ++removedVertices;
     }
     markSeedDeleted(seed, deletedRows, deletedCols);
-    seed->entries -= std::min(seed->entries, deletedEdges.size());
+    seed->entries -= std::min<uint64_t>(seed->entries, deletedEdges.size());
     for (int row : deletedRows) {
         for (auto& tree : tlsState->components) {
             if (tree && tree->containsVertex(row)) {

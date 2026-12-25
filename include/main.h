@@ -27,6 +27,7 @@ public:
     bool        enable_cc_stats = false;
     bool        enable_cc_time = false;
     bool        skip_dnnf_size = false;
+    bool        compact_blocks = false;
     bool        pure_dyndxd = false;
     bool        dyndxd_incidence = false;
     bool        dyndxd_projected = false;
@@ -74,6 +75,10 @@ public:
             }
             if (tok == "--enable-cc-time") {
                 enable_cc_time = true;
+                continue;
+            }
+            if (tok == "--compact-blocks") {
+                compact_blocks = true;
                 continue;
             }
             if (tok == "--skip-dnnf-size") {
@@ -385,6 +390,7 @@ public:
             << "      --pure-dyndxd              Keep DynDXD in ETT after root BFS (default for incidence);\n"
             << "                                  no BFS fallback and no ETT call limit.\n"
             << "      --skip-dnnf-size           Do not print DNNF Size.\n"
+            << "      --compact-blocks           Use compact DXD blocks when eligible.\n"
             << "      --hybrid-runtime-policy     Use runtime V/E/ET/EN decisions.\n"
             << "      --hybrid-engine <name>      Hybrid implementation: runtime | legacy.\n"
             << "      --hybrid-max-seed           Deprecated. Runtime Hybrid seeds each eligible block.\n"
@@ -418,6 +424,13 @@ private:
             ok = false;
         }
         if (!ok) { printHelp(prog); return false; }
+        if (compact_blocks && ((alg != "dxd" && alg != "hybrid") ||
+            hybrid_engine != "runtime" || enable_cc_stats || enable_cc_time ||
+            debug || !hybrid_decision_log.empty() || hybrid_ett_always ||
+            hybrid_adaptive || hybrid_max_seed || hybrid_tree_op_ratio_set)) {
+            std::cerr << "--compact-blocks requires DXD or runtime Hybrid without detailed tracing.\n";
+            return false;
+        }
 
         // Commands are often launched from build/ while using a path relative
         // to the repository root (for example data/batch_2/...). Resolve that

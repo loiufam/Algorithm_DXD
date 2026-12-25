@@ -72,6 +72,11 @@ public:
                     cell.task = std::move(task);
                     cell.sequence.store(
                         position + 1, std::memory_order_release);
+                    // Pair publication with the worker's check-and-sleep.
+                    {
+                        std::lock_guard<std::mutex> lock(waitMutex_);
+                        ++generation_;
+                    }
                     workCondition_.notify_one();
                     return true;
                 }
@@ -113,7 +118,10 @@ public:
 
 private:
     void stopWorkers() {
-        stop_.store(true, std::memory_order_release);
+        {
+            std::lock_guard<std::mutex> lock(waitMutex_);
+            stop_.store(true, std::memory_order_release);
+        }
         workCondition_.notify_all();
         for (std::thread& worker : workers_) {
             if (worker.joinable()) worker.join();
@@ -139,10 +147,15 @@ private:
                 continue;
             }
             std::unique_lock<std::mutex> lock(waitMutex_);
-            workCondition_.wait_for(
-                lock, std::chrono::milliseconds(2), [this] {
-                    return stop_.load(std::memory_order_acquire);
-                });
+            const auto generation = generation_;
+            if (tryPop(task)) {
+                lock.unlock();
+                executor_(task);
+                continue;
+            }
+            workCondition_.wait(lock, [this, generation] {
+                return stop_.load(std::memory_order_acquire) || generation_ != generation;
+            });
         }
     }
 
@@ -154,6 +167,7 @@ private:
     alignas(64) std::atomic<size_t> tail_{0};
     std::atomic<bool> stop_{false};
     std::mutex waitMutex_;
+    uint64_t generation_ = 0;
     std::condition_variable workCondition_;
     std::vector<std::thread> workers_;
 };

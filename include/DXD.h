@@ -108,6 +108,23 @@ class DanceDNNF : protected DancingMatrix {
         }
 
         ~DanceDNNF();
+        bool runCompactBlocks();
+        // Hybrid residual blocks use local 32-bit handles, just as the DXZ
+        // pool does. Handles 0 and 1 are false and true. A negative label
+        // denotes an AND with an offset and length in the children array.
+        struct BlockCircuit {
+            struct Gate { int label; uint32_t left, right; };
+            vector<Gate> gates;
+            vector<uint32_t> children;
+            uint32_t root = 0;
+            uint32_t append(int label, uint32_t a, uint32_t b) {
+                if (gates.size() >= UINT32_MAX - 1) throw bad_alloc();
+                gates.push_back({label, a, b});
+                return static_cast<uint32_t>(gates.size() + 1);
+            }
+        };
+        // The top-level AND references the roots of these disjoint circuits.
+        vector<BlockCircuit> compactFactors;
 
         CStopWatch timer;
 

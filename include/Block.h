@@ -21,6 +21,9 @@ struct Block {
     bool activeEntriesValid = false;
     
     Block() = default;
+    Block(Block&&) noexcept = default;
+    Block& operator=(Block&&) noexcept = default;
+    Block& operator=(const Block&) = default;
 
     size_t size() const { return rows.size(); }
 

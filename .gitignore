@@ -37,6 +37,8 @@ test/*
 !test/test_hybrid_runtime.py
 !test/test_hybrid_node_pool.cpp
 !test/test_hybrid_residual.py
+!test/compact_check.cpp
+!test/compact_check.py
 !test/IMPROVED_BFS_REPORT.md
 
 # Track the manifest and the input directories used by the deployment.
