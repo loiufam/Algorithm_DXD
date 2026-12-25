@@ -28,6 +28,8 @@ public:
     bool        enable_cc_time = false;
     bool        skip_dnnf_size = false;
     bool        pure_dyndxd = false;
+    bool        dyndxd_incidence = false;
+    bool        dyndxd_projected = false;
     int         quick_stats_updates = 0;
     int         time_limit = 1500;
     int         memory_limit_mib = 32 * 1024;
@@ -46,8 +48,7 @@ public:
     double      hybrid_tree_op_ratio = 1.0;
     bool        hybrid_tree_op_ratio_set = false;
     bool        dxd_threshold = false;
-    double      dxd_threshold_ratio = 0.5;
-    double      threshold_ratio = 0.5;
+    long double threshold_ratio = DefaultThresholdRatio;
  
     // ── parse ────────────────────────────────────────────────────────────────
     // Returns true on success, false if --help was requested or an error
@@ -77,6 +78,14 @@ public:
             }
             if (tok == "--skip-dnnf-size") {
                 skip_dnnf_size = true;
+                continue;
+            }
+            if (tok == "--dyndxd-projected") {
+                dyndxd_projected = true;
+                continue;
+            }
+            if (tok == "--dyndxd-incidence") {
+                dyndxd_incidence = true;
                 continue;
             }
             if (tok == "--pure-dyndxd") {
@@ -222,23 +231,13 @@ public:
                 else if (tok == "--hybrid-engine") {
                     hybrid_engine = val;
                 }
-                else if (tok == "--dxd-threshold-ratio") {
-                    try { dxd_threshold_ratio = std::stod(val); }
-                    catch (...) {
-                        std::cerr << "[error] --dxd-threshold-ratio "
-                                     "requires a number.\n";
-                        return false;
-                    }
-                    threshold_ratio = dxd_threshold_ratio;
-                }
-                else if (tok == "--threshold-ratio") {
-                    try { threshold_ratio = std::stod(val); }
+                else if (tok == "--dxd-threshold-ratio" || tok == "--threshold-ratio") {
+                    try { threshold_ratio = std::stold(val); }
                     catch (...) {
                         std::cerr << "[error] --threshold-ratio "
                                      "requires a number.\n";
                         return false;
                     }
-                    dxd_threshold_ratio = threshold_ratio;
                 }
                 continue;
             }
@@ -334,26 +333,14 @@ public:
                         hybrid_engine = val;
                         continue;
                     }
-                    if (key == "--dxd-threshold-ratio") {
+                    if (key == "--dxd-threshold-ratio" || key == "--threshold-ratio") {
                         try {
-                            dxd_threshold_ratio = std::stod(val);
-                        } catch (...) {
-                            std::cerr << "[error] --dxd-threshold-ratio "
-                                         "requires a number.\n";
-                            return false;
-                        }
-                        threshold_ratio = dxd_threshold_ratio;
-                        continue;
-                    }
-                    if (key == "--threshold-ratio") {
-                        try {
-                            threshold_ratio = std::stod(val);
+                            threshold_ratio = std::stold(val);
                         } catch (...) {
                             std::cerr << "[error] --threshold-ratio "
                                          "requires a number.\n";
                             return false;
                         }
-                        dxd_threshold_ratio = threshold_ratio;
                         continue;
                     }
                 }
@@ -378,7 +365,7 @@ public:
             << "                           dlx   – Dancing Links (count)\n"
             << "                           dxz   – DXZ (ZDD compilation)\n"
             << "                           dxd   – DXD\n"
-            << "                           ddxd  – DynDXD (deferred ETT)\n"
+            << "                           ddxd  – DynDXD (incidence ETT)\n"
             << "                           hybrid – HybridDXD (per-block BFS/ETT cost decisions)\n"
             << "                           mdlx  – Multi-thread DLX\n"
             << "  -i, --input   <path>   Path to the input test-case file (required)\n"
@@ -393,22 +380,19 @@ public:
             << "                                  Default 3; 0 is unlimited.\n"
             << "      --cc-bfs-max-calls <n>      Stop DynDXD BFS after n queries.\n"
             << "                                  Default 10; 0 is unlimited.\n"
-            << "      --pure-dyndxd              Keep DynDXD in ETT after root BFS;\n"
+            << "      --dyndxd-incidence         Compatibility flag for the default incidence ETT.\n"
+            << "      --dyndxd-projected         Use the historical row-projection backend.\n"
+            << "      --pure-dyndxd              Keep DynDXD in ETT after root BFS (default for incidence);\n"
             << "                                  no BFS fallback and no ETT call limit.\n"
             << "      --skip-dnnf-size           Do not print DNNF Size.\n"
             << "      --hybrid-runtime-policy     Use runtime V/E/ET/EN decisions.\n"
             << "      --hybrid-engine <name>      Hybrid implementation: runtime | legacy.\n"
             << "      --hybrid-max-seed           Deprecated. Runtime Hybrid seeds each eligible block.\n"
             << "      --hybrid-decision-log <p>   Write per-decision Hybrid CSV.\n"
-            << "      --dxd-threshold             Enable relative BFS stop thresholds.\n"
-            << "                                  A singleton starts at 0.25*A0;\n"
-            << "                                  after the first split the threshold\n"
-            << "                                  is A_min * ratio.\n"
-            << "      --threshold-ratio <r>       Global stop-area ratio for\n"
-            << "                                  split blocks in DXD-threshold and\n"
-            << "                                  Hybrid.\n"
-            << "                                  Legacy max-block BFS stays at 0.5.\n"
-            << "                                  (default 0.5).\n"
+            << "      --dxd-threshold             Compatibility flag (already enabled).\n"
+            << "      --threshold-ratio <r>       Stop DXD, DynDXD and runtime HybridDXD\n"
+            << "                                  below initial rows x cols x r (0 disables).\n"
+            << "                                  (default " << DefaultThresholdRatio << ").\n"
             << "      --time-limit <s>    Solver time limit in seconds (default: 1500).\n"
             << "      --memory-limit-mib <n>  DXZ/DXD process address space in MiB (default: 32768).\n"
             << "                         Effective for dxd / ddxd / mdlx.\n"
@@ -481,6 +465,14 @@ private:
             std::cerr << "[error] --enable-cc-time and --enable-cc-stats are separate experiment modes.\n";
             return false;
         }
+        if ((dyndxd_incidence || dyndxd_projected) && alg != "ddxd") {
+            std::cerr << "[error] DynDXD backend flags require --alg ddxd.\n";
+            return false;
+        }
+        if (dyndxd_incidence && (dyndxd_projected || quick_stats_updates > 0)) {
+            std::cerr << "[error] --dyndxd-incidence conflicts with --dyndxd-projected and --quick-stats.\n";
+            return false;
+        }
         if (pure_dyndxd && alg != "ddxd") {
             std::cerr << "[error] --pure-dyndxd requires --alg ddxd.\n";
             return false;
@@ -546,12 +538,7 @@ private:
             std::cerr << "[error] --hybrid-engine requires --alg hybrid.\n";
             return false;
         }
-        if (dxd_threshold_ratio < 0.0 ||
-            dxd_threshold_ratio > 1.0) {
-            std::cerr << "[error] --dxd-threshold-ratio must be in [0,1].\n";
-            return false;
-        }
-        if (threshold_ratio < 0.0 || threshold_ratio > 1.0) {
+        if (!std::isfinite(threshold_ratio) || threshold_ratio < 0.0 || threshold_ratio > 1.0) {
             std::cerr << "[error] --threshold-ratio must be in [0,1].\n";
             return false;
         }

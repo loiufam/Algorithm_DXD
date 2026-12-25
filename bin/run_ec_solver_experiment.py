@@ -267,12 +267,17 @@ def parse_output(
     internal_timeout = (
         "Time bound broken" in output
         or "搜索超时" in output
+        or "search timeout" in output
         or "time out" in output.lower()
     )
     process_timeout = exit_code is None
     completed = any(
         marker in output
         for marker in (
+            "DXZ finished:",
+            "DXD finished:",
+            "DynDXD finished:",
+            "HybridDXD finished:",
             "DXZ算法求解结束",
             "DXD算法求解结束",
             "DynDXD算法求解结束",

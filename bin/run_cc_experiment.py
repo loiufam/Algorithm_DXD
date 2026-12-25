@@ -178,7 +178,9 @@ def run_case(
         output += f"\n[experiment] process timeout after {timeout + 30}s\n"
     wall_time = time.perf_counter() - started
     parsed = parse_output(algorithm, output)
-    if exit_code is None or "搜索超时" in output or "Time bound" in output:
+    if exit_code is None or any(
+        marker in output for marker in ("搜索超时", "Time bound", "search timeout")
+    ):
         status = "timeout"
     elif exit_code != 0:
         status = "error"

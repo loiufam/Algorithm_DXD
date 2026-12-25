@@ -98,6 +98,33 @@ The compiled binary is placed at `build/main`.
 
 ---
  
+### Hybrid runtime defaults
+
+Single-configuration CMake builds default to Release. To select a different
+configuration, pass an explicit build type such as `-DCMAKE_BUILD_TYPE=Debug`.
+
+```bash
+./main -a hybrid --hybrid-engine runtime -t 16 -i example.txt
+```
+
+The runtime engine lets spare workers share a dense component's residual
+memo table. Eligible components with 18–19 columns may use one helper,
+and 20-column components may use two. All workers count toward `-t`.
+Only the owner traverses dancing links and merges branches in row order.
+Each mask is computed once per table. With `--enable-cc-stats`,
+`Hybrid Residual Helper States` counts the subset of `Hybrid Residual Mask States`
+computed by helpers.
+
+Linux builds also pool decision nodes in 8 MiB slabs after the first
+8192 nodes per worker in a residual search. Slabs request transparent
+huge pages when available and remain mapped until their last control
+block is released, which can increase peak memory.
+
+Both optimizations are on by default. For controlled comparisons,
+`DXD_HYBRID_INNER=0` disables residual helpers and
+`DXD_HYBRID_NODE_POOL=0` restores standard node allocation.
+Use the same settings for all thread counts in a scaling comparison.
+
 ## Benchmarks
 
 Four dataset collections are stored under the `benchmark/` directory.

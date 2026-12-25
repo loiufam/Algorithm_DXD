@@ -19,8 +19,6 @@ struct Block {
     bool is_spilited = false;
     uint64_t activeEntries = 0;
     bool activeEntriesValid = false;
-    uint64_t decompositionThreshold = 0;
-    bool decompositionStopped = false;
     
     Block() = default;
 
@@ -38,8 +36,6 @@ struct Block {
         is_spilited = other.is_spilited;
         activeEntries = other.activeEntries;
         activeEntriesValid = other.activeEntriesValid;
-        decompositionThreshold = other.decompositionThreshold;
-        decompositionStopped = other.decompositionStopped;
     };
 
     void printBlock(int block_id) {

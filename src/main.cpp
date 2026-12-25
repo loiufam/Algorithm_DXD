@@ -128,15 +128,15 @@ int main(int argc, char *argv[]){
         switch (algorithmMode) {
             case AlgorithmMode::DLX:
                 {
-                    logger.logLine("启用DLX算法求解: " + filename);
+                    logger.logLine("Starting DLX: " + filename);
                     DanceZDD danceZDD(args.input, logger);
                     danceZDD.startDLX();
-                    logger.logLine("DLX算法求解结束: " + filename);
+                    logger.logLine("DLX finished: " + filename);
                     break;
                 }
             case AlgorithmMode::DXZ:
                 {
-                    logger.logLine("启用DXZ算法求解: " + filename);
+                    logger.logLine("Starting DXZ: " + filename);
                     DanceDNNF danceDNNF(
                         args.input, logger, AlgorithmMode::DXZ,
                         args.threads > 0 ? args.threads : 1,
@@ -148,37 +148,44 @@ int main(int argc, char *argv[]){
                     danceDNNF.runDXZ();
                     reportMemory(danceDNNF.memoryLimitReached);
                     if (danceDNNF.memoryLimitReached) return 3;
-                    logger.logLine("DXZ算法求解结束: " + filename);
+                    logger.logLine("DXZ finished: " + filename);
                     break;
                 }
             case AlgorithmMode::DXD:
                 {
                     int threads = args.threads > 0 ? args.threads : 1;
                     logger.logLine("Instance: " + filename);
-                    logger.logLine("启用DXD算法求解: " + filename);
+                    logger.logLine("Starting DXD: " + filename);
                     DanceDNNF danceDNNF(
                         args.input, logger, AlgorithmMode::DXD, threads,
                         args.debug);
                     if (args.enable_cc_stats) danceDNNF.enableCCStatistics();
                     if (args.enable_cc_time) danceDNNF.enableCCTiming();
-                    danceDNNF.setDXDBfsPolicy(
-                        args.dxd_threshold
-                            ? DXDBfsPolicy::Threshold
-                            : DXDBfsPolicy::Always);
-                    danceDNNF.setDXDBfsThresholdRatio(
-                        args.threshold_ratio);
+                    danceDNNF.setThresholdRatio(args.threshold_ratio);
                     danceDNNF.setSkipDNNFSize(args.skip_dnnf_size);
                     danceDNNF.setTimeLimit(args.time_limit);
                     danceDNNF.startDXD();
                     reportMemory(danceDNNF.memoryLimitReached);
                     if (danceDNNF.memoryLimitReached) return 3;
-                    logger.logLine("DXD算法求解结束: " + filename);
+                    logger.logLine("DXD finished: " + filename);
                     break;
                 }
             case AlgorithmMode::DYNDXD:
                 {
                     logger.logLine("Instance: " + filename);
-                    logger.logLine("启用DynDXD算法求解: " + filename);
+                    logger.logLine("Starting DynDXD: " + filename);
+                    if (!args.dyndxd_projected && args.quick_stats_updates == 0) {
+                        logger.logLine("DynDXD Engine: incidence ETT");
+                        HybridDXD solver(args.input, logger, args.threads, args.debug);
+                        solver.setIncidenceDynOnly();
+                        if (args.enable_cc_time) solver.enableCCTiming();
+                        if (args.enable_cc_stats) solver.enableCCStatistics();
+                        solver.setThresholdRatio(args.threshold_ratio);
+                        solver.setSkipDNNFSize(args.skip_dnnf_size);
+                        solver.setTimeLimit(args.time_limit);
+                        solver.startHybridDXD();
+                        break;
+                    }
                     DanceDNNF danceDNNF(
                         args.input, logger, AlgorithmMode::DYNDXD,
                         args.threads, args.debug);
@@ -191,14 +198,15 @@ int main(int argc, char *argv[]){
                     danceDNNF.setCCETTMaxCalls(args.cc_ett_max_calls);
                     danceDNNF.setCCBFSMaxCalls(args.cc_bfs_max_calls);
                     danceDNNF.setBFSAreaThreshold(args.bfs_area_threshold);
+                    danceDNNF.setThresholdRatio(args.threshold_ratio);
                     danceDNNF.setPureDynDXD(args.pure_dyndxd);
                     danceDNNF.setSkipDNNFSize(args.skip_dnnf_size);
                     danceDNNF.setTimeLimit(args.time_limit);
                     danceDNNF.startMultiThreadDXD();
                     if (args.quick_stats_updates > 0) {
-                        logger.logLine("DynDXD快捷统计结束: " + filename);
+                        logger.logLine("DynDXD quick statistics finished: " + filename);
                     } else {
-                        logger.logLine("DynDXD算法求解结束: " + filename);
+                        logger.logLine("DynDXD finished: " + filename);
                     }
                     break;
                 }
@@ -206,7 +214,7 @@ int main(int argc, char *argv[]){
                 {
                     logger.logLine("Instance: " + filename);
                     logger.logLine(
-                        "启用HybridDXD算法求解: " + filename);
+                        "Starting HybridDXD: " + filename);
                     if (args.hybrid_engine == "legacy") {
                         logger.logLine(
                             "Hybrid Engine: legacy min-ETT/max-BFS");
@@ -223,7 +231,7 @@ int main(int argc, char *argv[]){
                         hybrid.setTimeLimit(args.time_limit);
                         hybrid.startHybridDXD();
                         logger.logLine(
-                            "HybridDXD算法求解结束: " + filename);
+                            "HybridDXD finished: " + filename);
                         break;
                     }
                     logger.logLine("Hybrid Engine: runtime");
@@ -254,7 +262,7 @@ int main(int argc, char *argv[]){
                     hybrid.setTimeLimit(args.time_limit);
                     hybrid.startHybridDXD();
                     logger.logLine(
-                        "HybridDXD算法求解结束: " + filename);
+                        "HybridDXD finished: " + filename);
                     break;
                 }
             case AlgorithmMode::MDLX_DYNAMIC:
@@ -262,13 +270,13 @@ int main(int argc, char *argv[]){
                 {
                     DecomMode mode = toMDLXMode(args.dep_mode);
 
-                    logger.logLine("启用MDLX算法求解 [mode=" + args.dep_mode + "]: " + filename);
+                    logger.logLine("Starting MDLX [mode=" + args.dep_mode + "]: " + filename);
                     DanceDNNF danceDNNF(
                         args.input, logger, algorithmMode, args.threads,
                         args.debug);
                     danceDNNF.setSkipDNNFSize(args.skip_dnnf_size);
                     danceDNNF.start_MDLX(mode);
-                    logger.logLine("多线程DLX算法求解结束: " + filename);
+                    logger.logLine("MDLX finished: " + filename);
 
                     break;
                 }
@@ -282,11 +290,11 @@ int main(int argc, char *argv[]){
             reportMemory(true);
             return 3;
         }
-        std::cerr << "错误：" << e.what() << '\n';
+        std::cerr << "Error: " << e.what() << '\n';
         return 1;
     }
     catch (const std::exception& e) {
-        std::cerr << "错误：" << e.what() << '\n';
+        std::cerr << "Error: " << e.what() << '\n';
         return 1;
     }
 

@@ -1,3 +1,4 @@
+#include "../include/DynDXDProfile.h"
 #include "../include/DancingMatrix.h"
 #include "DynamicGraph.cpp"
 #include <chrono>
@@ -62,7 +63,7 @@ DancingMatrix::DancingMatrix(int rows, int cols, int** matrix, bool verbose,
     InitBlock.activeEntries = ONE_COUNT;
     InitBlock.activeEntriesValid = true;
     // if(verbose) graph = make_unique<ConnectedGraph>(*this);
-    std::cout<< "初始化舞蹈链完成." << endl;
+    std::cout<< "Dancing links initialized." << endl;
 }
 
 // 从文件构造舞蹈链矩阵
@@ -71,13 +72,13 @@ DancingMatrix::DancingMatrix(const string& file_path, AlgorithmMode mode)
 {
     ifstream file(file_path);
     if (!file.is_open()) {
-        cerr << "无法打开文件: " << file_path << endl;
-        throw runtime_error("无法打开文件");
+        cerr << "Unable to open input file: " << file_path << endl;
+        throw runtime_error("Unable to open input file");
     }
 
     string line;
     if (!getline(file, line)) {
-        throw runtime_error("文件为空");
+        throw runtime_error("Input file is empty");
     }
 
     int rows, cols;
@@ -99,7 +100,7 @@ DancingMatrix::DancingMatrix(const string& file_path, AlgorithmMode mode)
     COLS = cols;
 
     if (ROWS > MAX_ROW) {
-        cerr << "矩阵行数过大，无法处理: " << ROWS << " 行." << endl;
+        cerr << "Matrix has too many rows: " << ROWS << " rows." << endl;
         throw runtime_error("matrix exceeds MAX_ROW");
     }
 
@@ -154,7 +155,7 @@ DancingMatrix::DancingMatrix(const string& file_path, AlgorithmMode mode)
                 skip_tokens = 2;
             } 
             else {
-                cerr << "警告: 无法自动识别数据行格式，默认跳过1个标识符" << endl;
+                cerr << "Warning: could not detect the data row format. Skipping one leading identifier." << endl;
                 skip_tokens = 1;
             }
         }
@@ -171,7 +172,7 @@ DancingMatrix::DancingMatrix(const string& file_path, AlgorithmMode mode)
         // std::vector<int> rowCols;
         while(iss >> currentCol) {
             if (currentCol < 1 || currentCol > cols) {
-                cerr << "无效的列索引: " << currentCol << " 在行 " << currentRow + 1 << endl;
+                cerr << "Invalid column index: " << currentCol << " at row " << currentRow + 1 << endl;
                 exit(1);
             }
             insert(currentRow, currentCol); // 插入节点
@@ -369,6 +370,7 @@ std::vector<int> DancingMatrix::implicitProjectedNeighbors(int row) const {
 std::vector<int> DancingMatrix::implicitProjectedNeighborsInRows(
     int row, const std::unordered_set<int>& candidateRows,
     const Graph* graph) const {
+    DynDXDProfile::Scope profile(DynPhase::Neighbors);
     std::vector<int> neighbors;
     if (!graph || !graph->hasVertex(row) || !candidateRows.count(row)) {
         return neighbors;
@@ -395,6 +397,7 @@ std::vector<int> DancingMatrix::implicitProjectedNeighborsInRows(
 }
 
 void DancingMatrix::prepareDynamicCCForBlock(const Block& block) {
+    DynDXDProfile::Scope profile(DynPhase::Build);
     releaseDynamicCCStorage();
     if (block.rows.empty() || block.cols.empty()) return;
 
@@ -922,6 +925,7 @@ void DancingMatrix::DecUpdateCC(
     const std::set<int>& deletedVertices,
     const uint64_t* deletedEntries,
     CCUpdateStats* updateStats) {
+    DynDXDProfile::Scope profile(DynPhase::Delete);
 
     uint64_t deletedVertexCount = 0;
     uint64_t activeVertexCount = 0;
@@ -1175,6 +1179,7 @@ void DancingMatrix::DecUpdateCC(
 }
 
 void DancingMatrix::IncUpdateCC(const std::set<int>& restoredVertices) {
+    DynDXDProfile::Scope profile(DynPhase::Restore);
     if (restoredVertices.empty()) return;
 
     auto& comps = getComponents();
@@ -1966,7 +1971,7 @@ void PreProccess::extractNM(const std::string& line, int& n, int& m) {
         iss >> token;  // 读取 "="
         iss >> n;      // 读取 n 的值
     } else {
-        throw std::runtime_error("格式错误: 未找到 'n'");
+        throw std::runtime_error("Invalid input format: missing 'n'");
     }
 
     // 读取 "m" 和其值
@@ -1976,14 +1981,14 @@ void PreProccess::extractNM(const std::string& line, int& n, int& m) {
         iss >> token;  // 读取 "="
         iss >> m;      // 读取 m 的值
     } else {
-        throw std::runtime_error("格式错误: 未找到 'm'");
+        throw std::runtime_error("Invalid input format: missing 'm'");
     }
 }
 
 int** PreProccess::processFileToMatrix1(const std::string& filename, int& r, int& c) {
     std::ifstream file(filename);
     if (!file.is_open()) {
-        throw std::runtime_error("无法打开文件");
+        throw std::runtime_error("Unable to open input file");
     }
 
     std::string line;
@@ -2027,7 +2032,7 @@ int** PreProccess::processFileToMatrix1(const std::string& filename, int& r, int
 int** PreProccess::processFileToMatrix2(const fs::path& filename, int& r, int& c) {
     std::ifstream file(filename.string());
     if (!file.is_open()) {
-        throw std::runtime_error("无法打开文件");
+        throw std::runtime_error("Unable to open input file");
     }
 
     std::string line;
@@ -2075,7 +2080,7 @@ int** PreProccess::processFileToMatrix2(const fs::path& filename, int& r, int& c
 int** PreProccess::processFileToMatrix3(const std::string& filename, int& r, int& c) { 
     std::ifstream file(filename);
     if(!file.is_open()) {
-        throw std::runtime_error("无法打开文件");
+        throw std::runtime_error("Unable to open input file");
     }
 
     std::string line;

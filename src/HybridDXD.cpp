@@ -1,8 +1,12 @@
+#include "../include/DynDXDProfile.h"
 #include "../include/HybridDXD.h"
+#include "../include/HybridNodePool.h"
 #include "../include/ParallelTaskQueue.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <ctime>
+#include <exception>
 #include <limits>
 #include <stdexcept>
 #include <thread>
@@ -15,6 +19,12 @@ public:
               threadCount,
               [this](Task& task) { execute(task); }) {}
     ~TaskScheduler() = default;
+
+    void offerHelp(std::function<void()> work) {
+        Task task;
+        task.help = std::move(work);
+        queue_.tryEnqueue(task);
+    }
 
     HybridDXD::SearchResult runGroup(
         vector<Block>& blocks,
@@ -132,6 +142,7 @@ public:
         if (group->timeout.load(std::memory_order_acquire)) {
             throw std::runtime_error("Time bound broken");
         }
+        if (group->error) std::rethrow_exception(group->error);
         if (group->failure.load(std::memory_order_acquire)) {
             return {DNNFResult(0), owner_.F};
         }
@@ -158,6 +169,13 @@ private:
 
         std::atomic<int> pending{0};
         std::atomic<bool> failure{false};
+        std::once_flag firstError;
+        std::exception_ptr error;
+
+        void recordError() {
+            std::call_once(firstError, [this] { error = std::current_exception(); });
+            failure.store(true, std::memory_order_release);
+        }
         std::atomic<bool> timeout{false};
         vector<DNNFResult> results;
         vector<shared_ptr<DNNFNode>> nodes;
@@ -172,6 +190,7 @@ private:
             : block(std::move(b)), state(std::move(s)),
               depth(d), index(i), group(std::move(g)) {}
 
+        std::function<void()> help;
         Block block;
         HybridSearchState state;
         int depth = 0;
@@ -200,6 +219,10 @@ private:
     }
 
     void execute(Task& task) {
+        if (task.help) {
+            task.help();
+            return;
+        }
         const auto taskStart = task.group->collectStats
             ? std::chrono::steady_clock::now()
             : std::chrono::steady_clock::time_point{};
@@ -230,12 +253,10 @@ private:
                 task.group->timeout.store(
                     true, std::memory_order_release);
             } else {
-                task.group->failure.store(
-                    true, std::memory_order_release);
+                task.group->recordError();
             }
         } catch (...) {
-            task.group->failure.store(
-                true, std::memory_order_release);
+            task.group->recordError();
         }
 
         owner_.cleanupThreadLocalState();
@@ -294,7 +315,6 @@ HybridDXD::makeDynamicSeed(
     seed->selectedBlockInitialArea =
         static_cast<uint64_t>(block.rows.size()) *
         static_cast<uint64_t>(block.cols.size());
-    seed->thresholdRatio = config_.thresholdRatio;
     for (const IncidenceEdge& edge : bfs.treeEdges) {
         if (!block.rows.count(edge.row) ||
             !block.cols.count(edge.column)) {
@@ -320,7 +340,7 @@ HybridDXD::makeDynamicSeed(
 std::vector<HybridDXD::HybridSearchState>
 HybridDXD::makePerBlockProbeStates(
     const vector<Block>& components,
-    const IncidenceBfsResult* bfs) const {
+    const IncidenceBfsResult* bfs) {
     vector<HybridSearchState> states;
     states.reserve(components.size());
     for (const Block& component : components) {
@@ -334,9 +354,13 @@ HybridDXD::makePerBlockProbeStates(
         state.mode = SearchMode::BfsProbe;
         state.probeContext = std::make_shared<ProbeContext>();
         state.probeContext->initialArea = area;
-        state.probeContext->stopRatio = config_.thresholdRatio;
         if (bfs) {
             state.seed = makeDynamicSeed(component, *bfs);
+            state.skipInitialDecomposition = true;
+        } else if (config_.incidenceDynOnly) {
+            // Seed a fresh independent forest after an ETT split.
+            const auto scan = runIncidenceBfs(component);
+            state.seed = makeDynamicSeed(component, scan);
             state.skipInitialDecomposition = true;
         }
         states.push_back(std::move(state));
@@ -344,21 +368,9 @@ HybridDXD::makePerBlockProbeStates(
     return states;
 }
 
-void HybridDXD::updateDecompositionStopThresholdForSplit(
-    const vector<Block>& components) {
-    if (components.empty()) return;
-    uint64_t minimumArea = std::numeric_limits<uint64_t>::max();
-    for (const auto& block : components) {
-        const uint64_t area =
-            static_cast<uint64_t>(block.rows.size()) * block.cols.size();
-        minimumArea = std::min(minimumArea, area);
-    }
-    initializeDecompositionStopThresholdFromSplit(
-        minimumArea, config_.thresholdRatio);
-}
-
 void HybridDXD::buildSeedEtt(
     const std::shared_ptr<DynamicSeed>& seed) {
+    DynDXDProfile::Scope profile(DynPhase::Build);
     if (!seed || seed->ettBuilt || !tlsState) return;
     const bool collectStats = statisticsEnabled();
     const auto buildStart = collectStats
@@ -439,6 +451,7 @@ HybridDXD::EttForestSnapshot HybridDXD::cloneLocalEttForest() const {
 }
 
 void HybridDXD::restoreLocalEttForest(const EttForestSnapshot& snapshot) {
+    DynDXDProfile::Scope profile(DynPhase::Restore);
     releaseThreadLocalDynamicCCStorage();
     for (const auto& source : snapshot) {
         tlsState->nextTreeId = std::max(
@@ -571,7 +584,8 @@ uint64_t HybridDXD::countDeletedSeedEdges(
     return deleted.size();
 }
 
-HybridDXD::IncidenceBfsResult HybridDXD::runIncidenceBfs(Block& block) {
+HybridDXD::IncidenceBfsResult HybridDXD::runIncidenceBfs(const Block& block) {
+    DynDXDProfile::Scope profile(DynPhase::Bfs);
     const bool collectStats = statisticsEnabled();
     const auto start = collectStats
         ? std::chrono::steady_clock::now()
@@ -592,6 +606,8 @@ HybridDXD::IncidenceBfsResult HybridDXD::runIncidenceBfs(Block& block) {
         static_cast<long double>(std::clock() - cpuStart) *
         1e9L / static_cast<long double>(CLOCKS_PER_SEC));
     hybridStats_.bfsCalls.fetch_add(1, std::memory_order_relaxed);
+    hybridStats_.bfsVertexSum.fetch_add(result.metrics.vertices, std::memory_order_relaxed);
+    hybridStats_.bfsEdgeSum.fetch_add(result.metrics.graphEdges, std::memory_order_relaxed);
     hybridStats_.bfsQueries.fetch_add(1, std::memory_order_relaxed);
     hybridStats_.bfsNanosecondsNew.fetch_add(elapsed, std::memory_order_relaxed);
     hybridStats_.componentQueryCalls.fetch_add(1, std::memory_order_relaxed);
@@ -605,6 +621,7 @@ HybridDXD::IncidenceBfsResult HybridDXD::runIncidenceBfs(Block& block) {
 }
 
 std::vector<Block> HybridDXD::runDynComponentQuery(Block& block) {
+    DynDXDProfile::Scope profile(DynPhase::EttQuery);
     const bool collectStats = statisticsEnabled();
     const auto start = collectStats ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
     const std::clock_t cpuStart = collectStats ? std::clock() : std::clock_t{0};
@@ -844,6 +861,7 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
     const std::shared_ptr<DynamicSeed>& seed,
     const set<int>& deletedRows,
     const set<int>& deletedCols) {
+    DynDXDProfile::Scope profile(DynPhase::Delete);
     DynUpdateMetrics metrics;
     if (!seed || !seed->ettBuilt ||
         (deletedRows.empty() && deletedCols.empty())) {
@@ -889,6 +907,7 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
     // Clones inherit their parent's provider. Rebind to this branch AFTER
     // excluding all deleted edges, or a cut can reconnect a deleted vertex.
     auto neighbors = [this, seed](int v, std::unordered_set<int>& out) {
+        DynDXDProfile::Scope profile(DynPhase::Neighbors);
         if (v < ROWS) {
             for (int c : row_to_cols.at(v)) {
                 if (seed->nonTreeEdgeSet.count(incidenceEdgeCode(v, c))) {
@@ -1041,6 +1060,20 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
 // After decomposition stops, the uncovered columns determine all legal rows.
 // Keep one index per independent component so siblings share the same memo.
 class HybridDXD::ResidualSearch {
+    struct alignas(64) Lane {
+        hybrid_detail::NodePool pool;
+        SearchState ids;
+        uint64_t queries = 0, states = 0, nodes = 0;
+    };
+    // Never share a node arena or an ID reservation between concurrent writers.
+    Lane primary;
+    std::unique_ptr<Lane[]> helpers;
+    int helperCount = 0;
+    std::once_flag failureOnce;
+    std::exception_ptr failure;
+    enum Status : unsigned char { Empty, Busy, Ready, Failed };
+    std::unique_ptr<std::atomic<unsigned char>[]> status;
+
     struct Row {
         int id;
         uint32_t mask;
@@ -1056,9 +1089,6 @@ class HybridDXD::ResidualSearch {
     vector<vector<Row>> candidates;
     vector<uint32_t> rowCounts;
     vector<Entry> memo;
-    uint64_t queries = 0;
-    uint64_t hits = 0;
-    uint64_t nodes = 0;
 
 public:
     uint32_t maskOf(const set<int>& cols) const {
@@ -1074,6 +1104,13 @@ private:
     void initialize() {
         const uint32_t size = 1u << columns.size();
         memo.resize(size);
+        if (helperCount) {
+            helpers = std::make_unique<Lane[]>(helperCount);
+            status = std::make_unique<std::atomic<unsigned char>[]>(size);
+            for (uint32_t i = 0; i < size; ++i) {
+                status[i].store(Empty, std::memory_order_relaxed);
+            }
+        }
         memo[0] = {1, owner.T};
         rowCounts.resize(size);
         for (size_t i = 0; i < candidates.size(); ++i) {
@@ -1094,14 +1131,50 @@ private:
         }
     }
 
-    const Entry& solve(uint32_t mask) {
+    // Every dependency removes at least one column. Waiting on a claimed
+    // child cannot form a cycle, and no queued task owns an unfinished mask.
+    template<bool Shared>
+    const Entry& solve(uint32_t mask, Lane& lane) {
         Entry& result = memo[mask];
         if (!mask) return result;
-        ++queries;
-        if (result.node) {
-            ++hits;
+        ++lane.queries;
+        if constexpr (Shared) {
+            auto& flag = status[mask];
+            unsigned char state = flag.load(std::memory_order_acquire);
+            if (state == Empty && flag.compare_exchange_strong(
+                    state, Busy, std::memory_order_acq_rel)) {
+                try {
+                    compute<true>(mask, result, lane);
+                } catch (...) {
+                    std::call_once(failureOnce, [this] {
+                        failure = std::current_exception();
+                    });
+                    flag.store(Failed, std::memory_order_release);
+                    throw;
+                }
+                flag.store(Ready, std::memory_order_release);
+                return result;
+            }
+            while (state == Busy) {
+                std::this_thread::yield();
+                state = flag.load(std::memory_order_acquire);
+            }
+            if (state == Failed) std::rethrow_exception(failure);
+        } else if (!result.node) {
+            compute<false>(mask, result, lane);
             return result;
         }
+
+        return result;
+    }
+
+    const Entry& solve(uint32_t mask) {
+        return status ? solve<true>(mask, primary) : solve<false>(mask, primary);
+    }
+
+    template<bool Shared>
+    void compute(uint32_t mask, Entry& result, Lane& lane) {
+        ++lane.states;
         if (owner.timer.timeBoundBroken()) {
             throw std::runtime_error("Time bound broken");
         }
@@ -1117,27 +1190,36 @@ private:
             }
         }
         result.node = owner.F;
-        if (!fewest) return result;
+        if (!fewest) return;
         for (const Row& row : candidates[__builtin_ctz(best)]) {
             if ((row.mask & mask) != row.mask) continue;
-            const auto& child = solve(mask ^ row.mask);
+            const auto& child = solve<Shared>(mask ^ row.mask, lane);
             if (child.count == 0) continue;
             result.count += child.count;
             // A successful high child covers precisely mask minus this row.
             // Thus (row, high) identifies the parent mask, compiled only once.
             // No second hash table is needed to intern these decisions.
-            result.node = std::make_shared<DNNFNode>(
-                stats.allocateNodeId(), NodeType::Decision, result.node, child.node);
-            result.node->label = row.id;
-            ++nodes;
+            auto decision = lane.pool.make<DNNFNode>(lane.nodes,
+                lane.ids.allocateNodeId(), NodeType::Decision, row.id);
+            decision->left = std::move(result.node);
+            decision->right = child.node;
+            result.node = std::move(decision);
+            ++lane.nodes;
         }
-        return result;
     }
 
 public:
     ResidualSearch(HybridDXD& solver, const Block& block)
         : owner(solver), stats(solver.currentSearchState()),
           columns(block.cols.begin(), block.cols.end()), candidates(columns.size()) {
+        // Small tables rarely repay synchronization. Permit one extra worker
+        // on 18–19 columns and two on the largest (2^20) tables.
+        const char* inner = std::getenv("DXD_HYBRID_INNER");
+        if (columns.size() >= 18 && owner.taskScheduler_ &&
+            (!inner || *inner != '0')) {
+            helperCount = std::min(owner.config_.innerParallelThreads - 1,
+                                   columns.size() == 20 ? 2 : 1);
+        }
         // Capture rows before the first cover. Preserve the column traversal
         // order and keep distinct row IDs even for identical incidence masks.
         for (int id : block.rows) {
@@ -1154,6 +1236,79 @@ public:
         return {DNNFResult(result.count), result.node};
     }
 
+private:
+    // A queued helper may start after the parent has consumed every root.
+    // Each slot holds its gate while working. Closing both gates joins running
+    // helpers and disarms queued ones without waiting for a free pool thread.
+    struct Batch {
+        explicit Batch(ResidualSearch* search) : search(search) {}
+        ResidualSearch* search;
+        vector<uint32_t> roots;
+        std::atomic<size_t> next{0};
+        std::mutex gates[2];
+        std::exception_ptr errors[2];
+
+        void drain(Lane& lane) {
+            for (;;) {
+                const auto i = next.fetch_add(1, std::memory_order_relaxed);
+                if (i >= roots.size()) return;
+                search->solve<true>(roots[i], lane);
+                // tryBranch accounts for the root when merging in row order.
+                --lane.queries;
+            }
+        }
+
+        void help(int i) {
+            std::lock_guard<std::mutex> lock(gates[i]);
+            if (!search) return;
+            try {
+                drain(search->helpers[i]);
+            } catch (...) {
+                errors[i] = std::current_exception();
+            }
+        }
+
+        void close() {
+            std::scoped_lock lock(gates[0], gates[1]);
+            search = nullptr;
+            for (auto& error : errors) {
+                if (error) std::rethrow_exception(error);
+            }
+        }
+    };
+
+    bool belowThreshold(uint32_t child, uint64_t threshold) const {
+        return uint64_t(rowCounts[child]) * __builtin_popcount(child) < threshold;
+    }
+
+public:
+    // Only the parent traverses dancing links. Workers see immutable masks
+    // and candidates, and publish each count and DAG root together.
+    void prepare(uint32_t remaining, ColumnHeader* choose) {
+        if (!helperCount || choose->size < 8) return;
+        const auto threshold = owner.decompositionStopThresholdValue();
+        if (!threshold) return;
+        if (memo.empty()) initialize();
+        auto batch = std::make_shared<Batch>(this);
+        for (Node* r = choose->down; r != choose; r = r->down) {
+            const auto child = remaining & ~maskOf(owner.row_to_cols.at(r->row));
+            if (!memo[child].node && belowThreshold(child, threshold)) {
+                batch->roots.push_back(child);
+            }
+        }
+        if (batch->roots.size() < 4) return;
+        try {
+            for (int i = 0; i < helperCount; ++i) {
+                owner.taskScheduler_->offerHelp([batch, i] { batch->help(i); });
+            }
+            batch->drain(primary);
+        } catch (...) {
+            batch->close();
+            throw;
+        }
+        batch->close();
+    }
+
     // Below the same global threshold, both the area and the answer are
     // available without editing the dancing links or copying the ETT.
     std::optional<SearchResult> tryBranch(uint32_t remaining, int row) {
@@ -1161,16 +1316,28 @@ public:
         if (!threshold) return std::nullopt;
         if (memo.empty()) initialize();
         const uint32_t child = remaining & ~maskOf(owner.row_to_cols.at(row));
-        const uint64_t area = uint64_t(rowCounts[child]) * __builtin_popcount(child);
-        if (area >= threshold) return std::nullopt;
+        if (!belowThreshold(child, threshold)) return std::nullopt;
         const auto& result = solve(child);
         return SearchResult{DNNFResult(result.count), result.node};
     }
 
     ~ResidualSearch() {
+        auto nodes = primary.nodes;
+        auto queries = primary.queries;
+        uint64_t helperStates = 0;
+        for (int i = 0; helpers && i < helperCount; ++i) {
+            nodes += helpers[i].nodes;
+            queries += helpers[i].queries;
+            helperStates += helpers[i].states;
+        }
+        const auto states = primary.states + helperStates;
+        const auto hits = queries >= states ? queries - states : 0;
+        stats.nodesAllocated += nodes;
         if (owner.statisticsEnabled()) {
             owner.hybridStats_.residualStates.fetch_add(
-                queries - hits, std::memory_order_relaxed);
+                states, std::memory_order_relaxed);
+            owner.hybridStats_.residualHelperStates.fetch_add(
+                helperStates, std::memory_order_relaxed);
         }
         if (owner.collectCCExperimentStats) {
             owner.cacheQueries.fetch_add(queries, std::memory_order_relaxed);
@@ -1182,7 +1349,7 @@ public:
         if (stats.collectStats) {
             stats.cacheReads += queries;
             stats.cacheHits += hits;
-            stats.cacheWrites += queries - hits;
+            stats.cacheWrites += states;
         }
     }
 };
@@ -1191,7 +1358,7 @@ HybridDXD::SearchResult HybridDXD::searchComponent(
     Block& block, int depth, const HybridSearchState& state) {
     // Bound the direct table to 2^20 entries and avoid its setup on sparse
     // components. Wider blocks retain the dancing-links residual solver.
-    if (block.cols.size() <= 20 && block.rows.size() >= 4 * block.cols.size()) {
+    if (!config_.incidenceDynOnly && block.cols.size() <= 20 && block.rows.size() >= 4 * block.cols.size()) {
         ResidualSearch residual(*this, block);
         return hybridSearchRuntime(block, depth, state, &residual);
     }
@@ -1234,7 +1401,6 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                 hybridStats_.initialBfsMultiSplits.fetch_add(1, std::memory_order_relaxed);
             }
         }
-        updateDecompositionStopThresholdForSplit(components);
         auto states = makePerBlockProbeStates(components, bfs);
         if (depth == 1 && bfs) {
             recordInitialDynamicSeed(components.size(), states.front().seed);
@@ -1264,10 +1430,6 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         }
         if (depth == 1) {
             recordInitialDecompositionBlockCount(bfs.components.size());
-            if (bfs.components.size() == 1 &&
-                !decompositionStopThresholdReady.load(std::memory_order_acquire)) {
-                initializeSingleBlockStopThreshold(currentArea);
-            }
         }
         if (bfs.components.size() > 1) {
             return searchSplit(bfs.components, &bfs);
@@ -1308,17 +1470,19 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         state.probeContext = std::make_shared<ProbeContext>();
         state.probeContext->initialArea =
             state.seed->selectedBlockInitialArea;
-        state.probeContext->stopRatio =
-            state.seed->thresholdRatio;
     }
-    const long double frameStopArea =
-        static_cast<long double>(decompositionStopThresholdValue());
-    const uint64_t areaAfterCommonCover =
-        static_cast<uint64_t>(block.rows.size()) * block.cols.size();
-    const auto frameDecision = evaluateCostDecision(
-        depth, decisionAreaBeforeCover, areaAfterCommonCover, frameStopArea,
-        *state.seed, commonDeletedRows, commonDeletedCols);
-    recordCostDecision(frameDecision);
+    bool chooseDyn = config_.incidenceDynOnly;
+    if (!chooseDyn) {
+        const long double frameStopArea =
+            static_cast<long double>(decompositionStopThresholdValue());
+        const uint64_t areaAfterCommonCover =
+            static_cast<uint64_t>(block.rows.size()) * block.cols.size();
+        const auto frameDecision = evaluateCostDecision(
+            depth, decisionAreaBeforeCover, areaAfterCommonCover, frameStopArea,
+            *state.seed, commonDeletedRows, commonDeletedCols);
+        recordCostDecision(frameDecision);
+        chooseDyn = frameDecision.chooseDyn;
+    }
 
     DNNFResult totalResult(0);
     shared_ptr<DNNFNode> rootNode = F;
@@ -1338,6 +1502,7 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         const bool branchMaintainRows = true;
         try {
             if (residual) {
+                if (curC == choose->down) residual->prepare(remaining, choose);
                 if (auto result = residual->tryBranch(remaining, curC->row)) {
                     addBranch(curC->row, *result);
                     curC = curC->down;
@@ -1368,13 +1533,15 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                 childState.mode = SearchMode::NoDecomposition;
                 childState.stopAfterQuery = false;
                 childState.skipInitialDecomposition = false;
-            } else if (frameDecision.chooseDyn) {
+            } else if (chooseDyn) {
                 auto branchSeed =
                     std::make_shared<DynamicSeed>(*state.seed);
                 if (statisticsEnabled()) {
                     hybridStats_.dynStrategySelections.fetch_add(
                         1, std::memory_order_relaxed);
                 }
+                const bool collectStats = statisticsEnabled();
+                auto snapshotStart = collectStats ? std::clock() : std::clock_t{0};
                 if (dynamicBranchStarted) {
                     restoreLocalEttForest(dynamicForestBaseline);
                     branchSeed->ettBuilt = true;
@@ -1384,8 +1551,13 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                 } else {
                     branchSeed->ettBuilt = false;
                     buildSeedEtt(branchSeed);
+                    if (collectStats) snapshotStart = std::clock();
                     dynamicForestBaseline =
                         cloneLocalEttForest();
+                }
+                if (collectStats) {
+                    hybridStats_.dynCpuNanoseconds.fetch_add(
+                        cpuNanosecondsSince(snapshotStart), std::memory_order_relaxed);
                 }
                 dynamicBranchStarted = true;
                 updateSeedEtt(branchSeed,
@@ -1473,6 +1645,7 @@ void HybridDXD::startHybridDXD() {
             "Hybrid Decision Log: " + config_.decisionLogPath);
     }
 
+    DynDXDProfile profile(collectCCTime && config_.incidenceDynOnly);
     try {
         const int hardwareThreads = std::max(
             1u, std::thread::hardware_concurrency());
@@ -1531,11 +1704,13 @@ void HybridDXD::startHybridDXD() {
         logger.logLine(
             "Max Blocks: " +
             std::to_string(MAX_B_COUNT.load(std::memory_order_relaxed)));
+        logDynDXDProfile();
         logCCExperimentStats(true);
         if (!skipDNNFSize) {
             logger.logLine(
                 "DNNF Size: " + std::to_string(countDNNFNodes()));
         }
+        if (collectCCExperimentStats) logComparableCCStats();
         if (debug || collectCCExperimentStats) logSummary();
     } catch (const std::runtime_error& e) {
         taskScheduler_.reset();
@@ -1547,7 +1722,7 @@ void HybridDXD::startHybridDXD() {
 
         const std::string message = e.what();
         if (message.find("Time bound") == std::string::npos) {
-            logger.logLine("HybridDXD内部错误: " + message);
+            logger.logLine("HybridDXD internal error: " + message);
             throw;
         }
 
@@ -1556,8 +1731,10 @@ void HybridDXD::startHybridDXD() {
         logger.logLine(
             "Max Blocks: " +
             std::to_string(MAX_B_COUNT.load(std::memory_order_relaxed)));
-        logger.logLine("HybridDXD搜索超时: " + message);
+        logger.logLine("HybridDXD search timeout: " + message);
+        logDynDXDProfile();
         logCCExperimentStats(false);
+        if (collectCCExperimentStats) logComparableCCStats();
         if (debug || collectCCExperimentStats) logSummary();
     }
 }
@@ -1689,6 +1866,28 @@ uint64_t HybridDXD::cpuNanosecondsSince(std::clock_t start) {
         1e9L / static_cast<long double>(CLOCKS_PER_SEC));
 }
 
+void HybridDXD::logComparableCCStats() const {
+    auto count = [&](const char* key, const std::atomic<uint64_t>& value) {
+        logger.logLine(std::string("CC Stats ") + key + ": " + std::to_string(value.load()));
+    };
+    count("conn_queries", hybridStats_.componentQueryCalls);
+    count("ed_sum", hybridStats_.deletedEdgeSum);
+    count("vd_sum", hybridStats_.deletedVertexSum);
+    count("er_sum", hybridStats_.replacementScanSum);
+    if (!config_.incidenceDynOnly) {
+        count("dyn_selections", hybridStats_.dynStrategySelections);
+        count("dyn_vertex_sum", hybridStats_.activeVertexSum);
+        count("dyn_edge_sum", hybridStats_.activeEdgeSum);
+        count("bfs_selections", hybridStats_.bfsStrategySelections);
+        count("bfs_queries", hybridStats_.bfsCalls);
+        count("bfs_vertex_sum", hybridStats_.bfsVertexSum);
+        count("bfs_edge_sum", hybridStats_.bfsEdgeSum);
+    }
+    const double seconds = (static_cast<double>(hybridStats_.bfsCpuNanoseconds.load()) +
+                            static_cast<double>(hybridStats_.dynCpuNanoseconds.load())) / 1e9;
+    logger.logLine("CC Stats cc_computation_cpu_s: " + std::to_string(seconds));
+}
+
 void HybridDXD::logSummary() const {
     const double componentQuerySeconds =
         static_cast<double>(hybridStats_.componentQueryNanoseconds.load(
@@ -1713,18 +1912,15 @@ void HybridDXD::logSummary() const {
     logMetric("Runtime Policy", config_.runtimePolicy ? 1 : 0);
     logMetric("Split Events", hybridStats_.splitEvents.load(std::memory_order_relaxed));
     logMetric("Residual Mask States", hybridStats_.residualStates.load(std::memory_order_relaxed));
+    logMetric("Residual Helper States", hybridStats_.residualHelperStates.load(std::memory_order_relaxed));
     logger.logLine("Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost");
     logger.logLine("Hybrid Seed Policy: per-block-dynamic-seed");
     logMetric(
         "Threshold Ratio",
-        static_cast<double>(config_.thresholdRatio));
+        static_cast<double>(thresholdRatio));
     logMetric(
         "Initial Blocks",
         initialDecompositionBlockCount.load(
-            std::memory_order_relaxed));
-    logMetric(
-        "Minimum Block Area",
-        minimumDecompositionBlockArea.load(
             std::memory_order_relaxed));
     logMetric(
         "Stop Threshold",
@@ -1845,7 +2041,7 @@ void HybridDXD::logSummary() const {
     logger.logLine("Hybrid Strategy: runtime-bipartite-dyn-bfs");
     logMetric(
         "Max BFS Stop Ratio",
-        config_.thresholdRatio);
+        thresholdRatio);
     logMetric(
         "Outer Parallel Launches",
         hybridStats_.outerParallelLaunches.load(std::memory_order_relaxed));

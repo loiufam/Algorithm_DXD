@@ -34,14 +34,12 @@ public:
         uint64_t entries = 0;
         uint64_t nonTreeEntries = 0;
         uint64_t selectedBlockInitialArea = 0;
-        long double thresholdRatio = 0.5L;
         bool ettBuilt = false;
         uint64_t rowOffset = 0;
     };
 
     struct ProbeContext {
         uint64_t initialArea = 0;
-        long double stopRatio = 0.8L;
         bool triggered = false;
     };
 
@@ -129,11 +127,14 @@ public:
         std::atomic<uint64_t> dynIncrementCalls{0};
         std::atomic<uint64_t> dynIncrementNanoseconds{0};
         std::atomic<uint64_t> bfsCalls{0};
+        std::atomic<uint64_t> bfsVertexSum{0};
+        std::atomic<uint64_t> bfsEdgeSum{0};
         std::atomic<uint64_t> bfsNanosecondsNew{0};
         std::atomic<uint64_t> ettBuildCalls{0};
         std::atomic<uint64_t> ettBuildNanosecondsNew{0};
         std::atomic<uint64_t> splitEvents{0};
         std::atomic<uint64_t> residualStates{0};
+        std::atomic<uint64_t> residualHelperStates{0};
         std::atomic<uint64_t> activeVertexSum{0};
         std::atomic<uint64_t> activeEdgeSum{0};
         std::atomic<uint64_t> activeTreeSum{0};
@@ -185,11 +186,14 @@ public:
             dynIncrementCalls.store(0, std::memory_order_relaxed);
             dynIncrementNanoseconds.store(0, std::memory_order_relaxed);
             bfsCalls.store(0, std::memory_order_relaxed);
+            bfsVertexSum.store(0, std::memory_order_relaxed);
+            bfsEdgeSum.store(0, std::memory_order_relaxed);
             bfsNanosecondsNew.store(0, std::memory_order_relaxed);
             ettBuildCalls.store(0, std::memory_order_relaxed);
             ettBuildNanosecondsNew.store(0, std::memory_order_relaxed);
             splitEvents.store(0, std::memory_order_relaxed);
             residualStates.store(0, std::memory_order_relaxed);
+            residualHelperStates.store(0, std::memory_order_relaxed);
             activeVertexSum.store(0, std::memory_order_relaxed);
             activeEdgeSum.store(0, std::memory_order_relaxed);
             activeTreeSum.store(0, std::memory_order_relaxed);
@@ -221,9 +225,9 @@ public:
         int innerParallelThreads = 6;
         long double ettStopRatio = 0.8L;
         bool ettAlwaysOn = false;
+        bool incidenceDynOnly = false;
         bool adaptiveDecomposition = false;
         long double treeOperationProbability = 1.0L;
-        long double thresholdRatio = 0.5L;
         bool runtimePolicy = true;
         bool maxSeedBlock = false;
         std::string decisionLogPath;
@@ -236,6 +240,7 @@ public:
     void setEttStopRatio(long double ratio) {
         config_.ettStopRatio = ratio;
     }
+    void setIncidenceDynOnly() { config_.incidenceDynOnly = true; }
     void setEttAlwaysOn(bool enabled) {
         config_.ettAlwaysOn = enabled;
     }
@@ -244,10 +249,6 @@ public:
     }
     void setTreeOperationProbability(long double probability) {
         config_.treeOperationProbability = probability;
-    }
-    void setThresholdRatio(long double ratio) {
-        config_.thresholdRatio = ratio;
-        setDXDBfsThresholdRatio(ratio);
     }
     void setRuntimePolicy(bool enabled) {
         config_.runtimePolicy = enabled;
@@ -278,16 +279,14 @@ private:
     SearchResult searchOneIndependentBlock(
         Block& block, const HybridSearchState& state, int depth);
 
-    IncidenceBfsResult runIncidenceBfs(Block& block);
+    IncidenceBfsResult runIncidenceBfs(const Block& block);
     std::vector<Block> runDynComponentQuery(Block& block);
     SearchResult searchWithoutHybridDecomposition(Block& block, int depth);
     std::shared_ptr<DynamicSeed> makeDynamicSeed(
         const Block& block, const IncidenceBfsResult& bfs) const;
     std::vector<HybridSearchState> makePerBlockProbeStates(
         const vector<Block>& components,
-        const IncidenceBfsResult* bfs) const;
-    void updateDecompositionStopThresholdForSplit(
-        const vector<Block>& components);
+        const IncidenceBfsResult* bfs);
     void recordInitialDynamicSeed(
         size_t componentCount,
         const std::shared_ptr<DynamicSeed>& seed);
@@ -354,6 +353,7 @@ private:
         logger.logLine(
             "Hybrid " + name + ": " + std::to_string(seconds) + " s");
     }
+    void logComparableCCStats() const;
     void logSummary() const;
 
     HybridStatistics hybridStats_;

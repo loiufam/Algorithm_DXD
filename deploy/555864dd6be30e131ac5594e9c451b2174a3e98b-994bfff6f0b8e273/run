@@ -1,0 +1,230 @@
+#!/usr/bin/python3 -B
+"""One manual stage per invocation. No automatic transitions or retries."""
+import argparse
+import csv
+import hashlib
+import json
+import fcntl
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import sys
+import threading
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OUT = ROOT/'results/dxd025'
+HOST = {'611-2':'611lab2','611-3':'611lab3','611-4':'611lab4'}.get(socket.gethostname())
+ALG = ('hybrid','dxd','ddxd')
+THREADS = (16,8,4,2,1)
+COMMON = 'conn_queries cc_computation_cpu_s'
+DYN = 'ed_sum vd_sum er_sum'
+CC = {'dxd':COMMON+' vertex_sum edge_sum', 'ddxd':COMMON+' '+DYN,
+      'hybrid':COMMON+' '+DYN+' dyn_selections dyn_vertex_sum dyn_edge_sum bfs_selections bfs_queries bfs_vertex_sum bfs_edge_sum'}
+FIELDS = ('stage host solver threads repeat instance input_sha256 binary_sha256 cpus status exit_code '
+          'solutions time_s wall_s peak_rss_kib busy_mhz trial cc_stats_complete').split()+sorted(set(' '.join(CC.values()).split()))
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def write(p, obj):
+    tmp = p.with_suffix('.tmp')
+    tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2))
+    tmp.replace(p)
+
+
+def plan(names, phase, good, repeats):
+    for alg in ALG:
+        for n in ((1,) if phase=='stats' else THREADS):
+            for name in names:
+                if phase!='base' and (alg,n,name) not in good:
+                    continue
+                for rep in range(1,repeats+1):
+                    yield alg,n,name,rep
+
+
+def parse(text,m,alg,stats,expected):
+    secs = re.findall(r'^Time: ([\d.eE+-]+) s',text,re.M)
+    sols = re.findall(r'^(?:(?:Hybrid )?Exact )?Solutions: (\d+)\s*$',text,re.M)
+    t = secs[0] if len(secs)==1 else ''
+    sol = sols[0] if len(sols)==1 else ''
+    pins = sorted((int(i),int(c)) for i,c in re.findall(r'Pinned (\d+) (\d+)',text))
+    status = m['status']
+    extra = {}
+    if stats:
+        values = dict(re.findall(r'^CC Stats ([a-z_]+): ([\d.eE+-]+)$',text,re.M))
+        extra = {k:values.get(k,'') for k in CC[alg].split()}
+        complete = re.search(r'^CC Stats Complete: ([01])$',text,re.M)
+        extra['cc_stats_complete'] = complete[1] if complete else ''
+    if status=='timeout' or re.search(r'搜索超时|求解超时|time bound broken|time out|\btimeout\b',text,re.I):
+        status='timeout'
+    elif status=='mem_out' or m['exit_code']==3 or re.search(r'memory_limit|bad_alloc|Cannot allocate memory|内存超限',text):
+        status='memout'
+    elif status!='success' or m['exit_code'] or not sol or not t or not 0<=float(t)<1500:
+        status='timeout' if t and float(t)>=1500 else 'error'
+    elif (pins or alg!='dxd') and pins!=list(enumerate(m['cpus'])):
+        status='pin_error'
+    elif expected is not None and sol!=expected:
+        status='mismatch'
+    elif stats and (extra['cc_stats_complete']!='1' or not all(extra.values())):
+        status='missing_stats'
+    return dict(status=status,time_s=t,solutions=sol,**extra)
+
+
+def frozen(release,marker=None):
+    folder = OUT/'base'
+    table = folder/'runs.csv'
+    require((marker or read(folder/'frozen.json'))==dict(csv=sha(table),release=sha(HERE/'release.json')), '基准未冻结或摘要不符')
+    with table.open(newline='') as f:
+        rows = list(csv.DictReader(f))
+    keys = list(plan(release['inputs'],'base',{},1))
+    require(len(keys)==len(rows)==10740,'基准不完整')
+    good = {}
+    counts = {}
+    for r,(a,n,x,i) in zip(rows,keys):
+        require((r['solver'],r['threads'],r['instance'],r['repeat'])==(a,str(n),x,str(i))
+                and r['host']=='611lab2' and r['stage']=='base' and r['binary_sha256']==release['binary']
+                and r['input_sha256']==release['inputs'][x]['sha256'],'冻结键不符')
+        if r['status']=='success' and r['exit_code']=='0' and 0<=float(r['time_s'])<1500:
+            counts.setdefault(x,set()).add(r['solutions'])
+            good[a,n,x]=r['solutions']
+    require(all(len(v)==1 for v in counts.values()),'解数冲突，需核查')
+    return good
+
+
+def parallel(folder):
+    with (folder/'runs.csv').open(newline='') as f:
+        rows = list(csv.DictReader(f))
+    def key(r):
+        return tuple(r[k] for k in ('host','solver','instance','input_sha256','binary_sha256','repeat'))
+    def valid(r):
+        return r['status']=='success' and 0<float(r['time_s'])<1500
+    one = {key(r):r for r in rows if r['threads']=='1' and valid(r)}
+    with (folder/'parallel.csv').open('x',newline='') as f:
+        w = csv.DictWriter(f,FIELDS+['t1_s','speedup'])
+        w.writeheader()
+        for r in rows:
+            b = one.get(key(r))
+            if b and valid(r) and b['solutions']==r['solutions']:
+                r.update(t1_s=b['time_s'],speedup=float(b['time_s'])/float(r['time_s']))
+            w.writerow(r)
+
+
+def execute(phase,repeats,release,good):
+    folder = OUT/phase
+    folder.mkdir(parents=True,exist_ok=False)
+    tasks = list(enumerate(plan(release['inputs'],phase,good,repeats),1))
+    counts,active,lock = Counter(),{},threading.Lock()
+    binary = HERE/'bin/main'
+    stats = phase=='stats'
+    def progress(state):
+        bad = sum(v for k,v in counts.items() if k not in ('success','timeout','memout'))
+        write(folder/'progress.json',dict(state=state,pid=os.getpid(),total=len(tasks),
+              task=' · '.join(active.values()),records=sum(counts.values()),statuses=counts,
+              errors=[f'待核查 {bad} 条'] if bad else [],binary_sha256=release['binary']))
+    def trial(item):
+        i,(a,n,x,rep) = item
+        spec = release['inputs'][x]
+        path = ROOT/spec['path']
+        out = folder/f'{i:07d}'
+        with lock:
+            active[i]=f'{a} {n}T {x} R{rep}'
+            progress('RUN')
+        cmd = [sys.executable,'-B',str(HERE/('stats_slot.py' if stats else 'slot.py')),HOST,str(n),str(out),str(binary),
+               '-a',a,'-i',str(path),'-t',str(n),'--threshold-ratio','0.025','--time-limit','1500',
+               '--skip-dnnf-size','--memory-limit-mib','32768']
+        if a=='hybrid':
+            cmd.extend(['--hybrid-engine','runtime'])
+        if stats:
+            cmd.append('--enable-cc-stats')
+        log = out.with_suffix('.log')
+        while True:
+            require(sha(path)==spec['sha256'] and sha(binary)==release['binary'],'输入或二进制变化')
+            with log.open('w') as f:
+                rc = subprocess.call(cmd,stdout=f,stderr=subprocess.STDOUT,cwd=folder)
+            if rc!=75 or out.exists():
+                break
+            time.sleep(10)
+        m = read(out/'metrics.json')
+        require(m['policy_ready_end'] and m['host']==HOST and len(set(m['cpus']))==n,'环境变化')
+        row = dict(stage=phase,host=HOST,solver=a,threads=n,repeat=rep,instance=x,
+                   input_sha256=spec['sha256'],binary_sha256=release['binary'],trial=i,
+                   cpus=','.join(map(str,m['cpus'])),wall_s=m['elapsed_s'],
+                   **{k:m[k] for k in ('exit_code','peak_rss_kib','busy_mhz')},
+                   **parse(log.read_text(errors='replace'),m,a,stats,good.get((a,n,x))))
+        with lock:
+            writer.writerow(row)
+            ftable.flush()
+            counts[row['status']]+=1
+            print(active.pop(i),row['status'],row['time_s'],file=journal,flush=True)
+            progress('RUN')
+    progress('RUN')
+    try:
+        with (folder/'runs.csv').open('x',newline='') as ftable,(folder/'journal.log').open('x') as journal:
+            writer = csv.DictWriter(ftable,FIELDS)
+            writer.writeheader()
+            if stats:
+                with ThreadPoolExecutor(3) as pool:
+                    list(pool.map(trial,tasks))
+            else:
+                for item in tasks:
+                    trial(item)
+        if phase=='base':
+            marker = dict(csv=sha(folder/'runs.csv'),release=sha(HERE/'release.json'))
+            frozen(release,marker)
+            write(folder/'frozen.json',marker)
+        if phase=='repeat':
+            parallel(folder)
+        progress('DONE')
+    except BaseException:
+        progress('VERIFY')
+        raise
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('stage',choices=['base','stats','repeat'])
+    p.add_argument('--repeats',type=int)
+    p.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
+    a = p.parse_args()
+    require((a.stage=='repeat' and a.repeats and a.repeats>0) or
+            (a.stage!='repeat' and a.repeats is None),'仅 repeat 需要正整数 --repeats')
+    require(HOST in (('611lab2','611lab3','611lab4') if a.stage=='stats' else ('611lab2',)),'机器角色不符')
+    require(not (OUT/a.stage).exists(),'已有记录，拒绝重复启动')
+    release = read(HERE/'release.json')
+    require(sha(HERE/'bin/main')==release['binary'] and sha(HERE/'run')==release['runner'],'版本不符')
+    sys.path.insert(0,str(HERE))
+    from profile import inspect
+    inspect(HOST)
+    require(read(HERE/'calibration.json')['boot']==Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'机器重启后需重新校准')
+    if not a.worker:
+        with (HERE/'stage.lock').open('a') as guard:
+            fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    good = {} if a.stage=='base' else frozen(release)
+    if not a.worker:
+        subprocess.run(['systemd-run','--user','--collect','--service-type=exec','--same-dir',
+                        '--unit=dxd025-'+a.stage,sys.executable,'-B',str(ROOT/'deploy/dxd025/run'),'--worker',*sys.argv[1:]],check=True)
+    else:
+        with (HERE/'stage.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            execute(a.stage,a.repeats or 1,release,good)
+
+
+if __name__=='__main__':
+    main()

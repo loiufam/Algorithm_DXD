@@ -344,7 +344,7 @@ Result DanceZDD::countSolutions(int node, unordered_map<int, Result >& memo) {
 
 void DanceZDD::startDLX(){
 
-    logger.logLine("DLX开始搜索...");
+    logger.logLine("Starting DLX search...");
 
     try{
         vector<label_t> solution;
@@ -366,7 +366,7 @@ void DanceZDD::startDLX(){
         return;
     } catch (std::runtime_error& e) {
         timeout = true;
-        logger.logLine("DLX搜索超时: " + std::string(e.what()));
+        logger.logLine("DLX search timeout: " + std::string(e.what()));
         return;
     }
 }
@@ -374,7 +374,7 @@ void DanceZDD::startDLX(){
 
 void DanceZDD::startDXZ(){
 
-    logger.logLine("DXZ开始搜索...");
+    logger.logLine("Starting DXZ search...");
 
     try{
         timer.reset();
@@ -398,7 +398,7 @@ void DanceZDD::startDXZ(){
         return;
     } catch (std::runtime_error &e) {
         timeout = true;
-        logger.logLine("DXZ搜索超时: " + std::string(e.what()));
+        logger.logLine("DXZ search timeout: " + std::string(e.what()));
         return;
     }
 

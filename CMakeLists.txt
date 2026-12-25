@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.16)
 
 project(AlgorithmDXD VERSION 1.0)
 
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build configuration" FORCE)
+endif()
+
 
 # 设置 C++ 标准版本
 set(CMAKE_CXX_STANDARD 17)
@@ -131,6 +135,13 @@ add_executable(
     test/improved_bfs.cpp
 )
 enable_testing()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Threads REQUIRED)
+    add_executable(test_hybrid_node_pool test/test_hybrid_node_pool.cpp)
+    target_link_libraries(test_hybrid_node_pool PRIVATE Threads::Threads)
+    add_test(NAME hybrid_node_pool COMMAND test_hybrid_node_pool)
+endif()
+
 add_test(
     NAME improved_bfs_unit
     COMMAND test_improved_bfs
@@ -138,6 +149,11 @@ add_test(
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
+    add_test(
+        NAME hybrid_residual_parallel
+        COMMAND ${Python3_EXECUTABLE}
+                ${PROJECT_SOURCE_DIR}/test/test_hybrid_residual.py $<TARGET_FILE:main>
+    )
     add_test(
         NAME hybrid_runtime_small
         COMMAND ${Python3_EXECUTABLE}

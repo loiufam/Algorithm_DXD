@@ -410,13 +410,13 @@ void LegacyHybridDXD::startHybridDXD() {
 
         const std::string message = e.what();
         if (message.find("Time bound") == std::string::npos) {
-            logger.logLine("HybridDXD内部错误: " + message);
+            logger.logLine("HybridDXD internal error: " + message);
             throw;
         }
 
         timeout = true;
         logger.logLine("Time: " + std::to_string(timer.getElapsedTime()) + " s");
-        logger.logLine("HybridDXD搜索超时: " + message);
+        logger.logLine("HybridDXD search timeout: " + message);
         logCCExperimentStats(false);
         if (debug || collectCCExperimentStats) logSummary();
     }

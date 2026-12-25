@@ -1,3 +1,4 @@
+#include "../include/DynDXDProfile.h"
 #include "../include/SplayTree.h"
 #include <iostream>
 #include <queue>
@@ -570,6 +571,7 @@ std::pair<Node*, Node*> EulerTourTree::deleteEdge(int u, int v) {
 // 寻找替代边
 Edge EulerTourTree::findReplacementEdge(Node* rootU, Node* rootV,
                                         ReplacementSearchMetrics* metrics) {
+    DynDXDProfile::Scope profile(DynPhase::Replacement);
 
     if (metrics) {
         metrics->searched = true;

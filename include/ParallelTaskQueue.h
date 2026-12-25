@@ -51,6 +51,11 @@ public:
     ParallelTaskQueue& operator=(const ParallelTaskQueue&) = delete;
 
     void enqueue(Task task) {
+        while (!tryEnqueue(task)) std::this_thread::yield();
+    }
+
+    // Optional work must never block a worker on a full queue.
+    bool tryEnqueue(Task& task) {
         size_t position = tail_.load(std::memory_order_relaxed);
         for (;;) {
             Cell& cell = buffer_[position & mask_];
@@ -68,11 +73,10 @@ public:
                     cell.sequence.store(
                         position + 1, std::memory_order_release);
                     workCondition_.notify_one();
-                    return;
+                    return true;
                 }
             } else if (difference < 0) {
-                std::this_thread::yield();
-                position = tail_.load(std::memory_order_relaxed);
+                return false;
             } else {
                 position = tail_.load(std::memory_order_relaxed);
             }

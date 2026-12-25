@@ -1,3 +1,4 @@
+#include "../include/DynDXDProfile.h"
 #include "../include/DXD.h"
 #include "../include/ParallelTaskQueue.h"
 
@@ -12,26 +13,6 @@ namespace {
 
 size_t blockArea(const Block& block) {
     return block.rows.size() * block.cols.size();
-}
-
-size_t selectMinimumAreaBlock(const vector<Block>& blocks) {
-    size_t best = 0;
-    for (size_t i = 1; i < blocks.size(); ++i) {
-        const size_t area = blockArea(blocks[i]);
-        const size_t bestArea = blockArea(blocks[best]);
-        const bool tieBreak =
-            area == bestArea &&
-            (blocks[i].rows.size() < blocks[best].rows.size() ||
-             (blocks[i].rows.size() == blocks[best].rows.size() &&
-              (blocks[i].cols.size() < blocks[best].cols.size() ||
-               (blocks[i].cols.size() == blocks[best].cols.size() &&
-                !blocks[i].rows.empty() && !blocks[best].rows.empty() &&
-                *blocks[i].rows.begin() < *blocks[best].rows.begin()))));
-        if (area < bestArea || tieBreak) {
-            best = i;
-        }
-    }
-    return best;
 }
 
 size_t selectInitialProbeBlock(const vector<Block>& blocks,
@@ -660,11 +641,11 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::parallelSearchUseOmp(
         if (manageTrees) {
             for (int i = 0; i < n; ++i) {
                 if (treeForBlock[i] >= 0) {
+                    // Preserve the parent forest for rollback across sibling branches.
                     extracted[i] =
-                        std::move(comps[treeForBlock[i]]);
+                        comps[treeForBlock[i]]->clone();
                 }
             }
-            comps.clear();
         }
     }
 
@@ -793,20 +774,6 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::parallelSearchUseOmp(
             taskStats.push_back(stats);
         }
         activeSearchState = previousState;
-    }
-
-    if (manageTrees) {
-        if (!has_failure.load(std::memory_order_acquire) &&
-            !has_timeout.load(std::memory_order_acquire)) {
-            // Task-local graphs cannot be joined into the caller's graph.
-            // Reconstruct the parent forest from its restored active block.
-            Block activeBlock;
-            for (const Block& block : blocks) {
-                activeBlock.rows.insert(block.rows.begin(), block.rows.end());
-                activeBlock.cols.insert(block.cols.begin(), block.cols.end());
-            }
-            rebuildGlobalDynamicCCForActiveBlock(activeBlock);
-        }
     }
 
     if (debug && !taskStats.empty()) {
@@ -982,7 +949,7 @@ std::pair<DNNFResult, shared_ptr<DNNFNode>> DanceDNNF::DXD(Block& block, int dep
 }
 
 template<class NodeRef>
-std::pair<DNNFResult, NodeRef> DanceDNNF::search(Block& block, int depth) {
+std::pair<DNNFResult, NodeRef> DanceDNNF::search(Block& block, int depth, bool stopped) {
     constexpr bool compactZDD = std::is_same_v<NodeRef, int>;
     if (memoryLimitReached.load(std::memory_order_relaxed)) throw std::bad_alloc();
     if(timer.timeBoundBroken()) {
@@ -1034,21 +1001,28 @@ std::pair<DNNFResult, NodeRef> DanceDNNF::search(Block& block, int depth) {
     }
 
     if constexpr (!compactZDD) {
-        if (auto split = tryDecompose(block, depth)) {
-            setCachedResult(state, split->first, split->second);
-            return std::move(*split);
+        // Stop only this subtree. Siblings reuse the same mutable block.
+        if (!stopped && isBelowDecompositionStopThreshold(blockArea(block))) {
+            stopped = true;
+            dxdThresholdStops.fetch_add(1, std::memory_order_relaxed);
+        }
+        if (!stopped) {
+            if (auto split = tryDecompose(block, depth)) {
+                setCachedResult(state, split->first, split->second);
+                return std::move(*split);
+            }
         }
     }
 
     DNNFResult totalResult(0);
     // DXZ uses the dancing links directly and never queries active row sets.
-    const bool maintainRows = !isDXZMode() &&
+    const bool maintainRows = !stopped && !isDXZMode() &&
         currentDecompositionPolicy().phase != CCProbePhase::Disabled;
 
     set<int> deleted_rows;
     timedCoverInBlock(choose->col, block, deleted_rows, maintainRows);
 
-    const bool dynamicUpdated = shouldMaintainDynamicEtt();
+    const bool dynamicUpdated = !stopped && shouldMaintainDynamicEtt();
 
     if (dynamicUpdated) DecUpdateCC(deleted_rows);
     if (isCCETTCallBudgetExhausted()) stopCCForETTCallBudget();
@@ -1083,11 +1057,11 @@ std::pair<DNNFResult, NodeRef> DanceDNNF::search(Block& block, int depth) {
                 curR = curR->right;
             }
 
-            rowEttUpdated = shouldMaintainDynamicEtt();
+            rowEttUpdated = !stopped && shouldMaintainDynamicEtt();
             if (rowEttUpdated) DecUpdateCC(deleted_rows_);
             rowCovered = true;
 
-            auto [result, sub_node] = search<NodeRef>(block, depth + 1);
+            auto [result, sub_node] = search<NodeRef>(block, depth + 1, stopped);
 
             if (!result.isZero()) {
                 if constexpr (compactZDD) {
@@ -1130,15 +1104,7 @@ DanceDNNF::tryDecompose(Block& block, int depth) {
     const bool initialProbe = depth == 1 && isDynDXD();
 
     if (isDXDMode()) {
-        if (!block.decompositionStopped) {
-            if (dxdBfsPolicy == DXDBfsPolicy::Threshold &&
-                isBelowDecompositionStopThreshold(blockArea(block))) {
-                block.decompositionStopped = true;
-                dxdThresholdStops.fetch_add(1, std::memory_order_relaxed);
-            } else {
-                shouldProbe = true;
-            }
-        }
+        shouldProbe = true;
     } else if (isDynDXD()) {
         auto& policy = currentDecompositionPolicy();
         if (initialProbe) {
@@ -1191,7 +1157,19 @@ DanceDNNF::tryDecompose(Block& block, int depth) {
         BFSScanMetrics bfsMetrics;
         if (useDynamicEtt) {
             // DynDXD ETT 查询
+            DynDXDProfile::Scope profile(DynPhase::EttQuery);
             curBlock = getComponentsByETT(block.cols);
+            // A stale forest after rollback can suggest overlapping components.
+            // Only multiply counts for a partition of the entire active matrix.
+            if (curBlock.size() > 1) {
+                auto rows = block.rows;
+                auto cols = block.cols;
+                for (const auto& part : curBlock) {
+                    for (int r : part.rows) if (!rows.erase(r)) return std::nullopt;
+                    for (int c : part.cols) if (!cols.erase(c)) return std::nullopt;
+                }
+                if (!rows.empty() || !cols.empty()) return std::nullopt;
+            }
         } else {
             // DXD BFS 搜索
             CCBfsWallTimeScope bfsWallTimer(*this, isDXDMode() &&
@@ -1204,6 +1182,7 @@ DanceDNNF::tryDecompose(Block& block, int depth) {
                 curBlock = std::move(incidence.components);
                 bfsMetrics = incidence.metrics;
             } else {
+                DynDXDProfile::Scope profile(DynPhase::Bfs);
                 curBlock = getComponentsByBFS(block.cols, nullptr);
             }
             if (isDXDMode() &&
@@ -1229,18 +1208,7 @@ DanceDNNF::tryDecompose(Block& block, int depth) {
         }
 
         updateMaxBlockCount(curBlock.size());
-        if (isDXDMode() && dxdBfsPolicy == DXDBfsPolicy::Threshold) {
-            if (initialDecompositionBlockCount.load(std::memory_order_relaxed) == 0) {
-                recordInitialDecompositionBlockCount(curBlock.size());
-            }
-            if (curBlock.size() > 1) {
-                const size_t minimum = selectMinimumAreaBlock(curBlock);
-                initializeDecompositionStopThresholdFromSplit(
-                    static_cast<uint64_t>(blockArea(curBlock[minimum])), dxdBfsThresholdRatio);
-            } else if (!decompositionStopThresholdReady.load(std::memory_order_acquire)) {
-                initializeSingleBlockStopThreshold(static_cast<uint64_t>(blockArea(InitBlock)));
-            }
-        }
+        if (depth == 1) recordInitialDecompositionBlockCount(curBlock.size());
 
         if (!initialProbe && isDynDXD()) {
             updateDecompositionPolicy(currentDecompositionPolicy(), curBlock.size());
@@ -1388,6 +1356,10 @@ void DanceDNNF::logCCExperimentStats(bool complete, bool quick) {
         std::to_string(searchState.mutation.uncoverCalls));
     if (isDXZMode()) return;
     if (isDXDMode()) {
+        logger.logLine("CC Stats conn_queries: " + std::to_string(dxdBfsCalls.load()));
+        logger.logLine("CC Stats vertex_sum: " + std::to_string(stats.bfsVertexSum));
+        logger.logLine("CC Stats edge_sum: " + std::to_string(stats.bfsEdgeSum));
+        logger.logLine("CC Stats cc_computation_cpu_s: " + std::to_string(ticksToSeconds(ccBfsCpuTicks)));
         logger.logLine("CC Stats DXD Vertex Sum: " + std::to_string(stats.bfsVertexSum));
         logger.logLine("CC Stats DXD Edge Sum: " + std::to_string(stats.bfsEdgeSum));
         logger.logLine("CC Stats DXD BFS CPU: " + std::to_string(ticksToSeconds(ccBfsCpuTicks)));
@@ -1461,7 +1433,7 @@ void DanceDNNF::startDXD() {
         throw std::logic_error( "startDXD requires AlgorithmMode::DXZ or AlgorithmMode::DXD");
     }
 
-    if(!controlOUTPUT)  logger.logLine("开始DXD搜索...");
+    if(!controlOUTPUT)  logger.logLine("Starting DXD search...");
 
     MAX_B_COUNT.store(1, std::memory_order_relaxed);
     createdDNNFNodes.store(0, std::memory_order_relaxed);
@@ -1523,6 +1495,9 @@ void DanceDNNF::startDXD() {
 
         if (solutionCount.size() > 12) {
             logger.logLine("Solutions (scientific): " + ResSols.toScientificString(3));
+            if (collectCCExperimentStats) {
+                logger.logLine("Exact Solutions: " + solutionCount);
+            }
         } else {
             logger.logLine("Solutions: " + solutionCount);
         }
@@ -1535,11 +1510,8 @@ void DanceDNNF::startDXD() {
             logger.logLine("DXD BFS Calls: " + std::to_string(dxdBfsCalls.load(std::memory_order_relaxed)));
             logger.logLine("DXD Multi Splits: " + std::to_string(dxdMultiSplits.load(std::memory_order_relaxed)));
             logger.logLine("DXD Threshold Stops: " + std::to_string(dxdThresholdStops.load(std::memory_order_relaxed)));
-            if (dxdBfsPolicy == DXDBfsPolicy::Threshold) {
-                logger.logLine( "DXD Initial Blocks: " + std::to_string(initialDecompositionBlockCount.load( std::memory_order_relaxed)));
-                logger.logLine("DXD Minimum Block Area: " + std::to_string(minimumDecompositionBlockArea.load(std::memory_order_relaxed)));
-                logger.logLine("DXD Stop Threshold: " + std::to_string(decompositionStopThresholdValue()));
-            }
+            logger.logLine("DXD Initial Blocks: " + std::to_string(initialDecompositionBlockCount.load()));
+            logger.logLine("DXD Stop Threshold: " + std::to_string(decompositionStopThresholdValue()));
         }
 
         if (isDXZMode()) {
@@ -1567,7 +1539,7 @@ void DanceDNNF::startDXD() {
         taskScheduler_.reset();
         const std::string message = e.what();
         if (message.find("Time bound") == std::string::npos) {
-            logger.logLine("DXD内部错误: " + message);
+            logger.logLine("DXD internal error: " + message);
             throw;
         }
         timeout = true;
@@ -1577,16 +1549,36 @@ void DanceDNNF::startDXD() {
                 isDXZMode() ? "dxz" : "dxd", mainSearchState);
         }
         if (isDXZMode()) {
-            logger.logLine("DXZ搜索超时: " + message);
+            logger.logLine("DXZ search timeout: " + message);
         } else {
             if (collectCCTime || collectCCExperimentStats) {
                 logger.logLine("DXD BFS CC Time: " + std::to_string(ticksToSeconds(ccBfsCpuTicks)) + " s");
             }
-            logger.logLine("DXD搜索超时: " + message);
+            logger.logLine("DXD search timeout: " + message);
         }
         return;
     }
 
+}
+
+void DanceDNNF::logDynDXDProfile() const {
+    const auto* profile = DynDXDProfile::active;
+    if (!profile) return;
+    const double cpuSeconds = ticksToSeconds(std::clock() - profile->cpuStart);
+    logger.logLine("DynDXD Profile CPU: " + std::to_string(cpuSeconds) + " s");
+    logger.logLine("DynDXD Profile phase,calls,inclusive_cpu_s,pct_search_cpu");
+    constexpr const char* names[] = {
+        "build", "delete", "restore", "neighbors", "replacement", "ett_query", "bfs"
+    };
+    static_assert(std::size(names) == static_cast<size_t>(DynPhase::Count));
+    for (size_t i = 0; i < std::size(names); ++i) {
+        const auto& sample = profile->samples[i];
+        const double seconds = ticksToSeconds(sample.ticks);
+        const double pct = cpuSeconds > 0 ? 100 * seconds / cpuSeconds : 0;
+        logger.logLine(std::string("DynDXD Profile ") + names[i] + "," +
+                       std::to_string(sample.calls) + "," + std::to_string(seconds) +
+                       "," + std::to_string(pct));
+    }
 }
 
 // DynDXD
@@ -1608,11 +1600,13 @@ void DanceDNNF::startMultiThreadDXD() {
     if (collectCCExperimentStats) ccExperimentStats.reset();
     resetCCCacheStatistics();
     resetDecompositionStopThreshold();
+    dxdThresholdStops.store(0, std::memory_order_relaxed);
     resetAdaptiveDecompositionState();
 
     activeSearchState = nullptr;
     mainSearchState.reset(debug);
 
+    DynDXDProfile profile(collectCCTime);
     try {
 
         timer.reset();
@@ -1637,9 +1631,10 @@ void DanceDNNF::startMultiThreadDXD() {
         if (debug) {
             logSearchStateStats("dyndxd", mainSearchState);
         }
-        if (collectCCTime) {
-            logger.logLine("Dyn CC Decrement CPU: " +
-                           std::to_string(ticksToSeconds(ccDecrementCpuTicks)) + " s");
+        logDynDXDProfile();
+        if (debug || collectCCExperimentStats || collectCCTime) {
+            logger.logLine("DynDXD Stop Threshold: " + std::to_string(decompositionStopThresholdValue()));
+            logger.logLine("DynDXD Threshold Stops: " + std::to_string(dxdThresholdStops.load()));
         }
         logCCExperimentStats(true);
         timeout = false;
@@ -1675,18 +1670,16 @@ void DanceDNNF::startMultiThreadDXD() {
         const std::string message = e.what();
         if (message.find("Time bound") == std::string::npos) {
             timer.markStopTime();
-            logger.logLine("DynDXD内部错误: " + message);
+            logger.logLine("DynDXD internal error: " + message);
             throw;
         }
         timeout = true;
         timer.markStopTime();
         const double elapsed = timer.getElapsedTime();
         logger.logLine("Time: " + std::to_string(elapsed) + " s");
-        if (collectCCTime) {
-            logger.logLine("Dyn CC Decrement CPU: " + std::to_string(ticksToSeconds(ccDecrementCpuTicks)) + " s");
-        }
+        logDynDXDProfile();
         logCCExperimentStats(false);
-        logger.logLine("DynDXD搜索超时: " + message);
+        logger.logLine("DynDXD search timeout: " + message);
         return;
     }
 }
@@ -1877,8 +1870,8 @@ void DanceDNNF::start_MDLX(DecomMode mode) {
 
     // logger.logLine("开始多线程DLX搜索...");
 
-    const string modeStr = (mode == DecomMode::Dynamic) ? "ETT多线程DLX" : "BFS多线程DLX";
-    logger.logLine("开始" + modeStr + "搜索...");
+    const string modeStr = (mode == DecomMode::Dynamic) ? "ETT-based multithreaded DLX" : "BFS-based multithreaded DLX";
+    logger.logLine("Starting " + modeStr + " search...");
  
     p_count = 0;
     MAX_B_COUNT.store(1, std::memory_order_relaxed);
@@ -1910,7 +1903,7 @@ void DanceDNNF::start_MDLX(DecomMode mode) {
         return;
     } catch (std::runtime_error &e) {
         timeout = true;
-        logger.logLine("MDLX搜索超时: " + std::string(e.what()));
+        logger.logLine("MDLX search timeout: " + std::string(e.what()));
         return;
     } 
 }

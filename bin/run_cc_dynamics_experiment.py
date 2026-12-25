@@ -137,7 +137,9 @@ def run_case(
                 "hybrid_ett_releases": hybrid_metrics.get("ett_releases", ""),
             }
         )
-    if exit_code is None or "搜索超时" in output or "Time bound" in output:
+    if exit_code is None or any(
+        marker in output for marker in ("搜索超时", "Time bound", "search timeout")
+    ):
         status = "timeout"
     elif exit_code != 0:
         status = "error"

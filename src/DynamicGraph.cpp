@@ -217,17 +217,17 @@ public:
         }
         
         void print() const {
-            std::cout << "分量 " << id << ": " 
-                      << rows.size() << " 行, " 
-                      << columns.size() << " 列" << std::endl;
-            std::cout << "  行: ";
+            std::cout << "Component " << id << ": "
+                      << rows.size() << " rows, "
+                      << columns.size() << " columns" << std::endl;
+            std::cout << "  Rows: ";
             for (size_t i = 0; i < std::min(size_t(10), rows.size()); ++i) {
                 std::cout << rows[i] << " ";
             }
             if (rows.size() > 10) std::cout << "...";
             std::cout << std::endl;
             
-            std::cout << "  列: ";
+            std::cout << "  Columns: ";
             for (size_t i = 0; i < std::min(size_t(10), columns.size()); ++i) {
                 std::cout << columns[i] << " ";
             }
@@ -247,7 +247,7 @@ public:
     
     // **初始化：添加所有初始元素**
     void initialize(const DancingMatrix& matrix) {
-        std::cerr << "开始初始化图..." << std::endl;
+        std::cerr << "Initializing graph..." << std::endl;
         
         const ColumnHeader* root = matrix.getColumnHeader(0);
         Node* curCol = root->right;
@@ -583,8 +583,8 @@ public:
     void printComponents() {
         auto components = computeComponents();
         
-        std::cout << "\n========== 连通分量详情 ==========" << std::endl;
-        std::cout << "总共 " << components.size() << " 个连通分量" << std::endl;
+        std::cout << "\n========== Connected component details ==========" << std::endl;
+        std::cout << "Total: " << components.size() << " connected components" << std::endl;
         std::cout << "===================================\n" << std::endl;
         
         for (size_t i = 0; i < components.size(); ++i) {
@@ -608,12 +608,12 @@ public:
             }
         }
         
-        std::cerr << "\n=== 图统计信息 ===" << std::endl;
-        std::cerr << "总行数: " << N << std::endl;
-        std::cerr << "激活行数: " << activeRows << std::endl;
-        std::cerr << "激活元素: " << totalActive << std::endl;
-        std::cerr << "移除元素: " << totalRemoved << std::endl;
-        std::cerr << "需要重建: " << (needsRebuild ? "是" : "否") << std::endl;
+        std::cerr << "\n=== Graph statistics ===" << std::endl;
+        std::cerr << "Total rows: " << N << std::endl;
+        std::cerr << "Active rows: " << activeRows << std::endl;
+        std::cerr << "Active elements: " << totalActive << std::endl;
+        std::cerr << "Removed elements: " << totalRemoved << std::endl;
+        std::cerr << "Rebuild needed: " << (needsRebuild ? "yes" : "no") << std::endl;
         std::cerr << "===================" << std::endl;
     }
     

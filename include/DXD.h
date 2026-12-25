@@ -9,13 +9,14 @@
 #include <atomic>
 #include <chrono>
 #include <ctime>
+#include <cmath>
 
 const int TIME_LIMIT_SECONDS = 1500; 
 using namespace std;
 
 enum class NodeType { OR, Decision, Decomposed, Variable, Terminal };
 enum class DecomMode { Dynamic, Static };
-enum class DXDBfsPolicy { Always, Threshold };
+inline constexpr long double DefaultThresholdRatio = 0.0015L;
 
 class HybridDXD;
 
@@ -85,7 +86,7 @@ class DanceDNNF : protected DancingMatrix {
  
             timer.setTimeBound(TIME_LIMIT_SECONDS);
 
-            std::cout<< "初始化DanceDNNF完成." << endl;
+            std::cout<< "DanceDNNF initialized." << endl;
         }
 
         DanceDNNF(const string& file_path, Logger& l,
@@ -100,7 +101,7 @@ class DanceDNNF : protected DancingMatrix {
 
             omp_set_num_threads(pool_size);
             omp_set_max_active_levels(1);
-            std::cout << "设置并行线程数为: " << pool_size << std::endl;
+            std::cout << "Parallel threads: " << pool_size << std::endl;
 
             if (pool_size > 1) isParallelSearch = true;
             timer.setTimeBound(TIME_LIMIT_SECONDS);
@@ -134,14 +135,10 @@ class DanceDNNF : protected DancingMatrix {
         // finds an entry in either the local or shared cache counts as a hit.
         std::atomic<uint64_t> cacheQueries{0};
         std::atomic<uint64_t> cacheHits{0};
-        // Global decomposition stop area shared by all recursive search tasks.
-        // A singleton starts at 0.25 * A0; the first split replaces it with
-        // A_min * threshold_ratio.
-        std::atomic<uint64_t> decompositionStopThreshold{0};
+        // Set before launching workers and immutable throughout a search.
+        uint64_t decompositionStopThreshold = 0;
+        long double thresholdRatio = DefaultThresholdRatio;
         std::atomic<uint64_t> initialDecompositionBlockCount{0};
-        std::atomic<uint64_t> minimumDecompositionBlockArea{0};
-        std::atomic<bool> decompositionStopThresholdReady{false};
-        std::atomic<bool> decompositionStopThresholdFromSplit{false};
 
         // Decision-ZDNNF
         shared_ptr<DNNFNode> buildDecisionNode(int r, shared_ptr<DNNFNode> lo, shared_ptr<DNNFNode> hi);
@@ -165,8 +162,7 @@ class DanceDNNF : protected DancingMatrix {
         // Initial-split target selection: choose the smallest component when
         // the full instance area exceeds this value, otherwise the largest.
         size_t bfs_area_threshold = 100000;
-        DXDBfsPolicy dxdBfsPolicy = DXDBfsPolicy::Always;
-        long double dxdBfsThresholdRatio = 0.5L;
+
         size_t ccEttMaxCalls = 0;
         std::atomic<size_t> ccEttCallsUsed{0};
         size_t ccBfsMaxCalls = 10;
@@ -326,6 +322,7 @@ class DanceDNNF : protected DancingMatrix {
             ccExperimentStats.reset();
         }
 
+        void logDynDXDProfile() const;
         void enableCCTiming() { collectCCTime = true; }
 
         bool collectDetailedSearchStats() const {
@@ -338,16 +335,10 @@ class DanceDNNF : protected DancingMatrix {
         }
 
         void resetDecompositionStopThreshold() {
-            decompositionStopThreshold.store(
-                0, std::memory_order_relaxed);
-            initialDecompositionBlockCount.store(
-                0, std::memory_order_relaxed);
-            minimumDecompositionBlockArea.store(
-                0, std::memory_order_relaxed);
-            decompositionStopThresholdReady.store(
-                false, std::memory_order_relaxed);
-            decompositionStopThresholdFromSplit.store(
-                false, std::memory_order_relaxed);
+            initialDecompositionBlockCount.store(0, std::memory_order_relaxed);
+            const uint64_t area = uint64_t(InitBlock.rows.size()) * InitBlock.cols.size();
+            // For integer areas, a < x iff a < ceil(x).
+            decompositionStopThreshold = static_cast<uint64_t>(std::ceil(area * thresholdRatio));
         }
 
         void recordInitialDecompositionBlockCount(
@@ -358,48 +349,12 @@ class DanceDNNF : protected DancingMatrix {
                 std::memory_order_relaxed);
         }
 
-        void initializeSingleBlockStopThreshold(
-            uint64_t initialBlockArea) {
-            decompositionStopThreshold.store(
-                static_cast<uint64_t>(
-                    static_cast<long double>(initialBlockArea) *
-                    0.25L),
-                std::memory_order_release);
-            decompositionStopThresholdFromSplit.store(
-                false, std::memory_order_release);
-            decompositionStopThresholdReady.store(
-                true, std::memory_order_release);
-        }
-
-        void initializeDecompositionStopThresholdFromSplit(
-            uint64_t minimumBlockArea,
-            long double thresholdRatio) {
-            if (decompositionStopThresholdFromSplit.load(
-                    std::memory_order_acquire)) {
-                return;
-            }
-            const uint64_t threshold = static_cast<uint64_t>(
-                static_cast<long double>(minimumBlockArea) *
-                thresholdRatio);
-            decompositionStopThreshold.store(
-                threshold, std::memory_order_release);
-            minimumDecompositionBlockArea.store(
-                minimumBlockArea, std::memory_order_release);
-            decompositionStopThresholdFromSplit.store(
-                true, std::memory_order_release);
-            decompositionStopThresholdReady.store(
-                true, std::memory_order_release);
-        }
-
         uint64_t decompositionStopThresholdValue() const {
-            return decompositionStopThreshold.load(
-                std::memory_order_acquire);
+            return decompositionStopThreshold;
         }
 
         bool isBelowDecompositionStopThreshold(uint64_t area) const {
-            return decompositionStopThresholdReady.load(
-                       std::memory_order_acquire) &&
-                   area < decompositionStopThresholdValue();
+            return area < decompositionStopThresholdValue();
         }
 
         void setCCETTMaxCalls(size_t calls) {
@@ -425,11 +380,8 @@ class DanceDNNF : protected DancingMatrix {
         void setBFSAreaThreshold(size_t area) {
             bfs_area_threshold = area == 0 ? size_t{100000} : area;
         }
-        void setDXDBfsPolicy(DXDBfsPolicy policy) {
-            dxdBfsPolicy = policy;
-        }
-        void setDXDBfsThresholdRatio(long double ratio) {
-            dxdBfsThresholdRatio = ratio;
+        void setThresholdRatio(long double ratio) {
+            thresholdRatio = ratio;
         }
 
         void setTimeLimit(long seconds) { timer.setTimeBound(seconds); }
@@ -873,7 +825,7 @@ class DanceDNNF : protected DancingMatrix {
                                  const SearchState& state);
 
         template<class NodeRef>
-        std::pair<DNNFResult, NodeRef> search(Block& block, int depth);
+        std::pair<DNNFResult, NodeRef> search(Block& block, int depth, bool stopped = false);
         std::optional<std::pair<DNNFResult, shared_ptr<DNNFNode>>>
         tryDecompose(Block& block, int depth);
         int buildZDDNode(int row, int lo, int hi);
