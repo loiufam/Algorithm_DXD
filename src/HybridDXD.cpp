@@ -4,7 +4,6 @@
 #include "../include/ParallelTaskQueue.h"
 
 #include <algorithm>
-#include <cstdlib>
 #include <ctime>
 #include <exception>
 #include <limits>
@@ -19,12 +18,6 @@ public:
               threadCount,
               [this](Task& task) { execute(task); }) {}
     ~TaskScheduler() = default;
-
-    void offerHelp(std::function<void()> work) {
-        Task task;
-        task.help = std::move(work);
-        queue_.tryEnqueue(task);
-    }
 
     HybridDXD::SearchResult runGroup(
         vector<Block>& blocks,
@@ -190,7 +183,6 @@ private:
             : block(std::move(b)), state(std::move(s)),
               depth(d), index(i), group(std::move(g)) {}
 
-        std::function<void()> help;
         Block block;
         HybridSearchState state;
         int depth = 0;
@@ -219,10 +211,6 @@ private:
     }
 
     void execute(Task& task) {
-        if (task.help) {
-            task.help();
-            return;
-        }
         const auto taskStart = task.group->collectStats
             ? std::chrono::steady_clock::now()
             : std::chrono::steady_clock::time_point{};
@@ -1060,19 +1048,10 @@ HybridDXD::DynUpdateMetrics HybridDXD::updateSeedEtt(
 // After decomposition stops, the uncovered columns determine all legal rows.
 // Keep one index per independent component so siblings share the same memo.
 class HybridDXD::ResidualSearch {
-    struct alignas(64) Lane {
-        hybrid_detail::NodePool pool;
-        SearchState ids;
-        uint64_t queries = 0, states = 0, nodes = 0;
-    };
-    // Never share a node arena or an ID reservation between concurrent writers.
-    Lane primary;
-    std::unique_ptr<Lane[]> helpers;
-    int helperCount = 0;
-    std::once_flag failureOnce;
-    std::exception_ptr failure;
-    enum Status : unsigned char { Empty, Busy, Ready, Failed };
-    std::unique_ptr<std::atomic<unsigned char>[]> status;
+    // One worker owns this component's memo and node pool for its entire search.
+    hybrid_detail::NodePool pool;
+    SearchState ids;
+    uint64_t queries = 0, states = 0, nodes = 0;
 
     struct Row {
         int id;
@@ -1104,13 +1083,6 @@ private:
     void initialize() {
         const uint32_t size = 1u << columns.size();
         memo.resize(size);
-        if (helperCount) {
-            helpers = std::make_unique<Lane[]>(helperCount);
-            status = std::make_unique<std::atomic<unsigned char>[]>(size);
-            for (uint32_t i = 0; i < size; ++i) {
-                status[i].store(Empty, std::memory_order_relaxed);
-            }
-        }
         memo[0] = {1, owner.T};
         rowCounts.resize(size);
         for (size_t i = 0; i < candidates.size(); ++i) {
@@ -1131,50 +1103,17 @@ private:
         }
     }
 
-    // Every dependency removes at least one column. Waiting on a claimed
-    // child cannot form a cycle, and no queued task owns an unfinished mask.
-    template<bool Shared>
-    const Entry& solve(uint32_t mask, Lane& lane) {
+    const Entry& solve(uint32_t mask) {
         Entry& result = memo[mask];
-        if (!mask) return result;
-        ++lane.queries;
-        if constexpr (Shared) {
-            auto& flag = status[mask];
-            unsigned char state = flag.load(std::memory_order_acquire);
-            if (state == Empty && flag.compare_exchange_strong(
-                    state, Busy, std::memory_order_acq_rel)) {
-                try {
-                    compute<true>(mask, result, lane);
-                } catch (...) {
-                    std::call_once(failureOnce, [this] {
-                        failure = std::current_exception();
-                    });
-                    flag.store(Failed, std::memory_order_release);
-                    throw;
-                }
-                flag.store(Ready, std::memory_order_release);
-                return result;
-            }
-            while (state == Busy) {
-                std::this_thread::yield();
-                state = flag.load(std::memory_order_acquire);
-            }
-            if (state == Failed) std::rethrow_exception(failure);
-        } else if (!result.node) {
-            compute<false>(mask, result, lane);
-            return result;
+        if (mask) {
+            ++queries;
+            if (!result.node) compute(mask, result);
         }
-
         return result;
     }
 
-    const Entry& solve(uint32_t mask) {
-        return status ? solve<true>(mask, primary) : solve<false>(mask, primary);
-    }
-
-    template<bool Shared>
-    void compute(uint32_t mask, Entry& result, Lane& lane) {
-        ++lane.states;
+    void compute(uint32_t mask, Entry& result) {
+        ++states;
         if (owner.timer.timeBoundBroken()) {
             throw std::runtime_error("Time bound broken");
         }
@@ -1193,18 +1132,18 @@ private:
         if (!fewest) return;
         for (const Row& row : candidates[__builtin_ctz(best)]) {
             if ((row.mask & mask) != row.mask) continue;
-            const auto& child = solve<Shared>(mask ^ row.mask, lane);
+            const auto& child = solve(mask ^ row.mask);
             if (child.count == 0) continue;
             result.count += child.count;
             // A successful high child covers precisely mask minus this row.
             // Thus (row, high) identifies the parent mask, compiled only once.
             // No second hash table is needed to intern these decisions.
-            auto decision = lane.pool.make<DNNFNode>(lane.nodes,
-                lane.ids.allocateNodeId(), NodeType::Decision, row.id);
+            auto decision = pool.make<DNNFNode>(nodes,
+                ids.allocateNodeId(), NodeType::Decision, row.id);
             decision->left = std::move(result.node);
             decision->right = child.node;
             result.node = std::move(decision);
-            ++lane.nodes;
+            ++nodes;
         }
     }
 
@@ -1212,14 +1151,6 @@ public:
     ResidualSearch(HybridDXD& solver, const Block& block)
         : owner(solver), stats(solver.currentSearchState()),
           columns(block.cols.begin(), block.cols.end()), candidates(columns.size()) {
-        // Small tables rarely repay synchronization. Permit one extra worker
-        // on 18–19 columns and two on the largest (2^20) tables.
-        const char* inner = std::getenv("DXD_HYBRID_INNER");
-        if (columns.size() >= 18 && owner.taskScheduler_ &&
-            (!inner || *inner != '0')) {
-            helperCount = std::min(owner.config_.innerParallelThreads - 1,
-                                   columns.size() == 20 ? 2 : 1);
-        }
         // Capture rows before the first cover. Preserve the column traversal
         // order and keep distinct row IDs even for identical incidence masks.
         for (int id : block.rows) {
@@ -1237,78 +1168,11 @@ public:
     }
 
 private:
-    // A queued helper may start after the parent has consumed every root.
-    // Each slot holds its gate while working. Closing both gates joins running
-    // helpers and disarms queued ones without waiting for a free pool thread.
-    struct Batch {
-        explicit Batch(ResidualSearch* search) : search(search) {}
-        ResidualSearch* search;
-        vector<uint32_t> roots;
-        std::atomic<size_t> next{0};
-        std::mutex gates[2];
-        std::exception_ptr errors[2];
-
-        void drain(Lane& lane) {
-            for (;;) {
-                const auto i = next.fetch_add(1, std::memory_order_relaxed);
-                if (i >= roots.size()) return;
-                search->solve<true>(roots[i], lane);
-                // tryBranch accounts for the root when merging in row order.
-                --lane.queries;
-            }
-        }
-
-        void help(int i) {
-            std::lock_guard<std::mutex> lock(gates[i]);
-            if (!search) return;
-            try {
-                drain(search->helpers[i]);
-            } catch (...) {
-                errors[i] = std::current_exception();
-            }
-        }
-
-        void close() {
-            std::scoped_lock lock(gates[0], gates[1]);
-            search = nullptr;
-            for (auto& error : errors) {
-                if (error) std::rethrow_exception(error);
-            }
-        }
-    };
-
     bool belowThreshold(uint32_t child, uint64_t threshold) const {
         return uint64_t(rowCounts[child]) * __builtin_popcount(child) < threshold;
     }
 
 public:
-    // Only the parent traverses dancing links. Workers see immutable masks
-    // and candidates, and publish each count and DAG root together.
-    void prepare(uint32_t remaining, ColumnHeader* choose) {
-        if (!helperCount || choose->size < 8) return;
-        const auto threshold = owner.decompositionStopThresholdValue();
-        if (!threshold) return;
-        if (memo.empty()) initialize();
-        auto batch = std::make_shared<Batch>(this);
-        for (Node* r = choose->down; r != choose; r = r->down) {
-            const auto child = remaining & ~maskOf(owner.row_to_cols.at(r->row));
-            if (!memo[child].node && belowThreshold(child, threshold)) {
-                batch->roots.push_back(child);
-            }
-        }
-        if (batch->roots.size() < 4) return;
-        try {
-            for (int i = 0; i < helperCount; ++i) {
-                owner.taskScheduler_->offerHelp([batch, i] { batch->help(i); });
-            }
-            batch->drain(primary);
-        } catch (...) {
-            batch->close();
-            throw;
-        }
-        batch->close();
-    }
-
     // Below the same global threshold, both the area and the answer are
     // available without editing the dancing links or copying the ETT.
     std::optional<SearchResult> tryBranch(uint32_t remaining, int row) {
@@ -1322,22 +1186,11 @@ public:
     }
 
     ~ResidualSearch() {
-        auto nodes = primary.nodes;
-        auto queries = primary.queries;
-        uint64_t helperStates = 0;
-        for (int i = 0; helpers && i < helperCount; ++i) {
-            nodes += helpers[i].nodes;
-            queries += helpers[i].queries;
-            helperStates += helpers[i].states;
-        }
-        const auto states = primary.states + helperStates;
         const auto hits = queries >= states ? queries - states : 0;
         stats.nodesAllocated += nodes;
         if (owner.statisticsEnabled()) {
             owner.hybridStats_.residualStates.fetch_add(
                 states, std::memory_order_relaxed);
-            owner.hybridStats_.residualHelperStates.fetch_add(
-                helperStates, std::memory_order_relaxed);
         }
         if (owner.collectCCExperimentStats) {
             owner.cacheQueries.fetch_add(queries, std::memory_order_relaxed);
@@ -1502,7 +1355,6 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         const bool branchMaintainRows = true;
         try {
             if (residual) {
-                if (curC == choose->down) residual->prepare(remaining, choose);
                 if (auto result = residual->tryBranch(remaining, curC->row)) {
                     addBranch(curC->row, *result);
                     curC = curC->down;
@@ -1652,10 +1504,6 @@ void HybridDXD::startHybridDXD() {
         const int requestedThreads = max_threads > 0 ? max_threads : 8;
         config_.outerParallelThreads =
             std::max(1, std::min(requestedThreads, hardwareThreads));
-        config_.innerParallelThreads =
-            std::max(1, std::min(
-                config_.innerParallelThreads,
-                config_.outerParallelThreads));
         // At T1 each component already has a local memo table. A global
         // table would retain disjoint components and repeat every insertion.
         if (config_.outerParallelThreads > 1) {
@@ -1912,7 +1760,7 @@ void HybridDXD::logSummary() const {
     logMetric("Runtime Policy", config_.runtimePolicy ? 1 : 0);
     logMetric("Split Events", hybridStats_.splitEvents.load(std::memory_order_relaxed));
     logMetric("Residual Mask States", hybridStats_.residualStates.load(std::memory_order_relaxed));
-    logMetric("Residual Helper States", hybridStats_.residualHelperStates.load(std::memory_order_relaxed));
+
     logger.logLine("Hybrid Decomposition Strategy: per-block-incidence-bfs-dyn-cost");
     logger.logLine("Hybrid Seed Policy: per-block-dynamic-seed");
     logMetric(

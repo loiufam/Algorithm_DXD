@@ -134,7 +134,6 @@ public:
         std::atomic<uint64_t> ettBuildNanosecondsNew{0};
         std::atomic<uint64_t> splitEvents{0};
         std::atomic<uint64_t> residualStates{0};
-        std::atomic<uint64_t> residualHelperStates{0};
         std::atomic<uint64_t> activeVertexSum{0};
         std::atomic<uint64_t> activeEdgeSum{0};
         std::atomic<uint64_t> activeTreeSum{0};
@@ -193,7 +192,6 @@ public:
             ettBuildNanosecondsNew.store(0, std::memory_order_relaxed);
             splitEvents.store(0, std::memory_order_relaxed);
             residualStates.store(0, std::memory_order_relaxed);
-            residualHelperStates.store(0, std::memory_order_relaxed);
             activeVertexSum.store(0, std::memory_order_relaxed);
             activeEdgeSum.store(0, std::memory_order_relaxed);
             activeTreeSum.store(0, std::memory_order_relaxed);
@@ -222,7 +220,6 @@ public:
 
     struct HybridConfig {
         int outerParallelThreads = 8;
-        int innerParallelThreads = 6;
         long double ettStopRatio = 0.8L;
         bool ettAlwaysOn = false;
         bool incidenceDynOnly = false;

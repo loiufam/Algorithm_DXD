@@ -52,6 +52,15 @@ samples=defaultdict(list)
 for r in read('samples.csv'): samples[r['key']].append(r)
 runs=read('runs.csv')
 refs={r['instance']:counts(r) for r in runs if r['solver']=='dxd'}
+comparison=out/'comparison.json'
+pair_only=comparison.exists() and json.loads(comparison.read_text()).get('hybrid_pair',False)
+threads=(8,16) if pair_only else (1,2,4,8,16)
+configs=[] if pair_only else [('dxd',16)]
+configs.extend(('hybrid',n) for n in threads)
+if pair_only:
+    refs={r['instance']:r['solutions'] for r in read('reference.csv')}
+    if len(refs)!=25: raise ValueError('Expected 25 reference counts')
+    names=list(refs)
 independent={x['instance']:int(x['solutions']) for x in read('independent.csv')} if (out/'independent.csv').exists() else {}
 # Audit new runs strictly. Older flat directories have known recorder status errors.
 if logs != out:
@@ -60,7 +69,7 @@ if logs != out:
     checks=[]
     for name in names:
         other=independent.get(name,formula(name))
-        for solver,n in [('dxd',16)]+[('hybrid',t) for t in (1,2,4,8,16)]:
+        for solver,n in configs:
             key=f'{name}-{solver}-{n}'
             rows=by_key.pop(key,[])
             path=logs/(key+'.log')
@@ -76,8 +85,11 @@ if logs != out:
                 if row['status']!='ok' or row['exit']!='0': errors.append('status')
                 if re.findall(r'^Time: (\S+) s$',text,re.M)!=[row['time_s']]: errors.append('time_s')
                 if re.findall(r'^Solutions: (\d+)$',text,re.M)!=[row['solutions']]: errors.append('solutions')
-                if other is None or row['solutions']!=str(other): errors.append('independent')
+                if other is None:
+                    if not pair_only: errors.append('independent')
+                elif row['solutions']!=str(other): errors.append('independent')
                 if solver=='hybrid' and row['reference']!=refs.get(name): errors.append('reference')
+                if pair_only and row['solutions']!=refs[name]: errors.append('solutions_vs_reference')
             checks.append(dict(key=key,check=','.join(errors) or 'ok'))
     checks.extend(dict(key=k,check='unexpected') for k in by_key)
     save('runs_check.csv',checks)
@@ -103,7 +115,7 @@ for r in runs:
     groups[n].extend(a)
     f=mhz(a)
     results.append(dict(instance=r['instance'],category=r['category'],threads=n,correct=ok,
-                        affinity=valid,time_s=r['time_s'],MHz=f,delta_pct=(f-4500)/45,
+                        affinity=valid,time_s=r['time_s'],MHz=f,delta_pct=(f-4500)/45 if f else None,
                         busy_MHz=mhz(busy(a)),busy_samples=len(busy(a)),solutions=r['solutions'],
                         DXD=ref,independent=other))
 save('verified.csv',results)
@@ -123,13 +135,20 @@ save('summary.csv',summary)
 pairs=[]
 for name in names:
     freqs={r['threads']:r['MHz'] for r in results if r['instance']==name}
-    if len(freqs)==5:
+    if pair_only and len(freqs)==2:
+        times={r['threads']:float(r['time_s']) for r in results if r['instance']==name}
+        if min(times.values())<=0: raise ValueError(f'Invalid timing for {name}')
+        pairs.append(dict(instance=name,T8_s=times[8],T16_s=times[16],
+                          speedup_16_vs_8=times[8]/times[16],
+                          faster='16T' if times[16]<times[8] else '8T' if times[8]<times[16] else 'tie',
+                          T8_MHz=freqs[8],T16_MHz=freqs[16]))
+    elif len(freqs)==5:
         pairs.append(dict(instance=name,**{f'T{n}_MHz':round(freqs[n],4) for n in sorted(freqs)},
                           gap_1_8_MHz=round(abs(freqs[1]-freqs[8]),4),
                           gap_1_16_MHz=round(abs(freqs[1]-freqs[16]),4),
                           range_pct=round((max(freqs.values())-min(freqs.values()))/45,5)))
 save('paired.csv',pairs)
-expected={(i,n) for i in names for n in [1,2,4,8,16]}
+expected={(i,n) for i in names for n in threads}
 actual=Counter((r['instance'],r['threads']) for r in results)
 status=dict(total=len(expected),completed=len(results),passed=sum(r['correct'] and r['affinity'] for r in results),
             matrix_complete=actual==Counter(expected),current=json.loads((out/'current.json').read_text()))
@@ -141,3 +160,7 @@ for r in results:
 
 if status['current'].get('finished') and (not status['matrix_complete'] or status['passed']!=len(expected)):
     sys.exit(1)
+if pair_only and pairs:
+    wins=Counter(p['faster'] for p in pairs)
+    ratio=sum(p['T8_s'] for p in pairs)/sum(p['T16_s'] for p in pairs)
+    print(f"16T wins {wins['16T']}, 8T wins {wins['8T']}, ties {wins['tie']}, total T8/T16 = {ratio:.4f}x")

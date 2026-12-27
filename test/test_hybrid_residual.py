@@ -1,4 +1,4 @@
-"""Check shared residual memoization against a small partition recurrence."""
+"""Check block-local residual memoization against a small partition recurrence."""
 from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,12 +8,9 @@ import subprocess
 import sys
 
 
-def solve(exe, path, threads, inner):
+def solve(exe, path, threads):
     env = os.environ.copy()
-    env.pop('DXD_HYBRID_INNER', None)
     env.pop('DXD_HYBRID_NODE_POOL', None)
-    if not inner:
-        env['DXD_HYBRID_INNER'] = '0'
     result = subprocess.run(
         [exe, '-a', 'hybrid', '--hybrid-engine', 'runtime', '-t', str(threads),
          '-i', str(path), '--enable-cc-stats', '--threshold-ratio', '1'],
@@ -26,7 +23,7 @@ def solve(exe, path, threads, inner):
         return int(match[1])
     return tuple(metric(label) for label in (
         '(?:Hybrid Exact )?Solutions', 'DNNF Size', 'Hybrid Residual Mask States',
-        'CC Stats Cache Queries', 'CC Stats Cache Hits', 'Hybrid Residual Helper States'))
+        'CC Stats Cache Queries', 'CC Stats Cache Hits'))
 
 
 def check(exe):
@@ -42,14 +39,11 @@ def check(exe):
         path = Path(temp) / 'dense.txt'
         path.write_text(f'{2*n} {len(rows)}\n' + ''.join(
             f"{len(row)} {' '.join(map(str, row))}\n" for row in rows))
-        reference = solve(exe, path, 4, False)
-        assert reference[0] == counts[n] ** 2 and reference[2] > 0 and not reference[-1], reference
-        for threads in (1, 2, 4):
-            actual = solve(exe, path, threads, True)
-            assert actual[:-1] == reference[:-1], (reference, actual)
-            assert 0 <= actual[-1] <= actual[2], actual
-            if threads == 1:
-                assert not actual[-1]
+        reference = solve(exe, path, 1)
+        assert reference[0] == counts[n] ** 2 and reference[2] > 0 and reference[4] > 0, reference
+        for threads in (2, 4):
+            actual = solve(exe, path, threads)
+            assert actual == reference, (reference, actual)
             print(threads, actual)
 
 

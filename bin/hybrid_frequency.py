@@ -1,5 +1,5 @@
 """Serial Hybrid validation. Build first with bash bin/build_freq_probe.sh."""
-import argparse, csv, os, re, subprocess, time, resource, json, hashlib
+import argparse, csv, os, re, subprocess, sys, time, resource, json, hashlib
 from pathlib import Path
 from datetime import datetime
 ROOT=Path(__file__).resolve().parents[1]
@@ -7,6 +7,7 @@ os.chdir(ROOT)
 TSC=float(os.environ.get('TSC_MHZ','4492'))
 if not 4000<TSC<5000: raise ValueError('Check TSC_MHZ calibration')
 RATIO='0.0015'
+PAIR_REFERENCE=Path('deploy/7950x/freq_hybrid_20261225_120320/reference.csv')
 solver=Path('build/freq_probe/bin/main')
 names="""dominoes_10x10 dominoes_10x12 dominoes_12x12 dominoes_8x10 dominoes_8x8
 bell-11 bell-12 doublefact-19 doublefact-21 doublefact-23
@@ -49,6 +50,8 @@ def run(name,n,algo,expected):
     env=dict(os.environ,OMP_NUM_THREADS=str(n),OMP_PROC_BIND='false')
     if args.compare_from:
         cmd.extend(['--threshold-ratio',RATIO])
+        if args.hybrid_pair:
+            env['DXD_HYBRID_NODE_POOL']='1'
         if algo=='ddxd':
             env.update(OMP_DYNAMIC='FALSE',OMP_PROC_BIND='true',
                        OMP_PLACES=','.join('{%d}'%c for c in cpus))
@@ -111,11 +114,17 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path,help='New output directory relative to Algorithm_DXD or absolute')
     parser.add_argument('--compare-from',type=Path,metavar='RUNS_CSV',
                         help='Run DXD, DynDXD and runtime HybridDXD serially')
+    parser.add_argument('--hybrid-pair',action='store_true',
+                        help='Only runtime Hybrid 8T and 16T on the 25 cases from 20261225_120320')
     parser.add_argument('--plan',action='store_true',help='Validate comparison inputs only')
     parser.add_argument('--smoke',action='store_true',help='Compare only dominoes_8x8')
     parser.add_argument('--cc-stats', action='store_true',
                         help='Compare the three solvers at one thread with CC statistics')
     args=parser.parse_args()
+    if args.hybrid_pair:
+        if args.compare_from or args.cc_stats or args.smoke:
+            parser.error('--hybrid-pair uses a fixed reference and thread matrix')
+        args.compare_from=PAIR_REFERENCE
     if (args.plan or args.smoke or args.cc_stats) and not args.compare_from:
         parser.error('--plan, --smoke and --cc-stats require --compare-from')
     if args.compare_from:
@@ -132,12 +141,19 @@ if __name__=='__main__':
         if not references:
             parser.error('Empty comparison input')
         names=['dominoes_8x8'] if args.smoke else list(references)
-        threads = (1,) if args.cc_stats else (16,8,2,1)
-        jobs=[(name,n,algo,references[name]) for algo in ('dxd','ddxd','hybrid')
-              for n in threads for name in names]
-        prefix='smoke_threshold' if args.smoke else 'compare_threshold'
-        if args.cc_stats:
-            prefix = 'cc_stats_smoke' if args.smoke else 'cc_stats_t1'
+        if args.hybrid_pair:
+            if len(names)!=25:
+                parser.error('Expected 25 Hybrid pair references')
+            threads=(8,16)
+            jobs=[(name,n,'hybrid',references[name]) for name in names for n in threads]
+            prefix='hybrid_pool_only'
+        else:
+            threads = (1,) if args.cc_stats else (16,8,2,1)
+            jobs=[(name,n,algo,references[name]) for algo in ('dxd','ddxd','hybrid')
+                  for n in threads for name in names]
+            prefix='smoke_threshold' if args.smoke else 'compare_threshold'
+            if args.cc_stats:
+                prefix = 'cc_stats_smoke' if args.smoke else 'cc_stats_t1'
         hashes=args.compare_from.with_name('inputs.sha256')
         original={path:digest for digest,path in
                   (line.split('  ',1) for line in hashes.read_text().splitlines())}
@@ -160,10 +176,14 @@ if __name__=='__main__':
     (out/'logs').mkdir()
     print(out,flush=True)
     if args.compare_from:
+        if args.hybrid_pair:
+            (out/'reference.csv').write_bytes(args.compare_from.read_bytes())
         (out/'comparison.json').write_text(json.dumps(dict(
             source=str(args.compare_from),threshold_ratio=RATIO,
-            algorithms=['dxd','ddxd','hybrid --hybrid-engine runtime'],
-            dyndxd_backend='incidence',
+            algorithms=['hybrid --hybrid-engine runtime'] if args.hybrid_pair else
+                       ['dxd','ddxd','hybrid --hybrid-engine runtime'],
+            dyndxd_backend=None if args.hybrid_pair else 'incidence',
+            hybrid_pair=args.hybrid_pair,
             threads=threads,cc_stats=args.cc_stats,total=len(jobs)),indent=2))
     (out/'tsc_mhz.txt').write_text(str(TSC))
     (out/'inputs.sha256').write_text(''.join(hashlib.sha256(Path(manifest[name]['path']).read_bytes()).hexdigest()+'  '+manifest[name]['path']+'\n' for name in names))
@@ -196,6 +216,8 @@ if __name__=='__main__':
 
     if args.compare_from:
         print(f'{passed}/{total} verified in {out}')
+        if args.hybrid_pair:
+            subprocess.run([sys.executable,'bin/report_hybrid_frequency.py',str(out)],check=True)
         raise SystemExit(int(passed!=total))
     subprocess.run(['python3','bin/check_small_counts.py',str(out)],check=True)
     subprocess.run(['python3','bin/report_hybrid_frequency.py',str(out)],check=True)

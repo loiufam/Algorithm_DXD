@@ -156,7 +156,7 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME compact_blocks COMMAND ${Python3_EXECUTABLE}
              ${PROJECT_SOURCE_DIR}/test/compact_check.py $<TARGET_FILE:main> $<TARGET_FILE:test_compact>)
     add_test(
-        NAME hybrid_residual_parallel
+        NAME hybrid_residual_memo
         COMMAND ${Python3_EXECUTABLE}
                 ${PROJECT_SOURCE_DIR}/test/test_hybrid_residual.py $<TARGET_FILE:main>
     )

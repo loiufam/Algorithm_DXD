@@ -47,6 +47,21 @@ python3 bin/check_small_counts.py results/freq_hybrid_20261224_224512
 python3 bin/report_hybrid_frequency.py results/freq_hybrid_20261224_224512
 ```
 
+## Hybrid 节点池实验（8T 与 16T）
+
+当前 runtime Hybrid 保留独立块之间的并行调度。每个残余搜索由一个线程完成，独享节点池和记忆表。实验采用当前面积阈值 0.0015。目录 `deploy/7950x/freq_hybrid_20261225_120320/` 保存原批次的输入 SHA-256 和从 DXD 行提取的参考解数。同步代码和仓库内的测例即可复测。
+
+在空闲的 7950X 上独占运行。按前文核对该机的 TSC_MHZ 和 4.5 GHz 设置。从仓库根目录执行以下命令。
+
+```bash
+python3 deploy/7950x/profile.py multi
+bash bin/build_freq_probe.sh
+python3 bin/hybrid_frequency.py --hybrid-pair --plan
+python3 deploy/7950x/slot.py multi 16 96 python3 bin/hybrid_frequency.py --hybrid-pair
+```
+
+预检应显示 25 个测例、50 次串行运行。每个测例先 8T 后 16T，各一次。输出在 `results/hybrid_pool_only_时间戳/`。结束后自动核对 `runs.csv`、`logs/` 和参考解数。检查 `progress.json` 的 passed 为 50，再查看 `paired.csv`。加速比 `speedup_16_vs_8` 为求解器报告的 8T 时间除以 16T 时间，大于 1 表示 16T 更快。
+
 ## 初始面积阈值对比
 
 DXD、DynDXD、运行时 HybridDXD 共用 `--threshold-ratio`，默认 0.0015。当前块行数乘列数严格小于原始矩阵行数乘列数乘系数时，当前子树停止分解，继续计数。阈值日志打印向上取整的整数边界。系数 0 关闭面积限制。历史参数 `--dxd-threshold` 仍可使用。
