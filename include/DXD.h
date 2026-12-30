@@ -94,16 +94,17 @@ class DanceDNNF : protected DancingMatrix {
                   bool debug = false)
             : DancingMatrix(file_path, mode),
             logger(l),
-            max_threads(pool_size), 
+            // DXZ accepts the shared thread option for CLI compatibility.
+            max_threads(mode == AlgorithmMode::DXZ ? 1 : pool_size),
             debug(debug),
             num_of_DNNFNodes(0),
             max_depth(1) {
 
-            omp_set_num_threads(pool_size);
+            omp_set_num_threads(max_threads);
             omp_set_max_active_levels(1);
-            std::cout << "Parallel threads: " << pool_size << std::endl;
+            std::cout << "Parallel threads: " << max_threads << std::endl;
 
-            if (pool_size > 1) isParallelSearch = true;
+            isParallelSearch = max_threads > 1;
             timer.setTimeBound(TIME_LIMIT_SECONDS);
         }
 

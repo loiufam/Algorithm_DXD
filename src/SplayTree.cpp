@@ -20,21 +20,25 @@ std::unique_ptr<EulerTourTree> EulerTourTree::clone() const {
     copy->nonTreeNeighbors = nonTreeNeighbors;
     copy->replacementNeighborProvider = replacementNeighborProvider;
 
-    std::unordered_map<Node*, Node*> nodeMap;
-    std::function<Node*(Node*, Node*)> cloneNode =
-        [&](Node* node, Node* parent) -> Node* {
-        if (!node) return nullptr;
-        Node* cloned = node->isEdge()
-            ? new Node(node->u, node->v)
-            : new Node(node->u);
-        cloned->parent = parent;
-        cloned->size = node->size;
-        nodeMap[node] = cloned;
-        cloned->left = cloneNode(node->left, cloned);
-        cloned->right = cloneNode(node->right, cloned);
-        return cloned;
+    // Splay trees can have linear height. Attach every new node to the
+    // copy before growing either container so unwinding also frees it.
+    std::unordered_map<const Node*, Node*> nodeMap;
+    std::vector<std::pair<const Node*, Node*>> pending;
+    auto attach = [&](const Node* src, Node* parent, Node*& slot) {
+        if (!src) return;
+        slot = new Node(src->u, src->v);
+        slot->parent = parent;
+        slot->size = src->size;
+        nodeMap.emplace(src, slot);
+        pending.emplace_back(src, slot);
     };
-    copy->root = cloneNode(root, nullptr);
+    attach(root, nullptr, copy->root);
+    while (!pending.empty()) {
+        auto [src, dst] = pending.back();
+        pending.pop_back();
+        attach(src->right, dst, dst->right);
+        attach(src->left, dst, dst->left);
+    }
 
     for (const auto& [from, toNodes] : edgeNodes) {
         for (const auto& [to, node] : toNodes) {
@@ -48,10 +52,20 @@ std::unique_ptr<EulerTourTree> EulerTourTree::clone() const {
 }
 
 void EulerTourTree::deleteTree(Node* x) {
-    if (!x) return;
-    deleteTree(x->left);
-    deleteTree(x->right);
-    delete x;
+    // Rotate left children up until the current node can be freed.
+    // Destruction must work even if clone() ran out of memory.
+    while (x) {
+        if (x->left) {
+            Node* left = x->left;
+            x->left = left->right;
+            left->right = x;
+            x = left;
+        } else {
+            Node* right = x->right;
+            delete x;
+            x = right;
+        }
+    }
 }
 
 // Splay树基本操作
@@ -221,10 +235,17 @@ Node* EulerTourTree::getRepresentative(int u) {
 
 // 中序遍历得到欧拉序列
 void EulerTourTree::collectNodes(Node* x, std::vector<Node*>& nodes) const {
-    if (!x) return;
-    collectNodes(x->left, nodes);
-    nodes.push_back(x);
-    collectNodes(x->right, nodes);
+    std::vector<Node*> pending;
+    while (x || !pending.empty()) {
+        while (x) {
+            pending.push_back(x);
+            x = x->left;
+        }
+        x = pending.back();
+        pending.pop_back();
+        nodes.push_back(x);
+        x = x->right;
+    }
 }
 
 Node* EulerTourTree::buildFromNodes(std::vector<Node*>& nodes, int start, int end) {
@@ -288,19 +309,12 @@ void EulerTourTree::link(int u, int v, EulerTourTree* otherTree) {
     edgeNodes[u][v] = edgeUV;
     edgeNodes[v][u] = edgeVU;
 
-    // 保存当前的 root
-    Node* tree1Root = root;
-    Node* tree2Root = otherTree->root;
-    
-    // 合并: root -> edgeUV -> otherTree->root -> edgeVU
-    tree1Root = concatenate(tree1Root, edgeUV);
-    tree1Root = concatenate(tree1Root, tree2Root);
-    tree1Root = concatenate(tree1Root, edgeVU);
+    // Splay the rightmost node on each join. Repeatedly appending to
+    // the same vertex otherwise walks a growing right spine on every link.
+    root = join(root, edgeUV);
+    root = join(root, otherTree->root);
+    root = join(root, edgeVU);
 
-    updateSizeToRoot(edgeVU);
-    root = findRoot(edgeVU);
-
-    
     // 合并数据
     mergeTrees(otherTree);
 

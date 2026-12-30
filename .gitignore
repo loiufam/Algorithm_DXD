@@ -62,3 +62,6 @@ data/benchmarks/manifests/*
 docs/*
 !docs/EXPERIMENT_RUNBOOK.md
 !docs/EXPERIMENT_PROGRESS.md
+
+details/
+results/

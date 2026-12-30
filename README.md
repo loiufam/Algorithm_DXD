@@ -85,7 +85,7 @@ The compiled binary is placed at `build/main`.
 # Count solutions with single-thread DLX
 ./main -a dlx -i example.txt
  
-# Compile a ZDD over the solution set
+# DXZ always runs on one thread. It accepts and ignores -t/--threads.
 ./main -a dxz -i example.txt
  
 # Single-thread DXD (Decision-DNNF compilation)

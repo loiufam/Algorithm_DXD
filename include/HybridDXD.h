@@ -50,6 +50,9 @@ public:
         std::shared_ptr<DynamicSeed> seed;
         bool skipInitialDecomposition = false;
         bool stopAfterQuery = false;
+        // Valid while execute() owns this task's AND group. A nested group
+        // has its own flag, so a failed branch cannot cancel an OR sibling.
+        const std::atomic<bool>* groupFailed = nullptr;
     };
 
     struct CostDecisionRecord {

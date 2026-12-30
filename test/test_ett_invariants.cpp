@@ -116,6 +116,42 @@ void linkSingleton(EulerTourTree& tree, int vertex) {
     tree.link(*tree.vertices.begin(), vertex, other.get());
 }
 
+void validateDeepClone() {
+    // A valid star tour in a deliberately skewed splay tree. Construct the
+    // spine directly so this test is independent of the current link policy.
+    EulerTourTree tree(42);
+    constexpr int leaves = 60000;
+    auto append = [&](Node* node) {
+        node->left = tree.root;
+        if (tree.root) tree.root->parent = node;
+        tree.updateSize(node);
+        tree.root = node;
+        tree.edgeNodes[node->u][node->isEdge() ? node->v : node->u] = node;
+    };
+    tree.vertices.insert(0);
+    for (int i = leaves; i > 0; --i) {
+        tree.vertices.insert(i);
+        append(new Node(0, i));
+        append(new Node(i));
+        append(new Node(i, 0));
+    }
+    append(new Node(0));
+    auto copy = tree.clone();
+    check(copy->root != tree.root, "clone shares its root");
+    validateTree(*copy, "deep clone");
+    std::vector<Node*> tour;
+    copy->collectNodes(copy->root, tour);
+    check(tour.size() == 3 * leaves + 1 && tour.back() == copy->root,
+          "deep clone lost the tour");
+    for (int i = 1; i <= leaves; ++i) {
+        check(tour[3 * (leaves - i) + 1] == copy->getRepresentative(i) &&
+              copy->getRepresentative(i) != tree.getRepresentative(i),
+              "clone reordered or shared a vertex");
+    }
+    copy->reroot(leaves);
+    check(tree.root->u == 0 && !tree.root->parent, "clone mutated source");
+}
+
 void validateExplicitSplaySets() {
     EulerTourTree tree(0);
     tree.addVertex(0);
@@ -251,6 +287,10 @@ void validateDynamicUpdates(const std::string& input) {
 int main(int argc, char** argv) {
     try {
         check(argc == 2, "usage: test_ett_invariants <input>");
+        if (std::string(argv[1]) == "--deep-clone") {
+            validateDeepClone();
+            return EXIT_SUCCESS;
+        }
         validateExplicitSplaySets();
         validateThreadLocalGraphOwnership(argv[1]);
         validateDynamicUpdates(argv[1]);

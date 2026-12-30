@@ -10,6 +10,10 @@
 #include <stdexcept>
 #include <thread>
 
+namespace {
+struct CancelledBlock {};
+}
+
 class HybridDXD::TaskScheduler {
 public:
     TaskScheduler(HybridDXD& owner, int threadCount)
@@ -225,6 +229,7 @@ private:
         if (owner_.isThreadLocal()) outerTls = std::move(owner_.tlsState);
 
         try {
+            task.state.groupFailed = &task.group->failure;
             HybridDXD::SearchResult result =
                 owner_.searchOneIndependentBlock(
                     task.block, task.state, task.depth);
@@ -235,6 +240,9 @@ private:
                 task.group->results[task.index] = result.first;
                 task.group->nodes[task.index] = result.second;
             }
+        } catch (const CancelledBlock&) {
+            // A sibling already settled the group. Keep the normal TLS
+            // cleanup and pending count below, without publishing a result.
         } catch (const std::runtime_error& e) {
             if (std::string(e.what()).find("Time bound") !=
                 std::string::npos) {
@@ -1209,6 +1217,11 @@ public:
 
 HybridDXD::SearchResult HybridDXD::searchComponent(
     Block& block, int depth, const HybridSearchState& state) {
+    // The input loader only inserts columns that occur in at least one row.
+    // Check the declared width before splitting or entering the residual solver.
+    if (depth == 1 && block.cols.size() != static_cast<size_t>(COLS)) {
+        return {DNNFResult(0), F};
+    }
     // Bound the direct table to 2^20 entries and avoid its setup on sparse
     // components. Wider blocks retain the dancing-links residual solver.
     if (!config_.incidenceDynOnly && block.cols.size() <= 20 && block.rows.size() >= 4 * block.cols.size()) {
@@ -1252,6 +1265,15 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
             hybridStats_.splitEvents.fetch_add(1, std::memory_order_relaxed);
             if (state.mode == SearchMode::BfsProbe) {
                 hybridStats_.initialBfsMultiSplits.fetch_add(1, std::memory_order_relaxed);
+            }
+        }
+        // A disconnected required column makes the AND group impossible.
+        // Resolve it here, before a nested wait can pull unrelated large
+        // blocks from the shared FIFO ahead of this contradiction.
+        for (const Block& part : components) {
+            if (part.rows.empty() && !part.cols.empty()) {
+                setCachedResult(stateKey, DNNFResult(0), F);
+                return SearchResult{DNNFResult(0), F};
             }
         }
         auto states = makePerBlockProbeStates(components, bfs);
@@ -1353,7 +1375,20 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
         set<int> branchDeletedCols;
         vector<int> coveredCols;
         const bool branchMaintainRows = true;
+        auto restoreBranch = [&] {
+            for (auto it = coveredCols.rbegin(); it != coveredCols.rend(); ++it) {
+                uncoverInBlock(*it, block, branchMaintainRows);
+            }
+        };
         try {
+            // Unwind through the cover/restore guards. Returning zero here
+            // would let a parent cache an incomplete search as a real count.
+            if (state.groupFailed &&
+                state.groupFailed->load(std::memory_order_acquire)) {
+                throw CancelledBlock{};
+            }
+            // Pruned branches may never enter the recursive time check.
+            if (timer.timeBoundBroken()) throw std::runtime_error("Time bound broken");
             if (residual) {
                 if (auto result = residual->tryBranch(remaining, curC->row)) {
                     addBranch(curC->row, *result);
@@ -1368,6 +1403,15 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
                     curR->col, block, branchDeletedRows,
                     branchMaintainRows);
                 coveredCols.push_back(curR->col);
+            }
+
+            // Check only after removing all columns covered by this option.
+            // An empty remaining column rules it out before any ETT work.
+            if (std::any_of(block.cols.begin(), block.cols.end(),
+                            [this](int col) { return getColSize(col) == 0; })) {
+                restoreBranch();
+                curC = curC->down;
+                continue;
             }
 
             SearchResult branchResult;
@@ -1435,18 +1479,12 @@ HybridDXD::SearchResult HybridDXD::hybridSearchRuntime(
             addBranch(curC->row, branchResult);
         } catch (...) {
             releaseLocalEtt();
-            for (auto it = coveredCols.rbegin();
-                 it != coveredCols.rend(); ++it) {
-                uncoverInBlock(*it, block, branchMaintainRows);
-            }
+            restoreBranch();
             uncoverInBlock(choose->col, block, commonMaintainRows);
             throw;
         }
 
-        for (auto it = coveredCols.rbegin();
-             it != coveredCols.rend(); ++it) {
-            uncoverInBlock(*it, block, branchMaintainRows);
-        }
+        restoreBranch();
         curC = curC->down;
     }
     uncoverInBlock(choose->col, block, commonMaintainRows);

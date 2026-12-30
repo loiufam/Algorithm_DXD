@@ -186,6 +186,7 @@ endif()
 if(TBB_FOUND)
     target_link_libraries(test_ett_invariants PUBLIC TBB::tbb)
 endif()
+add_test(NAME ett_deep_clone COMMAND test_ett_invariants --deep-clone)
 add_test(
     NAME ett_invariants
     COMMAND test_ett_invariants

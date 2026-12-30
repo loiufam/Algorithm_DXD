@@ -83,7 +83,7 @@ def run(
     algorithm: str,
     case: str,
     extra: list[str],
-    threads: int = 1,
+    threads: int | None = 1,
 ) -> str:
     command = [
         str(EXECUTABLE),
@@ -91,8 +91,7 @@ def run(
         algorithm,
         "-i",
         str(ROOT / case),
-        "-t",
-        str(threads),
+        *(["-t", str(threads)] if threads is not None else []),
         "--time-limit",
         "60",
         "--skip-dnnf-size",
@@ -177,11 +176,13 @@ def check_dxz_pool_growth() -> None:
             + "".join(f"{len(row)} {' '.join(map(str, row))}\n" for row in rows),
             encoding="utf-8",
         )
-        output = run("dxz", str(case), ["--enable-cc-stats"])
-    assert SOLUTIONS.search(output).group(1) == "341185496", output
-    assert re.search(r"^ZDD Size: 106095$", output, re.MULTILINE), output
-    assert "nodes_allocated=106095 " in output, output
-    assert_cache_statistics(output, "dxz_pool_growth")
+        for flags in ([], ["-t", "16"], ["--threads", "8"], ["--threads=4"]):
+            output = run("dxz", str(case), ["--enable-cc-stats", *flags], threads=None)
+            assert re.search(r"^Parallel threads: 1$", output, re.MULTILINE), output
+            assert SOLUTIONS.search(output).group(1) == "341185496", output
+            assert re.search(r"^ZDD Size: 106095$", output, re.MULTILINE), output
+            assert "nodes_allocated=106095 " in output, output
+            assert_cache_statistics(output, "dxz_pool_growth")
 
 
 def check_dense_residual() -> None:
